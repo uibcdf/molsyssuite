@@ -9,10 +9,10 @@ from dataclasses import dataclass
 from pathlib import Path
 
 if __package__:
-    from .check_vendored_guides import MARKER, _source_url
+    from .check_vendored_guides import MARKER, _source_url, _workspace_repository
     from .suite_policy import load_effective_registry as _load_policy
 else:  # Direct scripts resolve siblings from their own script directory.
-    from check_vendored_guides import MARKER, _source_url
+    from check_vendored_guides import MARKER, _source_url, _workspace_repository
     from suite_policy import load_effective_registry as _load_policy
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -26,6 +26,7 @@ class Relationship:
     source_path: str
     consumer: str
     filename: str
+    canonical_url: str | None = None
 
 
 def _name(repository: str) -> str:
@@ -81,18 +82,22 @@ def relationships(
                     source_path=str(guide["source"]),
                     consumer=consumer,
                     filename=filename,
+                    canonical_url=guide.get("canonical-url"),
                 )
             )
     return selected
 
 
 def _preflight(workspace: Path, relation: Relationship) -> list[str]:
-    source = workspace / _name(relation.owner) / relation.source_path
-    consumer = workspace / _name(relation.consumer)
+    source = _workspace_repository(workspace, relation.owner) / relation.source_path
+    consumer = _workspace_repository(workspace, relation.consumer)
     if not source.is_file():
         return [f"{source}: canonical guide is missing"]
     source_text = source.read_text(encoding="utf-8", errors="replace")
-    required_header = (MARKER, _source_url(relation.owner, relation.source_path))
+    required_header = (
+        MARKER,
+        _source_url(relation.owner, relation.source_path, relation.canonical_url),
+    )
     if not all(line in source_text for line in required_header):
         return [f"{source}: canonical guide lacks its synchronized marker"]
     if not consumer.is_dir():
@@ -124,7 +129,7 @@ def verify_sources(workspace: Path, selected: list[Relationship]) -> list[str]:
 
     errors: list[str] = []
     for owner, source_paths in sorted(sources.items()):
-        root = workspace / _name(owner)
+        root = _workspace_repository(workspace, owner)
         try:
             status = _git_output(
                 root,
@@ -161,14 +166,16 @@ def verify_destinations(workspace: Path, selected: list[Relationship]) -> list[s
     workspace = workspace.resolve()
     changed: dict[str, set[str]] = {}
     for relation in selected:
-        source = workspace / _name(relation.owner) / relation.source_path
-        destination = workspace / _name(relation.consumer) / relation.filename
+        source = _workspace_repository(workspace, relation.owner) / relation.source_path
+        destination = (
+            _workspace_repository(workspace, relation.consumer) / relation.filename
+        )
         if destination.is_file() and destination.read_bytes() != source.read_bytes():
             changed.setdefault(relation.consumer, set()).add(relation.filename)
 
     errors: list[str] = []
     for consumer, filenames in sorted(changed.items()):
-        root = workspace / _name(consumer)
+        root = _workspace_repository(workspace, consumer)
         try:
             status = _git_output(
                 root,
@@ -203,8 +210,10 @@ def process(
 
     errors: list[str] = []
     for relation in selected:
-        source = workspace / _name(relation.owner) / relation.source_path
-        destination = workspace / _name(relation.consumer) / relation.filename
+        source = _workspace_repository(workspace, relation.owner) / relation.source_path
+        destination = (
+            _workspace_repository(workspace, relation.consumer) / relation.filename
+        )
         expected = source.read_bytes()
         if destination.is_file() and destination.read_bytes() == expected:
             continue

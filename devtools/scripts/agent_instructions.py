@@ -60,6 +60,12 @@ def common_policy_findings(policy: dict, text: str) -> list[Finding]:
     """Require the ambassador to route every accepted registered policy."""
     active = active_markdown(text)
     findings = []
+    roots = ["https://github.com/uibcdf/molsyssuite/blob/main"]
+    for guide in policy.get("guides", []):
+        if guide.get("filename") == "MOLSYSSUITE_GUIDE.md" and guide.get(
+            "canonical-url"
+        ):
+            roots.append(guide["canonical-url"].rsplit("/", 1)[0])
     for name, rule in policy.get("policies", {}).items():
         path = rule.get("normative")
         if (
@@ -68,8 +74,7 @@ def common_policy_findings(policy: dict, text: str) -> list[Finding]:
             or path == "MOLSYSSUITE_GUIDE.md"
         ):
             continue
-        route = f"https://github.com/uibcdf/molsyssuite/blob/main/{path}"
-        if route not in active:
+        if not any(f"{root}/{path}" in active for root in roots):
             findings.append(
                 Finding(
                     "COMMON_POLICY_ROUTE", f"canonical guide must route {name}: {path}"

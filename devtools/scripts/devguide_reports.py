@@ -16,6 +16,9 @@ VERIFICATIONS = {"reproduced", "measured", "inspected", "upstream", "asserted"}
 SEVERITIES = {"critical", "high", "medium", "low"}
 ISSUE = re.compile(r"^uibcdf/molsyssuite#[1-9]\d*$")
 CROSS_REPOSITORY_ISSUE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+#[1-9]\d*$")
+ISSUE_URL = re.compile(
+    r"https://[A-Za-z0-9.-]+(?::[0-9]+)?/(?P<repository>[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)/issues/[1-9][0-9]*"
+)
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 PYTHON_IDENTIFIER = re.compile(r"^[A-Za-z_]\w*$")
 GUARD_POLICY_EFFECTIVE_DATE = "2026-09-20"
@@ -174,8 +177,15 @@ def validate_report(report: Report) -> list[str]:
             errors.append(f"{prefix}: {key} is missing or empty")
 
     issue = str(fields.get("issue", ""))
-    if not ISSUE.fullmatch(issue):
-        errors.append(f"{prefix}: issue must be uibcdf/molsyssuite#<positive integer>")
+    url = ISSUE_URL.fullmatch(issue)
+    owns_url = url and url["repository"].casefold() in {
+        "moli/molsyssuite",
+        "uibcdf/molsyssuite",
+    }
+    if not (ISSUE.fullmatch(issue) or owns_url):
+        errors.append(
+            f"{prefix}: issue must identify an issue in the MolSysSuite repository"
+        )
 
     opened = str(fields.get("opened", ""))
     if not DATE.fullmatch(opened):
@@ -215,7 +225,10 @@ def validate_report(report: Report) -> list[str]:
             errors.append(f"{prefix}: {key} must be an inline list")
             continue
         for reference in value:
-            if not CROSS_REPOSITORY_ISSUE.fullmatch(reference):
+            if not (
+                CROSS_REPOSITORY_ISSUE.fullmatch(reference)
+                or ISSUE_URL.fullmatch(reference)
+            ):
                 errors.append(f"{prefix}: invalid {key} reference {reference!r}")
 
     if status == "resolved" and not (fields.get("guard") or fields.get("normative")):

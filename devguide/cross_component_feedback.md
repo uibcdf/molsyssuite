@@ -54,8 +54,8 @@ Diego clarified the working routes on 2026-11-17:
 | Destination | Working route |
 | --- | --- |
 | The repository currently owning the work | Commit and push directly through its normal internal-maintainer and CI route. |
-| Another repository under `github.com/uibcdf` | Open or update its owning issue, or submit a concrete fix as a linked PR for owner review. |
-| A third-party repository outside `github.com/uibcdf` | Obtain prior explicit permission before creating or publishing an issue or PR, including a remote draft. |
+| Another repository within the authorized MolI scope | Open or update its owning issue, or submit a concrete fix as a linked PR for owner review. |
+| An external repository as defined in the current Git operations guide | Obtain prior explicit permission before creating or publishing an issue or PR, including a remote draft. |
 
 An internal UIBCDF issue or PR within the authorized task does not require an
 extra publication-permission question merely because its destination is another
@@ -80,8 +80,9 @@ remain history, while this maintained section carries the clarified route.
 
 Agents developing any MolSysSuite member must obtain prior explicit permission
 from **Diego Prada Gracia** or **Liliana Marisol Moreno Vargas** before creating
-or publishing an issue or pull request in a third-party repository outside
-`https://github.com/uibcdf`. A remotely
+or publishing an issue or pull request in a third-party repository. The
+[MolI Git operations guide](https://git.uibcdf.org/MolI/MolI-git/src/branch/main/MOLI_GIT_GUIDE.md)
+lists the destinations used to identify external writes. A remotely
 created draft PR is an external write too. This accepted human instruction is
 tracked in [MolSysSuite #159](https://github.com/uibcdf/molsyssuite/issues/159)
 and [MolI #80](https://github.com/uibcdf/moli/issues/80); MolI owns platform-wide

@@ -1,7 +1,7 @@
 # Reporting protocol
 
 This document is normative for every repository registered in `suite.toml`. It governs
-the relationship between GitHub issues, the developer-guide bug and proposal queues,
+the relationship between owning issues, the developer-guide bug and proposal queues,
 and the permanent archive of resolved records.
 
 It adopts the repository-independent vocabulary proven in MolSysMT and MolSysViewer.
@@ -21,7 +21,7 @@ The two records have different jobs:
 | Record | Holds | Changes |
 | --- | --- | --- |
 | developer-guide document | analysis, measurements, alternatives and refuted paths | continuously |
-| GitHub issue | state and settled facts needed outside the repository | at opening and closing |
+| Owning issue | state and settled facts needed outside the repository | at opening and closing |
 
 One independently closable theme has one issue and one or more documents. Plans,
 inventories, release notes and meeting notes do not enter a queue until split into
@@ -29,13 +29,16 @@ closable themes.
 
 ## Identity and ownership
 
+Consult the [MolI Git operations guide](https://git.uibcdf.org/MolI/MolI-git/src/branch/main/MOLI_GIT_GUIDE.md)
+for current trackers. Use full URLs for new Forgejo issue references. The central suite queue accepts these URLs in front matter. Member-owned report validators follow their adoption process.
+
 The issue reference is the stable identity. Local work uses the owning member's issue;
-suite-wide work uses `uibcdf/molsyssuite`. Cross-repository references use
-`uibcdf/<repo>#<number>`, never a path into a sibling's developer guide.
+suite-wide work uses `uibcdf/molsyssuite`. Use full URLs for new cross-repository references and preserve historical
+`uibcdf/<repo>#<number>` identities. Cite the issue from a sibling developer guide.
 
 The owning `issue` always belongs to the responsible MolSysSuite repository. Dependency
-fields such as `blocked_by` and `supersedes` may also use an upstream GitHub identity in
-the general form `<owner>/<repository>#<number>`; external dependency does not transfer
+fields such as `blocked_by` and `supersedes` may also use an upstream issue URL or a historical identity in
+the form `<owner>/<repository>#<number>`; external dependency does not transfer
 ownership of the local report.
 
 Use [`repository_contract.md`](repository_contract.md) to decide whether a theme is

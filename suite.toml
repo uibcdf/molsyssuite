@@ -526,6 +526,7 @@ recovery-verifier = "devtools/scripts/verify_zenodo_releases.py"
 filename = "MOLSYSSUITE_GUIDE.md"
 owner = "uibcdf/molsyssuite"
 source = "MOLSYSSUITE_GUIDE.md"
+canonical-url = "https://git.uibcdf.org/MolI/MolSysSuite/src/branch/main/MOLSYSSUITE_GUIDE.md"
 consumers = [
   "uibcdf/smonitor",
   "uibcdf/argdigest",
