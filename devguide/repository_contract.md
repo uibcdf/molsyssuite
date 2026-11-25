@@ -34,7 +34,7 @@ A central issue may require local implementation issues. The central record owns
 
 MolSysSuite retains its mature issue-backed reporting lifecycle, which is compatible with and may be stricter than the MOLI universal lifecycle.
 
-Every queued report has an owning GitHub issue. Meaningful resolved history is archived rather than deleted.
+Every queued report has an issue in the owning repository. Meaningful resolved history is archived rather than deleted.
 
 ## Applicability and exceptions
 

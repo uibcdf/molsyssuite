@@ -1,5 +1,8 @@
 # MolSysSuite developer guide
 
+The [MolI Git operations guide](https://git.uibcdf.org/MolI/MolI-git/src/branch/main/MOLI_GIT_GUIDE.md)
+records the current tracker, push and publication destinations.
+
 [Issue tracking](ISSUE_TRACKING.md) records the internal tracker,
 GitHub issue mappings and recovery status.
 

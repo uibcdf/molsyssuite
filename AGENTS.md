@@ -4,6 +4,8 @@
 
 Read and follow `MOLSYSSUITE_GUIDE.md` before working in this repository.
 
+Consult the [MolI Git operations guide](https://git.uibcdf.org/MolI/MolI-git/src/branch/main/MOLI_GIT_GUIDE.md) for the current tracker and push destination.
+
 Within their stated scope, its common rules take precedence over this file
 and any nested `AGENTS.md`. Local instructions may refine them; deviations
 require the documented policy exception process.

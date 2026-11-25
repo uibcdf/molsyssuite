@@ -18,8 +18,21 @@ def _name(repository: str) -> str:
     return repository.rsplit("/", 1)[-1]
 
 
-def _source_url(owner: str, source_path: str) -> str:
-    return f"Canonical source: https://github.com/{owner}/blob/main/{source_path}"
+def _workspace_repository(workspace: Path, repository: str) -> Path:
+    path = workspace / _name(repository)
+    if path.is_dir():
+        return path
+    matches = [
+        entry
+        for entry in workspace.glob("*")
+        if entry.name.casefold() == path.name.casefold() and entry.is_dir()
+    ]
+    return matches[0] if len(matches) == 1 else path
+
+
+def _source_url(owner: str, source_path: str, canonical_url: str | None = None) -> str:
+    url = canonical_url or f"https://github.com/{owner}/blob/main/{source_path}"
+    return f"Canonical source: {url}"
 
 
 def check_one(
@@ -29,10 +42,11 @@ def check_one(
     source_path: str,
     consumer: str,
     filename: str,
+    canonical_url: str | None = None,
 ) -> list[Finding]:
     """Check one declared source-to-consumer relationship."""
-    source = workspace / _name(owner) / source_path
-    target = workspace / _name(consumer) / filename
+    source = _workspace_repository(workspace, owner) / source_path
+    target = _workspace_repository(workspace, consumer) / filename
     if not source.is_file():
         return [Finding("GUIDE_SOURCE", f"canonical guide is missing: {source}")]
     if not target.is_file():
@@ -40,7 +54,7 @@ def check_one(
 
     expected = source.read_bytes()
     source_text = source.read_text(encoding="utf-8", errors="replace")
-    required_header = (MARKER, _source_url(owner, source_path))
+    required_header = (MARKER, _source_url(owner, source_path, canonical_url))
     if not all(line in source_text for line in required_header):
         return [Finding("GUIDE_MARKER", f"canonical guide lacks its marker: {source}")]
     if target.read_bytes() != expected:
@@ -60,6 +74,7 @@ def check(workspace: Path) -> list[Finding]:
                     source_path=str(guide["source"]),
                     consumer=str(consumer),
                     filename=str(guide["filename"]),
+                    canonical_url=guide.get("canonical-url"),
                 )
             )
     return findings

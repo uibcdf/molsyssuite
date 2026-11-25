@@ -3168,6 +3168,44 @@ class VendoredGuideSynchronizationTests(unittest.TestCase):
             )
         self.assertEqual([finding.code for finding in findings], ["GUIDE_MARKER"])
 
+    def test_forgejo_canonical_url_and_cased_source_checkout(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            workspace = Path(temporary)
+            owner = workspace / "MolSysSuite"
+            owner.mkdir()
+            (workspace / "smonitor").mkdir()
+            filename = "MOLSYSSUITE_GUIDE.md"
+            url = (
+                "https://git.uibcdf.org/MolI/MolSysSuite/src/branch/main/"
+                "MOLSYSSUITE_GUIDE.md"
+            )
+            source = owner / filename
+            source.write_text(
+                f"<!--\n{check_vendored_guides.MARKER}\nCanonical source: {url}\n-->\n",
+                encoding="utf-8",
+            )
+            relation = sync_vendored_guides.Relationship(
+                owner="uibcdf/molsyssuite",
+                source_path=filename,
+                consumer="uibcdf/smonitor",
+                filename=filename,
+                canonical_url=url,
+            )
+            self.assertEqual(
+                sync_vendored_guides.process(workspace, [relation], write=True), []
+            )
+            self.assertEqual(
+                check_vendored_guides.check_one(
+                    workspace,
+                    owner=relation.owner,
+                    source_path=filename,
+                    consumer=relation.consumer,
+                    filename=filename,
+                    canonical_url=url,
+                ),
+                [],
+            )
+
     def test_registered_guide_can_be_synchronized_byte_identically(self):
         with tempfile.TemporaryDirectory() as temporary:
             workspace = self._workspace(Path(temporary))

@@ -274,7 +274,7 @@ The initial qualification below remains necessary before admission claims.
     Agents must first apply the [external-publication authorization rule](cross_component_feedback.md#agents-external-publication-authorization):
     Diego Prada Gracia or Liliana Marisol Moreno Vargas must explicitly permit
     issues/PRs outside MolI's scope or in repositories not owned by us, in particular
-    outside `github.com/uibcdf`. The generated canonical guide and local reporting
+    under the external-write boundary in the MolI Git operations guide. The generated canonical guide and local reporting
     route include this action, including remote drafts and internal handoff when
     permission is absent. Generic reporting duties do not authorize publication.
 14. Use the [development workspace contract](development_workspace.md): routine
