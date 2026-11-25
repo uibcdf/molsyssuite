@@ -17,8 +17,10 @@ acquiring shared conventions later. The executable template lives under
 `devtools/scripts/bootstrap_component.py`.
 
 Under #201, the official CLI resolves the latest published policy before writing
-and requires agreement with the central declared target. Run from a current
-central checkout with its published policy tag fetched. The explicit
+and requires agreement with the central declared target. For internal work, run
+from the official `MolI/MolSysSuite` Forgejo checkout. The generator reads policy
+tags from that checkout's `origin`. Fetch central `main` and the published policy
+tag before generation. The explicit
 `--offline-policy-target` option is for offline fixtures; it does not establish
 latest-publication evidence. Library-level generation follows its supplied
 registry and retains that narrower scope. Existing immutable snapshots are not

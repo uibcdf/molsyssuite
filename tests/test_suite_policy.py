@@ -222,6 +222,31 @@ class ImmutableAdmissionTests(unittest.TestCase):
                 check=True,
             )
             self.assertEqual(suite_policy.admission_at_commit(root, commit), registry)
+            for origin in (
+                "https://git.uibcdf.org/MolI/MolSysSuite.git",
+                "ssh://git@git.uibcdf.org:2222/MolI/MolSysSuite.git",
+                "ssh://git@192.168.0.100:2222/MolI/MolSysSuite.git",
+            ):
+                with self.subTest(origin=origin):
+                    subprocess.run(
+                        ["git", "-C", str(root), "remote", "set-url", "origin", origin],
+                        check=True,
+                    )
+                    self.assertEqual(
+                        suite_policy.admission_at_commit(root, commit), registry
+                    )
+            for origin in (
+                "ssh://git@192.168.0.100:22/MolI/MolSysSuite.git",
+                "https://git.uibcdf.org/Other/MolSysSuite.git",
+                "https://git.uibcdf.org.example.test/MolI/MolSysSuite.git",
+            ):
+                with self.subTest(origin=origin):
+                    subprocess.run(
+                        ["git", "-C", str(root), "remote", "set-url", "origin", origin],
+                        check=True,
+                    )
+                    with self.assertRaisesRegex(ValueError, "central MolSysSuite"):
+                        suite_policy.admission_at_commit(root, commit)
             for ref in ("main", "HEAD", commit[:7], "0" * 40):
                 with self.subTest(ref=ref), self.assertRaises(ValueError):
                     suite_policy.registry_at_commit(root, ref)

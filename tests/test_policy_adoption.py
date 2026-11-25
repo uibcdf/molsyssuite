@@ -310,24 +310,45 @@ class LatestPolicyAdoptionTests(unittest.TestCase):
         )
         with patch.object(
             suite_policy.subprocess,
-            "run",
-            return_value=subprocess.CompletedProcess([], 0, text, ""),
+            "check_output",
+            return_value="ssh://git@git.uibcdf.org:2222/MolI/MolSysSuite.git\n",
         ):
-            self.assertEqual(
-                suite_policy.published_policy_target(),
-                {"release": "policy-v1.10.0", "tag_sha": "b" * 40, "commit": "c" * 40},
-            )
-        for invalid in ["", "bad-sha\trefs/tags/policy-v1.0.0\n", text + text]:
-            with (
-                self.subTest(invalid=invalid),
-                patch.object(
-                    suite_policy.subprocess,
-                    "run",
-                    return_value=subprocess.CompletedProcess([], 0, invalid, ""),
-                ),
-                self.assertRaises(ValueError),
-            ):
-                suite_policy.published_policy_target()
+            with patch.object(
+                suite_policy.subprocess,
+                "run",
+                return_value=subprocess.CompletedProcess([], 0, text, ""),
+            ) as run:
+                self.assertEqual(
+                    suite_policy.published_policy_target(),
+                    {
+                        "release": "policy-v1.10.0",
+                        "tag_sha": "b" * 40,
+                        "commit": "c" * 40,
+                    },
+                )
+                self.assertEqual(
+                    run.call_args.args[0],
+                    [
+                        "git",
+                        "-C",
+                        str(suite_policy.ROOT),
+                        "ls-remote",
+                        "--tags",
+                        "origin",
+                        "refs/tags/policy-v*",
+                    ],
+                )
+            for invalid in ["", "bad-sha\trefs/tags/policy-v1.0.0\n", text + text]:
+                with (
+                    self.subTest(invalid=invalid),
+                    patch.object(
+                        suite_policy.subprocess,
+                        "run",
+                        return_value=subprocess.CompletedProcess([], 0, invalid, ""),
+                    ),
+                    self.assertRaises(ValueError),
+                ):
+                    suite_policy.published_policy_target()
 
 
 if __name__ == "__main__":

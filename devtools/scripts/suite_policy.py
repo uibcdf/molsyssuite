@@ -154,14 +154,41 @@ def latest_policy_mismatch(policy: dict, repository: str, documents: list[str]) 
     return f"adopt latest published policy {expected}; observed {','.join(releases) or '<missing>'}"
 
 
+def _require_central_origin(root: Path) -> None:
+    """Require the official Forgejo repository or its historical GitHub equivalent."""
+    origin = (
+        subprocess.check_output(
+            ["git", "-C", str(root), "remote", "get-url", "origin"],
+            text=True,
+            stderr=subprocess.PIPE,
+            timeout=30,
+        )
+        .strip()
+        .casefold()
+        .removesuffix(".git")
+    )
+    if origin not in {
+        "https://git.uibcdf.org/moli/molsyssuite",
+        "ssh://git@git.uibcdf.org:2222/moli/molsyssuite",
+        "ssh://git@192.168.0.100:2222/moli/molsyssuite",
+        "https://github.com/uibcdf/molsyssuite",
+        "git@github.com:uibcdf/molsyssuite",
+        "ssh://git@github.com/uibcdf/molsyssuite",
+    }:
+        raise ValueError("origin must point to the central MolSysSuite repository")
+
+
 def published_policy_target() -> dict[str, str]:
-    """Resolve all immutable policy tags from the authoritative central Git remote."""
+    """Resolve immutable policy tags from the central checkout's origin."""
+    _require_central_origin(ROOT)
     completed = subprocess.run(
         [
             "git",
+            "-C",
+            str(ROOT),
             "ls-remote",
             "--tags",
-            "https://github.com/uibcdf/molsyssuite.git",
+            "origin",
             "refs/tags/policy-v*",
         ],
         capture_output=True,
@@ -380,22 +407,7 @@ def admission_at_commit(root: Path, commit: str) -> dict:
     """Require admission data from published central main history."""
     registry = registry_at_commit(root, commit)
     try:
-        origin = (
-            subprocess.check_output(
-                ["git", "-C", str(root), "remote", "get-url", "origin"],
-                text=True,
-                stderr=subprocess.PIPE,
-                timeout=30,
-            )
-            .strip()
-            .removesuffix(".git")
-        )
-        if origin not in {
-            "https://github.com/uibcdf/molsyssuite",
-            "git@github.com:uibcdf/molsyssuite",
-            "ssh://git@github.com/uibcdf/molsyssuite",
-        }:
-            raise ValueError("admission must come from the central repository")
+        _require_central_origin(root)
         subprocess.run(
             [
                 "git",
