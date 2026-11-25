@@ -546,6 +546,8 @@ consumers = [
   "uibcdf/peptidemt",
   "uibcdf/allomt",
   "uibcdf/molsyssketcher",
+  "uibcdf/landscapemt",
+  "uibcdf/viablemt",
 ]
 
 [[guides]]
@@ -1508,3 +1510,69 @@ maturity = "incubating"
 development-mode = "active"
 capabilities = ["typescript-package"]
 zenodo-archival = "optional"
+
+# Initial admission: https://git.uibcdf.org/MolI/MolSysSuite/issues/129.
+
+[[members]]
+name = "landscapemt"
+repository = "uibcdf/landscapemt"
+role = "scientific-component"
+membership = "primary"
+maturity = "incubating"
+development-mode = "active"
+capabilities = ["python-package"]
+zenodo-archival = "optional"
+
+[[python-ecosystem-reviews]]
+repository = "uibcdf/landscapemt"
+support-libraries = "pending"
+developer-tools = "pending"
+review-issue = "https://git.uibcdf.org/MolI/landscapemt/issues/2"
+
+[[python-ci-reviews]]
+repository = "uibcdf/landscapemt"
+state = "pending"
+routine-test-level = "unreviewed"
+platform-claims-reviewed = false
+platform-claims = []
+review-issue = "https://git.uibcdf.org/MolI/landscapemt/issues/2"
+
+[[python-distribution-reviews]]
+repository = "uibcdf/landscapemt"
+state = "pending"
+ci-recipe = "pending"
+publication-access = "unknown"
+review-issue = "https://git.uibcdf.org/MolI/landscapemt/issues/2"
+evidence = "Concept documentation at b6657bd2ac0bedadd22a3890556c87f0f28d260b. Package foundation and distribution review are pending."
+
+[[members]]
+name = "viablemt"
+repository = "uibcdf/viablemt"
+role = "scientific-component"
+membership = "primary"
+maturity = "incubating"
+development-mode = "active"
+capabilities = ["python-package"]
+zenodo-archival = "optional"
+
+[[python-ecosystem-reviews]]
+repository = "uibcdf/viablemt"
+support-libraries = "pending"
+developer-tools = "pending"
+review-issue = "https://git.uibcdf.org/MolI/viablemt/issues/1"
+
+[[python-ci-reviews]]
+repository = "uibcdf/viablemt"
+state = "pending"
+routine-test-level = "unreviewed"
+platform-claims-reviewed = false
+platform-claims = []
+review-issue = "https://git.uibcdf.org/MolI/viablemt/issues/1"
+
+[[python-distribution-reviews]]
+repository = "uibcdf/viablemt"
+state = "pending"
+ci-recipe = "pending"
+publication-access = "unknown"
+review-issue = "https://git.uibcdf.org/MolI/viablemt/issues/1"
+evidence = "Concept documentation at 72c76d5020a049b2c3602cdcacb3bb4b6898b1e6. Package foundation and distribution review are pending."

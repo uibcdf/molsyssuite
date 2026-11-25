@@ -65,6 +65,8 @@ The authoritative member registry is [`suite.toml`](suite.toml). Registration do
 | [Pytest Receptor](https://github.com/uibcdf/pytest-receptor) | Developer tool | Compact pytest evidence reports |
 | [GH Run Receptor](https://github.com/uibcdf/gh-run-receptor) | Developer tool | GitHub Actions run inspection |
 | [Lindelint](https://github.com/uibcdf/lindelint) | Developer tool (auxiliary) | Interpolation support developed for ElastNetMT |
+| [LandscapeMT](https://git.uibcdf.org/MolI/landscapemt) | Scientific component (primary, incubating) | Conformational landscapes, kinetics, and reweighting; package foundation pending |
+| [ViableMT](https://git.uibcdf.org/MolI/viablemt) | Scientific component (primary, incubating) | Molecular developability and liability profiling; package foundation pending |
 | [MolSys-AI](https://github.com/uibcdf/molsys-ai) | Specialist subsystem | AI subsystem specialized in understanding and operating MolSysSuite |
 
 The stable member Python baseline, transitions and admission state are recorded in `suite.toml` and decided by MolSysSuite.

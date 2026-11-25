@@ -70,6 +70,8 @@ class GovernanceTests(unittest.TestCase):
             "peptidemt",
             "allomt",
             "molsyssketcher",
+            "landscapemt",
+            "viablemt",
         }
         self.assertEqual(actual, expected)
 
@@ -122,7 +124,12 @@ class GovernanceTests(unittest.TestCase):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         section = readme.split("## Registered MolSysSuite components\n", 1)[1]
         section = section.split("\n## ", 1)[0]
-        listed = set(re.findall(r"https://github\.com/uibcdf/([a-z0-9-]+)", section))
+        listed = set(
+            re.findall(
+                r"https://(?:github\.com/uibcdf|git\.uibcdf\.org/MolI)/([a-z0-9-]+)",
+                section,
+            )
+        )
 
         self.assertEqual(listed, {member["name"] for member in data["members"]})
         self.assertIn("uibcdf/moli/blob/main/architecture_1.0/README.md", readme)
@@ -182,6 +189,8 @@ class GovernanceTests(unittest.TestCase):
                 "peptidemt",
                 "allomt",
                 "molsyssketcher",
+                "landscapemt",
+                "viablemt",
             },
         )
         self.assertEqual(
@@ -373,7 +382,7 @@ class GovernanceTests(unittest.TestCase):
         }
         self.assertEqual(qualification["bindingmt"], "authorized")
         self.assertNotIn("dockingmt", {row["name"] for row in data["members"]})
-        self.assertEqual(len(data["members"]), 19)
+        self.assertEqual(len(data["members"]), 21)
         self.assertEqual(
             check_repository.accepted_quality_callers(
                 suite_policy.effective_registry(data), member
@@ -1425,6 +1434,8 @@ class RepositoryBadgeTests(unittest.TestCase):
                 "peptidemt": "scientific-component",
                 "allomt": "scientific-component",
                 "molsyssketcher": "scientific-component",
+                "landscapemt": "scientific-component",
+                "viablemt": "scientific-component",
             },
         )
         self.assertEqual(set(roles.values()), set(repository_badges.ROLE_LABELS))

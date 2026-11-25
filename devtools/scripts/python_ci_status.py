@@ -12,9 +12,10 @@ from datetime import UTC, date, datetime
 from pathlib import Path, PurePosixPath
 
 try:
-    from devtools.scripts import ci_lane_inventory
+    from devtools.scripts import ci_lane_inventory, suite_policy
 except ImportError:
     import ci_lane_inventory
+    import suite_policy
 
 ROOT = Path(__file__).resolve().parents[2]
 PILOT_PROFILES = ROOT / "devtools/ci_pilot_profiles.toml"
@@ -30,7 +31,6 @@ ROOT_PYTEST_CONFIGS = (
 STATES = {"pending", "partial", "adopted", "excepted"}
 TEST_LEVELS = {"unreviewed", "smoke", "full"}
 PLATFORMS = {"linux", "macos", "windows"}
-ISSUE = re.compile(r"uibcdf/[A-Za-z0-9_.-]+#[1-9][0-9]*\Z")
 MAX_COLLECTION_ENTRIES = 10_000
 
 
@@ -163,10 +163,12 @@ def validate(data: dict[str, object]) -> list[str]:
             errors.append(
                 f"python CI review: {repository} lacks claims-reviewed boolean"
             )
-        if ISSUE.fullmatch(issue) is None:
+        issue_repository = suite_policy.review_issue_repository(issue)
+        if issue_repository is None:
             errors.append(f"python CI review: {repository} lacks a review issue")
-        if state in ("partial", "adopted", "excepted") and not issue.startswith(
-            f"{repository}#"
+        if (
+            state in ("partial", "adopted", "excepted")
+            and issue_repository != repository
         ):
             errors.append(f"python CI review: {repository} needs a member issue")
         if state == "pending" and (
@@ -181,8 +183,12 @@ def validate(data: dict[str, object]) -> list[str]:
         if state == "adopted":
             if level == "unreviewed" or claims_reviewed is not True:
                 errors.append(f"python CI review: {repository} adoption is unreviewed")
-            if level == "smoke" and not str(review.get("smoke-issue", "")).startswith(
-                f"{repository}#"
+            if (
+                level == "smoke"
+                and suite_policy.review_issue_repository(
+                    str(review.get("smoke-issue", ""))
+                )
+                != repository
             ):
                 errors.append(
                     f"python CI review: {repository} smoke needs a member issue"
@@ -335,8 +341,7 @@ def inspect_pilot(data: dict, workspace: Path, profiles: dict) -> dict:
             scope_issue = str(binding.get("scope-issue", ""))
             if level == "scoped" and (
                 not context
-                or not scope_issue.startswith(repository + "#")
-                or ISSUE.fullmatch(scope_issue) is None
+                or suite_policy.review_issue_repository(scope_issue) != repository
             ):
                 raise ValueError(
                     f"{repository}: scoped selection needs context and owner issue"
@@ -347,8 +352,7 @@ def inspect_pilot(data: dict, workspace: Path, profiles: dict) -> dict:
                 )
             smoke_issue = str(binding.get("smoke-issue", ""))
             if level == "smoke" and (
-                not smoke_issue.startswith(repository + "#")
-                or ISSUE.fullmatch(smoke_issue) is None
+                suite_policy.review_issue_repository(smoke_issue) != repository
             ):
                 raise ValueError(f"{repository}: smoke profile needs owner issue")
             try:

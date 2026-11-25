@@ -18,6 +18,21 @@ TYPESCRIPT_CALLER_PREFIX = (
 )
 
 
+REVIEW_ISSUE = re.compile(
+    r"(?:uibcdf/(?P<github>[A-Za-z0-9_.-]+)#|"
+    r"https://git\.uibcdf\.org/MolI/(?P<forgejo>[A-Za-z0-9_.-]+)/issues/)"
+    r"[1-9][0-9]*"
+)
+
+
+def review_issue_repository(issue: str) -> str | None:
+    """Resolve ownership from the historical shorthand or exact internal issue URL."""
+    match = REVIEW_ISSUE.fullmatch(issue)
+    if match is None:
+        return None
+    return "uibcdf/" + (match["github"] or match["forgejo"]).lower()
+
+
 def required_policy_callers(member: dict) -> tuple[str, ...]:
     """Select real gate kinds from capabilities, preserving the umbrella route."""
     caps = member.get("capabilities", [])

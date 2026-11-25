@@ -1776,6 +1776,36 @@
       "native_uploads": [],
       "owning_issue": "uibcdf/molsyssuite#199",
       "admission_issue": "uibcdf/molsyssuite#199"
+    },
+    {
+      "repository": "uibcdf/landscapemt",
+      "source_sha": "b6657bd2ac0bedadd22a3890556c87f0f28d260b",
+      "default_branch": "main",
+      "observed_date": "2026-11-24",
+      "applicability": "Concept documentation. Review measured scope after the package foundation.",
+      "producer_route": "No workflow or coverage producer at the inspected commit.",
+      "workflow_paths": [],
+      "readme_badge_before": false,
+      "readme_outcome": "No coverage badge or percentage at the inspected commit.",
+      "complete_report_observed": null,
+      "native_uploads": [],
+      "owning_issue": "https://git.uibcdf.org/MolI/landscapemt/issues/2",
+      "admission_issue": "https://git.uibcdf.org/MolI/MolSysSuite/issues/129"
+    },
+    {
+      "repository": "uibcdf/viablemt",
+      "source_sha": "72c76d5020a049b2c3602cdcacb3bb4b6898b1e6",
+      "default_branch": "main",
+      "observed_date": "2026-11-24",
+      "applicability": "Concept documentation. Review measured scope after the package foundation.",
+      "producer_route": "No workflow or coverage producer at the inspected commit.",
+      "workflow_paths": [],
+      "readme_badge_before": false,
+      "readme_outcome": "No coverage badge or percentage at the inspected commit.",
+      "complete_report_observed": null,
+      "native_uploads": [],
+      "owning_issue": "https://git.uibcdf.org/MolI/viablemt/issues/1",
+      "admission_issue": "https://git.uibcdf.org/MolI/MolSysSuite/issues/129"
     }
   ],
   "delivery": {

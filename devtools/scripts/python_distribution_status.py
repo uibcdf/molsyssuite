@@ -12,11 +12,15 @@ from pathlib import Path
 
 import yaml
 
+try:
+    from devtools.scripts import suite_policy
+except ImportError:
+    import suite_policy
+
 ROOT = Path(__file__).resolve().parents[2]
 STATES = {"pending", "partial", "adopted", "excepted"}
 READINESS = {"pending", "partial", "ready", "excepted"}
 ACCESS = {"unknown", "confirmed", "unavailable", "not_applicable"}
-ISSUE = re.compile(r"uibcdf/[A-Za-z0-9_.-]+#[1-9][0-9]*\Z")
 SHARED_PUBLISHER = "uibcdf/molsyssuite/.github/workflows/publish-noarch-conda.yaml@"
 BUILD_PROVIDER = "uibcdf/action-build-and-upload-conda-packages@"
 EXACT_UPLOAD_PROVIDER = "uibcdf/action-build-and-upload-conda-packages/upload@"
@@ -184,12 +188,14 @@ def validate(data: dict[str, object]) -> list[str]:
             errors.append(
                 f"python distribution review: {repository} invalid publication-access {access!r}"
             )
-        if ISSUE.fullmatch(issue) is None:
+        issue_repository = suite_policy.review_issue_repository(issue)
+        if issue_repository is None:
             errors.append(
                 f"python distribution review: {repository} lacks a review issue"
             )
-        if state in {"partial", "adopted", "excepted"} and not issue.startswith(
-            f"{repository}#"
+        if (
+            state in {"partial", "adopted", "excepted"}
+            and issue_repository != repository
         ):
             errors.append(
                 f"python distribution review: {repository} needs a member issue"

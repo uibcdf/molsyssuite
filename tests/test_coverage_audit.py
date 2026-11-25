@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from devtools.scripts import coverage_audit as audit
-from devtools.scripts import repository_badges
+from devtools.scripts import repository_badges, suite_policy
 
 
 class CoverageAuditTests(unittest.TestCase):
@@ -29,8 +29,8 @@ class CoverageAuditTests(unittest.TestCase):
                 self.assertTrue(row["producer_route"])
                 self.assertTrue(row["readme_outcome"])
                 self.assertRegex(row["source_sha"], r"^[a-f0-9]{40}$")
-                self.assertRegex(
-                    row["owning_issue"], r"^uibcdf/[a-z0-9-]+#[1-9][0-9]*$"
+                self.assertIsNotNone(
+                    suite_policy.review_issue_repository(row["owning_issue"])
                 )
 
     def test_public_badge_generator_and_foreign_identity_guard(self):

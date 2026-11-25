@@ -255,6 +255,18 @@
       "kind": "no-conda-publisher-observed",
       "calls": [],
       "scope": "draft generic-resource recipe and prefix-layout check; no publisher, original archive or public package qualification"
+    },
+    {
+      "repository": "uibcdf/landscapemt",
+      "source_sha": "b6657bd2ac0bedadd22a3890556c87f0f28d260b",
+      "kind": "no-conda-publisher-observed",
+      "calls": []
+    },
+    {
+      "repository": "uibcdf/viablemt",
+      "source_sha": "72c76d5020a049b2c3602cdcacb3bb4b6898b1e6",
+      "kind": "no-conda-publisher-observed",
+      "calls": []
     }
   ],
   "scope": "All registered publisher calls refreshed from fetched immutable origin/main sources for #87; the central row receives published delivery 95f693be10c9205ab9b912cb53453710a207bf45. Source observation only; suspended/historical/native profiles retain owner-specific readiness. No member adoption or public-artifact qualification is inferred.",
