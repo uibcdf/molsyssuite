@@ -2,13 +2,14 @@
 # Install eligible local clones in editable mode as described in README.md.
 # Development integration is not a suite-wide scientific or public support claim.
 # The optional standalone Qt host uses the coherent official conda-forge 6.11.2 stack.
-name: molsyssuite_dev@3.14
+name: MolSysSuite_dev@3.14
 channels:
   - uibcdf
   - conda-forge
   - nodefaults
 dependencies:
   - python=3.14
+  - mamba
   - pip
   - python-build
   - setuptools
@@ -24,17 +25,17 @@ dependencies:
   - pandas
   - networkx
   - tqdm
-  - matplotlib-base
+  - matplotlib-base>=3.8.4
+  - jinja2>=3.1.2
+  - pint>=0.25
+  - scipy>=1.11
+  - scikit-learn
   - py-mmcif>=1.1.1
   - aiohttp
   - anywidget
   - packaging
   - pyyaml
   - traitlets
-  - argdigest>=0.13.0
-  - depdigest>=0.11.0
-  - smonitor>=0.16.0
-  - pyunitwizard>=0.26.0
   - pytest
   - pytest-xdist
   - pytest-cov

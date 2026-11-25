@@ -42,7 +42,7 @@ NATIVE_PACKAGES = {
 
 def profile(registry: dict, recipe: dict) -> dict:
     """Validate the recipe and derive eligibility from the versioned registry."""
-    if recipe.get("name") != "molsyssuite_dev@3.14":
+    if recipe.get("name") != "MolSysSuite_dev@3.14":
         raise ValueError("unexpected development environment name")
     if recipe.get("channels") != ["uibcdf", "conda-forge", "nodefaults"]:
         raise ValueError("development channels must be public and bounded")
@@ -55,6 +55,7 @@ def profile(registry: dict, recipe: dict) -> dict:
         raise ValueError("duplicate dependency specification")
     required = {
         "python=3.14",
+        "mamba",
         "pip",
         "packaging",
         "pyyaml",
@@ -85,6 +86,15 @@ def profile(registry: dict, recipe: dict) -> dict:
         for member in registry["members"]
         if "python-package" in member.get("capabilities", [])
     }
+    conda_names = {
+        re.split(r"[ <>=!~\[]", spec.lower(), maxsplit=1)[0] for spec in dependencies
+    }
+    member_packages = members.keys() & conda_names
+    if member_packages:
+        raise ValueError(
+            "development members must be installed from local sources: "
+            + ", ".join(sorted(member_packages))
+        )
     transition = registry["policies"]["python"]["transition"]
     included = []
     for entry in transition["components"]:
@@ -203,6 +213,17 @@ def verify_documentation() -> dict:
             "scope": "representative class-diagram rendering, not full member docs",
         }
     return result
+
+
+def default_moli_registry(workspace: Path) -> Path:
+    """Use the Forgejo clone spelling, with the historical directory as a fallback."""
+    canonical_path = workspace / "MolI" / "moli.toml"
+    legacy_path = workspace / "moli" / "moli.toml"
+    return (
+        legacy_path
+        if not canonical_path.is_file() and legacy_path.is_file()
+        else canonical_path
+    )
 
 
 def reinstallation_plan(
@@ -552,7 +573,7 @@ def main() -> int:
     parser.add_argument(
         "--moli-registry",
         type=Path,
-        help="reinstall: defaults to WORKSPACE/moli/moli.toml",
+        help="reinstall: defaults to WORKSPACE/MolI/moli.toml",
     )
     parser.add_argument(
         "--exclude",
@@ -588,7 +609,7 @@ def main() -> int:
             result = reinstall_workspace(
                 registry,
                 workspace,
-                moli_registry=args.moli_registry or workspace / "moli/moli.toml",
+                moli_registry=args.moli_registry or default_moli_registry(workspace),
                 excluded=args.exclude,
                 dry_run=args.dry_run,
             )

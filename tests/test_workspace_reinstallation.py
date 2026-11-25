@@ -31,6 +31,19 @@ MOLI = {
 
 
 class WorkspaceReinstallationTests(unittest.TestCase):
+    def test_default_registry_prefers_the_forgejo_clone_and_accepts_legacy_paths(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            workspace = Path(temporary)
+            canonical = workspace / "MolI" / "moli.toml"
+            legacy = workspace / "moli" / "moli.toml"
+            self.assertEqual(development.default_moli_registry(workspace), canonical)
+            legacy.parent.mkdir()
+            legacy.touch()
+            self.assertEqual(development.default_moli_registry(workspace), legacy)
+            canonical.parent.mkdir()
+            canonical.touch()
+            self.assertEqual(development.default_moli_registry(workspace), canonical)
+
     def test_all_python_members_and_moli_auxiliaries_without_admission_changes(self):
         suite = tomllib.loads((ROOT / "suite.toml").read_text())
         moli = {
