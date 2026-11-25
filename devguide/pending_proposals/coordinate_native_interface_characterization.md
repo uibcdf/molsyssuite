@@ -88,3 +88,17 @@ remain authoritative and are not re-executed. Keep #195 partial. Resume on an ac
 PeptideMT #60 case/export or owned disposition and BindingMT #112 measured
 consumer/shared receiving; avoid another general design round or repeated reminder. No
 scientific campaign, optional regional gate or shared-prefix operation is commissioned.
+
+## BindingInterface receiving — 2026-11-24
+
+MolSysSuite accepted the exercised native contacts/burial and optional saved
+TopoMT route for the shared source-development baseline. The
+[shared disposition](../native_interface_characterization.md#shared-bindinginterface-receiving--2026-11-24)
+records each component's role and observed adoption.
+[MolSysSuite #126](https://git.uibcdf.org/MolI/MolSysSuite/issues/126#issuecomment-11233)
+carries the current decision linked to the recovered history. Consumer receiving
+remains partial. The [P2 owner handoff](https://git.uibcdf.org/MolI/peptidemt/issues/15#issuecomment-11258)
+supplies the input, composed map and independent expectations. The public export
+and save/read evidence are pending in
+[PeptideMT #15](https://git.uibcdf.org/MolI/peptidemt/issues/15) and its receiving
+in [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44).
