@@ -17,65 +17,67 @@ flowchart TD
   n4["depdigest"]
   n5["elastnetmt"]
   n6["gh-run-receptor"]
-  n7["lindelint"]
-  n8["molsys-ai"]
-  n9["molsysmt"]
-  n10["molsyssketcher"]
-  n11["molsysviewer"]
-  n12["opencastp"]
-  n13["peptidemt"]
-  n14["pharmacophoremt"]
-  n15["pytest-receptor"]
-  n16["pyunitwizard"]
-  n17["smonitor"]
-  n18["topomt"]
+  n7["landscapemt"]
+  n8["lindelint"]
+  n9["molsys-ai"]
+  n10["molsysmt"]
+  n11["molsyssketcher"]
+  n12["molsysviewer"]
+  n13["opencastp"]
+  n14["peptidemt"]
+  n15["pharmacophoremt"]
+  n16["pytest-receptor"]
+  n17["pyunitwizard"]
+  n18["smonitor"]
+  n19["topomt"]
+  n20["viablemt"]
   n0 --> n2
   n0 --> n4
-  n0 --> n17
+  n0 --> n18
   n2 --> n4
-  n2 --> n17
+  n2 --> n18
   n3 --> n2
   n3 --> n4
-  n3 --> n9
-  n3 --> n16
+  n3 --> n10
   n3 --> n17
-  n4 --> n17
+  n3 --> n18
+  n4 --> n18
   n5 --> n2
   n5 --> n4
-  n5 --> n7
-  n5 --> n9
-  n5 --> n16
+  n5 --> n8
+  n5 --> n10
   n5 --> n17
-  n7 --> n2
-  n7 --> n4
-  n7 --> n16
-  n7 --> n17
-  n9 --> n2
-  n9 --> n4
-  n9 --> n11
-  n9 --> n16
-  n9 --> n17
-  n11 --> n2
-  n11 --> n4
-  n11 --> n9
-  n11 --> n16
-  n11 --> n17
-  n12 --> n16
-  n13 --> n4
+  n5 --> n18
+  n8 --> n2
+  n8 --> n4
+  n8 --> n17
+  n8 --> n18
+  n10 --> n2
+  n10 --> n4
+  n10 --> n12
+  n10 --> n17
+  n10 --> n18
+  n12 --> n2
+  n12 --> n4
+  n12 --> n10
+  n12 --> n17
+  n12 --> n18
   n13 --> n17
-  n14 --> n2
   n14 --> n4
-  n14 --> n9
-  n14 --> n16
-  n14 --> n17
-  n16 --> n2
-  n16 --> n4
-  n16 --> n17
-  n18 --> n2
-  n18 --> n4
-  n18 --> n9
-  n18 --> n16
-  n18 --> n17
+  n14 --> n18
+  n15 --> n2
+  n15 --> n4
+  n15 --> n10
+  n15 --> n17
+  n15 --> n18
+  n17 --> n2
+  n17 --> n4
+  n17 --> n18
+  n19 --> n2
+  n19 --> n4
+  n19 --> n10
+  n19 --> n17
+  n19 --> n18
 ```
 
 ## Provider-first layers
@@ -85,7 +87,7 @@ internal topological order. Layers do not authorize releases or replace #27.
 
 | Layer | Components / coordinated units |
 | --- | --- |
-| 1 | allomt; gh-run-receptor; molsys-ai; molsyssketcher; pytest-receptor; smonitor |
+| 1 | allomt; gh-run-receptor; landscapemt; molsys-ai; molsyssketcher; pytest-receptor; smonitor; viablemt |
 | 2 | depdigest |
 | 3 | argdigest; peptidemt |
 | 4 | ackredit; pyunitwizard |

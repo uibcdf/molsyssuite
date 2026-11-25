@@ -4,16 +4,18 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
+import tomllib
 from datetime import UTC, date, datetime
 from pathlib import Path
 
-import tomllib
+try:
+    from devtools.scripts import suite_policy
+except ImportError:
+    import suite_policy
 
 ROOT = Path(__file__).resolve().parents[2]
 STATES = {"pending", "partial", "adopted", "excepted"}
 POLICIES = ("support-libraries", "developer-tools")
-ISSUE = re.compile(r"uibcdf/[A-Za-z0-9_.-]+#[1-9][0-9]*\Z")
 
 
 def validate(data: dict[str, object]) -> list[str]:
@@ -37,7 +39,8 @@ def validate(data: dict[str, object]) -> list[str]:
             errors.append(f"python ecosystem review: duplicate member {repository!r}")
         seen.add(repository)
         issue = str(review.get("review-issue", ""))
-        if ISSUE.fullmatch(issue) is None:
+        issue_repository = suite_policy.review_issue_repository(issue)
+        if issue_repository is None:
             errors.append(f"python ecosystem review: {repository} lacks a review issue")
         for policy in POLICIES:
             state = review.get(policy)
@@ -45,8 +48,9 @@ def validate(data: dict[str, object]) -> list[str]:
                 errors.append(
                     f"python ecosystem review: {repository} has invalid {policy} state {state!r}"
                 )
-            if state in {"partial", "adopted", "excepted"} and not issue.startswith(
-                f"{repository}#"
+            if (
+                state in {"partial", "adopted", "excepted"}
+                and issue_repository != repository
             ):
                 errors.append(
                     f"python ecosystem review: {repository} needs a member review issue for {policy}"

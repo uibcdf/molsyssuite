@@ -284,7 +284,7 @@ class DevelopmentEnvironmentTests(unittest.TestCase):
         self.assertEqual(states["peptidemt"], "authorized")
         self.assertEqual(states["allomt"], "authorized")
         self.assertEqual(len(states), 16)
-        self.assertEqual(set(plan["excluded"]), {"topomt"})
+        self.assertEqual(set(plan["excluded"]), {"topomt", "landscapemt", "viablemt"})
 
     def test_hidden_channels_pip_subsections_and_qt_forks_are_rejected(self):
         registry = tomllib.loads((ROOT / "suite.toml").read_text())

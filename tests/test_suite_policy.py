@@ -5,11 +5,10 @@ from __future__ import annotations
 import copy
 import subprocess
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 from unittest import mock
-
-import tomllib
 
 from devtools.scripts import bootstrap_component, check_repository, suite_policy
 
@@ -19,6 +18,20 @@ ROOT = Path(__file__).resolve().parents[1]
 class SuitePolicyTests(unittest.TestCase):
     def _registry(self):
         return tomllib.loads((ROOT / "suite.toml").read_text(encoding="utf-8"))
+
+    def test_review_issue_identity_accepts_forgejo_and_retains_legacy_references(self):
+        for reference, expected in (
+            ("uibcdf/landscapemt#2", "uibcdf/landscapemt"),
+            ("https://git.uibcdf.org/MolI/LandscapeMT/issues/2", "uibcdf/landscapemt"),
+            ("https://git.uibcdf.org/MolI/viablemt/issues/1", "uibcdf/viablemt"),
+            ("https://git.uibcdf.org/another/landscapemt/issues/2", None),
+            ("https://git.uibcdf.org/MolI/landscapemt/pulls/2", None),
+            ("https://git.uibcdf.org/MolI/landscapemt/issues/2?other=1", None),
+        ):
+            with self.subTest(reference=reference):
+                self.assertEqual(
+                    suite_policy.review_issue_repository(reference), expected
+                )
 
     def test_member_values_are_owned_locally(self):
         local = self._registry()
