@@ -194,6 +194,31 @@ scientific campaign, full suite per internal push or another molecular kernel.
 | Dependency graph | #204 records BindingMT→TopoMT as a reviewed optional `runtime-integration`, with actual soft availability declaration and lazy public calls. Package requirements/extras remain unchanged. | No public provider floor, extra or compatible installed pair is fabricated. |
 | Actual P consumer cases | Existing PeptideMT #60 requests exact P1/P2/P3 inputs, maps, independently expected outcomes and public export seams, or an owned unsupported/deferred disposition. | Those actual owner inputs and per-consumer acceptance remain pending; a central synthetic substitute is not adoption. |
 
+## Shared BindingInterface receiving — 2026-11-24
+
+MolSysSuite accepts the exercised M1/MN1/MN2 contacts and burial profiles and
+optional M2 saved-result intake as the bounded source-development baseline.
+The [central decision](https://git.uibcdf.org/MolI/MolSysSuite/issues/126#issuecomment-11233)
+reviews the
+[immutable BindingMT checkpoint](https://git.uibcdf.org/MolI/bindingmt/src/commit/34d4501e9ab0f69a2c9abfe785d677be968008b2/devguide/checkpoints/2026-11-24_site_interface_closeout.md#current-owner-and-consumer-dispositions)
+and its owner and consumer evidence.
+
+| Component | Accepted scope and observed adoption |
+| --- | --- |
+| MolSysMT | [Closed owner review #597](https://git.uibcdf.org/MolI/molsysmt/issues/597#issuecomment-8018) supplies the restricted Cartesian contacts and bundled element-vdW SASA contract with explicit maps, radii, occluders and units. The molecular owner review is complete for that offer. |
+| BindingMT | Source implementation receives the public contacts and SASA calls in the exercised interface profiles. Results preserve the chosen frame and state, endpoint maps, inclusive contacts and distances, A/B/A-union-B burial, both signed side losses and completed-empty outcomes. The checkpoint records geometry replay across both unit policies. |
+| TopoMT | Supplies the public saved-result reader for optional M2. BindingMT exercises positive, evaluated-empty, unknown and failed original outcomes, scope-preserving footprints and cold readback. The owner reports 18 selected cases per unit policy. Its [native catalogue handoff #150](https://git.uibcdf.org/MolI/topomt/issues/150) retains a separate review. |
+| PeptideMT | The [dated owner disposition](https://git.uibcdf.org/MolI/peptidemt/issues/15#issuecomment-11175) defers P1 and P2 and records P3 as unsupported through the current interface. The verified synthetic P2 candidate is ready for export preparation. Actual consumer receiving is pending. |
+
+P2 requires the actual public export and saved readback for the verified
+capped Ala–Ala pair with its 20-to-44 atom map. Compare independent sequence,
+original-source and local-group expectations, the reorder case and core-H versus
+cap controls. [PeptideMT #15](https://git.uibcdf.org/MolI/peptidemt/issues/15)
+owns the export and [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44)
+owns receiving. The shared review remains partial for these cases and for
+installed, hosted and release qualification. H-R1 and the strict unyt control
+retain their component-owned conditions in the checkpoint.
+
 ## Immutable owner receiving — 2026-11-15 Mexico City / 2026-11-16 UTC
 
 The [source and limits receipt](rollouts/native_interface_owner_receiving_195_20261115.json)
