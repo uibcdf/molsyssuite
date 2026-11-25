@@ -324,7 +324,7 @@ class DevelopmentEnvironmentTests(unittest.TestCase):
         recipe = yaml.safe_load(RECIPE.read_text(encoding="utf-8"))
         dependencies = set(recipe["dependencies"])
 
-        self.assertEqual(recipe["name"], "molsyssuite_dev@3.14")
+        self.assertEqual(recipe["name"], "MolSysSuite_dev@3.14")
         self.assertIn("python=3.14", dependencies)
         self.assertEqual(
             {
@@ -338,6 +338,13 @@ class DevelopmentEnvironmentTests(unittest.TestCase):
         )
         self.assertFalse(any("-uibcdf" in dependency for dependency in dependencies))
         self.assertTrue({"python-build", "imageio"} <= dependencies)
+
+    def test_profile_rejects_published_packages_for_editable_members(self):
+        registry = tomllib.loads((ROOT / "suite.toml").read_text(encoding="utf-8"))
+        recipe = yaml.safe_load(RECIPE.read_text(encoding="utf-8"))
+        recipe["dependencies"].append("smonitor>=0.23")
+        with self.assertRaisesRegex(ValueError, "local sources: smonitor"):
+            development_environment.profile(registry, recipe)
 
     def test_sphinx_exit_without_actual_diagram_cannot_qualify_rendering(self):
         with tempfile.TemporaryDirectory() as temporary:

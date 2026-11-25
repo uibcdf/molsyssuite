@@ -517,7 +517,7 @@ This adds no complete suite before each internal push.
 
 ### Local development workspace
 
-New Linux development environments use `molsyssuite_dev@3.14`, with the actual
+New Linux development environments use `MolSysSuite_dev@3.14`, with the actual
 Python major.minor in the suffix, created and verified from the suite's
 [canonical recipe](https://github.com/uibcdf/molsyssuite/blob/main/devtools/conda-envs/molsyssuite-dev-py314.yaml).
 Install every participating eligible local clone with `python -m pip install
@@ -529,9 +529,9 @@ The legacy `molsyssuite@uibcdf_3.14` prefix and its original receipts remain val
 only for their recorded scope during the controlled #175 migration; the #82
 shared-prefix pause remains in force. Preserve that prefix until its replacement
 has verified tools, closure, origins and selected notebooks. Names do not rename
-installed environments. Future `molsyssuite@<python>` production profiles have
+installed environments. Future `MolSysSuite@<python>` production profiles have
 separate runtime/engine/reproducibility qualification; MolI owns its corresponding
-`moli_dev@<python>` and `moli@<python>` profiles. The development/docs recipe
+`MolI_dev@<python>` and `MolI@<python>` profiles. The development/docs recipe
 includes the Sphinx PlantUML extension, executable, Java and Graphviz; the
 `development_environment.py documentation` operation must render a real diagram,
 not just import the extension.

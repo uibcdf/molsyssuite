@@ -1,7 +1,9 @@
-# MolSysSuite development environments
+# MolSysSuite Conda environments
+
+## Development with local clones
 
 The default [Python 3.14 recipe](molsyssuite-dev-py314.yaml) creates
-`molsyssuite_dev@3.14`, the default Linux development base for the eligible
+`MolSysSuite_dev@3.14`, the default Linux development base for the eligible
 registered cohort. Use it for routine local development and Python tests.
 For the controlled migration from the retained legacy prefix, current #82 pause,
 notebook/kernel checks and future production names, read the
@@ -24,17 +26,21 @@ It is not an installed-package release gate or a suite-wide support claim. The o
 3.12 profile; `molsyssuite.yaml` is for published component packages, not editable
 development.
 
-From this repository, create the environment with Conda or Mamba:
+From this repository, use Mamba when available and fall back to Conda. Resolve
+external dependencies with strict channel priority, using `uibcdf` before
+`conda-forge`. The `uibcdf` channel supplies external packages such as
+`py-mmcif`. Install participating members from their local clones.
 
 ```bash
-conda env create --file devtools/conda-envs/molsyssuite-dev-py314.yaml
-conda activate 'molsyssuite_dev@3.14'
+env_manager=$(command -v mamba || command -v conda)
+CONDA_CHANNEL_PRIORITY=strict "$env_manager" env create --file devtools/conda-envs/molsyssuite-dev-py314.yaml
+conda activate 'MolSysSuite_dev@3.14'
 python devtools/scripts/development_environment.py toolchain
 python devtools/scripts/development_environment.py documentation
 ```
 
 If your Conda installation has multiple environment directories, pass an explicit
-`--prefix /absolute/path/to/envs/molsyssuite_dev@3.14` to `conda env create` and activate
+`--prefix /absolute/path/to/envs/MolSysSuite_dev@3.14` to `conda env create` and activate
 that same path. Mamba accepts the same environment file. The recipe uses only `uibcdf`
 and `conda-forge`; its matching `pyside6`, `qt6-webengine`, and `qt6-positioning`
 6.11.2 packages come from conda-forge. Do not install the retained UIBCDF
@@ -58,9 +64,10 @@ with dependency resolution and build isolation disabled.
 To complete an environment created from an earlier revision of this recipe:
 
 ```bash
-conda env update --file devtools/conda-envs/molsyssuite-dev-py314.yaml
+env_manager=$(command -v mamba || command -v conda)
+CONDA_CHANNEL_PRIORITY=strict "$env_manager" env update --name 'MolSysSuite_dev@3.14' --file devtools/conda-envs/molsyssuite-dev-py314.yaml
 conda deactivate
-conda activate 'molsyssuite_dev@3.14'
+conda activate 'MolSysSuite_dev@3.14'
 python devtools/scripts/development_environment.py toolchain
 ```
 
@@ -161,14 +168,13 @@ python devtools/scripts/development_environment.py reinstall
 The first command previews the sources without installing. The second repeats
 the no-deps/no-build-isolation editable installation in one pip invocation for
 every selected clone, then runs `pip check` and reports installed versions.
-It selects all fifteen suite repositories with `python-package` capability,
-including TopoMT, and the direct Python components in MolI's local registry:
-currently Sabueso, Praxis and Recorda. The fourteen-member qualified integration
-profile remains separate; this local operation does not grant admission or
-scientific compatibility. Repositories without an installable Python package
-are outside this operation.
+For the eligible suite cohort, rerun `install --workspace ..` to refresh its
+editables after fetching new tags. The broader `reinstall` operation selects all
+registered Python sources, including TopoMT and the direct Python components in
+MolI's local registry. This opt-in selection does not change integration admission.
 
-Clones are expected beside this repository, including `moli/moli.toml`.
+Clones are expected beside this repository. The default registry path is
+`MolI/moli.toml`, with `moli/moli.toml` accepted for historical checkout layouts.
 Use `--workspace /path/to/clones` for another directory or
 `--moli-registry /path/to/moli.toml` for a separate registry location.
 Every selected clone must be present and admit Python 3.14 before installation
@@ -294,3 +300,24 @@ no installable Python-package capability. Sabueso belongs to MOLI and needs
 its own joint source/dependency/import qualification under `uibcdf/moli#40`;
 it is not covered by this member receipt or added to suite membership.
 Broader scientific/GUI evidence and public admission retain their component owners.
+
+## Production with published packages
+
+[The Python 3.14 production recipe](molsyssuite-prod-py314.yaml) targets Linux
+x86_64 users working with the published MolSysMT and MolSysViewer pair in
+JupyterLab. It creates `MolSysSuite@3.14` from the exact `uibcdf` builds already
+qualified as a pair. Run either creation or update from the repository root.
+
+```bash
+env_manager=$(command -v mamba || command -v conda)
+recipe=devtools/conda-envs/molsyssuite-prod-py314.yaml
+CONDA_CHANNEL_PRIORITY=strict "$env_manager" env create --file "$recipe"
+CONDA_CHANNEL_PRIORITY=strict "$env_manager" env update --name 'MolSysSuite@3.14' --file "$recipe"
+conda activate 'MolSysSuite@3.14'
+python -I -c 'import sys, molsysmt, molsysviewer; assert sys.version_info[:2] == (3, 14); print(molsysmt.__file__, molsysviewer.__file__)'
+```
+
+[MolSysSuite #107](https://git.uibcdf.org/MolI/MolSysSuite/issues/107) tracks
+qualification of the complete recipe. Capture exact solved packages, verify
+imports and run the selected representation and visualization smoke checks
+from a fresh prefix before recording acceptance.

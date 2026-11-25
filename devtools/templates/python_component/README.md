@@ -31,7 +31,7 @@ and verify wheel/sdist license inclusion; preserve existing license choices.
 
 ```bash
 # For an admitted shared-development source:
-conda activate 'molsyssuite_dev@3.14'
+conda activate 'MolSysSuite_dev@3.14'
 python -m pip install --no-deps --editable .
 ruff check .
 ruff format --check .

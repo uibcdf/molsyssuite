@@ -4,7 +4,7 @@
 
 Routine Python development and local tests use Python 3.14 under the accepted
 [Python policy](python_policy.md). For the eligible MolSysSuite cohort, the team's
-default Linux x86_64 environment is `molsyssuite_dev@3.14`, created from
+default Linux x86_64 environment is `MolSysSuite_dev@3.14`, created from
 `devtools/conda-envs/molsyssuite-dev-py314.yaml`. MolSysSuite owns that recipe,
 integration checks and member guidance under `uibcdf/molsyssuite#82`.
 
@@ -15,9 +15,10 @@ component-owned. The Linux profile does not establish macOS or Windows evidence.
 
 ## Controlled name migration and future production profiles
 
-Under #175, new suite development environments use `molsyssuite_dev@<python>`;
-`<python>` is the actual major.minor. MolI owns `moli_dev@<python>`. Future
-`molsyssuite@<python>` and `moli@<python>` production profiles require their own
+Under [MolSysSuite #107](https://git.uibcdf.org/MolI/MolSysSuite/issues/107),
+new suite development environments use `MolSysSuite_dev@<python>`;
+`<python>` is the actual major.minor. MolI owns `MolI_dev@<python>`. Future
+`MolSysSuite@<python>` and `MolI@<python>` production profiles require their own
 runtime purposes, package/engine closure, clean install and reproducibility;
 these names do not create a production environment or change metapackage names.
 The [production-profile design](production_environment_profiles.md) records
@@ -84,11 +85,12 @@ consumers, and obtain the owner's transition decision before switching work.
 
 ### Environment creation
 
-From the MolSysSuite clone, with Conda available:
+From the MolSysSuite clone, prefer Mamba and use Conda if Mamba is unavailable:
 
 ```bash
-conda env create --file devtools/conda-envs/molsyssuite-dev-py314.yaml
-conda activate 'molsyssuite_dev@3.14'
+env_manager=$(command -v mamba || command -v conda)
+CONDA_CHANNEL_PRIORITY=strict "$env_manager" env create --file devtools/conda-envs/molsyssuite-dev-py314.yaml
+conda activate 'MolSysSuite_dev@3.14'
 python -c 'import sys; assert sys.version_info[:2] == (3, 14); print(sys.executable, sys.prefix)'
 python devtools/scripts/development_environment.py toolchain
 ```

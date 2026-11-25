@@ -1,0 +1,11 @@
+# Linux x86_64 candidate for work with published MolSysMT and MolSysViewer.
+name: MolSysSuite@3.14
+channels:
+  - uibcdf
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.14
+  - uibcdf::molsysmt=0.23.0=pyabi3h03bb3b7_0
+  - uibcdf::molsysviewer=0.24.0=py_1
+  - jupyterlab
