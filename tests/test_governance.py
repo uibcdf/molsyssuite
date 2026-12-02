@@ -72,6 +72,7 @@ class GovernanceTests(unittest.TestCase):
             "molsyssketcher",
             "landscapemt",
             "viablemt",
+            "membranemt",
         }
         self.assertEqual(actual, expected)
 
@@ -191,6 +192,7 @@ class GovernanceTests(unittest.TestCase):
                 "molsyssketcher",
                 "landscapemt",
                 "viablemt",
+                "membranemt",
             },
         )
         self.assertEqual(
@@ -382,7 +384,7 @@ class GovernanceTests(unittest.TestCase):
         }
         self.assertEqual(qualification["bindingmt"], "authorized")
         self.assertNotIn("dockingmt", {row["name"] for row in data["members"]})
-        self.assertEqual(len(data["members"]), 21)
+        self.assertEqual(len(data["members"]), 22)
         self.assertEqual(
             check_repository.accepted_quality_callers(
                 suite_policy.effective_registry(data), member
@@ -1436,6 +1438,7 @@ class RepositoryBadgeTests(unittest.TestCase):
                 "molsyssketcher": "scientific-component",
                 "landscapemt": "scientific-component",
                 "viablemt": "scientific-component",
+                "membranemt": "scientific-component",
             },
         )
         self.assertEqual(set(roles.values()), set(repository_badges.ROLE_LABELS))
