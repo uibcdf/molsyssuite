@@ -19,65 +19,66 @@ flowchart TD
   n6["gh-run-receptor"]
   n7["landscapemt"]
   n8["lindelint"]
-  n9["molsys-ai"]
-  n10["molsysmt"]
-  n11["molsyssketcher"]
-  n12["molsysviewer"]
-  n13["opencastp"]
-  n14["peptidemt"]
-  n15["pharmacophoremt"]
-  n16["pytest-receptor"]
-  n17["pyunitwizard"]
-  n18["smonitor"]
-  n19["topomt"]
-  n20["viablemt"]
+  n9["membranemt"]
+  n10["molsys-ai"]
+  n11["molsysmt"]
+  n12["molsyssketcher"]
+  n13["molsysviewer"]
+  n14["opencastp"]
+  n15["peptidemt"]
+  n16["pharmacophoremt"]
+  n17["pytest-receptor"]
+  n18["pyunitwizard"]
+  n19["smonitor"]
+  n20["topomt"]
+  n21["viablemt"]
   n0 --> n2
   n0 --> n4
-  n0 --> n18
+  n0 --> n19
   n2 --> n4
-  n2 --> n18
+  n2 --> n19
   n3 --> n2
   n3 --> n4
-  n3 --> n10
-  n3 --> n17
+  n3 --> n11
   n3 --> n18
-  n4 --> n18
+  n3 --> n19
+  n4 --> n19
   n5 --> n2
   n5 --> n4
   n5 --> n8
-  n5 --> n10
-  n5 --> n17
+  n5 --> n11
   n5 --> n18
+  n5 --> n19
   n8 --> n2
   n8 --> n4
-  n8 --> n17
   n8 --> n18
-  n10 --> n2
-  n10 --> n4
-  n10 --> n12
-  n10 --> n17
-  n10 --> n18
-  n12 --> n2
-  n12 --> n4
-  n12 --> n10
-  n12 --> n17
-  n12 --> n18
-  n13 --> n17
-  n14 --> n4
+  n8 --> n19
+  n11 --> n2
+  n11 --> n4
+  n11 --> n13
+  n11 --> n18
+  n11 --> n19
+  n13 --> n2
+  n13 --> n4
+  n13 --> n11
+  n13 --> n18
+  n13 --> n19
   n14 --> n18
-  n15 --> n2
   n15 --> n4
-  n15 --> n10
-  n15 --> n17
-  n15 --> n18
-  n17 --> n2
-  n17 --> n4
-  n17 --> n18
-  n19 --> n2
-  n19 --> n4
-  n19 --> n10
-  n19 --> n17
-  n19 --> n18
+  n15 --> n19
+  n16 --> n2
+  n16 --> n4
+  n16 --> n11
+  n16 --> n18
+  n16 --> n19
+  n18 --> n2
+  n18 --> n4
+  n18 --> n19
+  n20 --> n2
+  n20 --> n4
+  n20 --> n11
+  n20 --> n18
+  n20 --> n19
 ```
 
 ## Provider-first layers
@@ -87,7 +88,7 @@ internal topological order. Layers do not authorize releases or replace #27.
 
 | Layer | Components / coordinated units |
 | --- | --- |
-| 1 | allomt; gh-run-receptor; landscapemt; molsys-ai; molsyssketcher; pytest-receptor; smonitor; viablemt |
+| 1 | allomt; gh-run-receptor; landscapemt; membranemt; molsys-ai; molsyssketcher; pytest-receptor; smonitor; viablemt |
 | 2 | depdigest |
 | 3 | argdigest; peptidemt |
 | 4 | ackredit; pyunitwizard |

@@ -267,6 +267,12 @@
       "source_sha": "72c76d5020a049b2c3602cdcacb3bb4b6898b1e6",
       "kind": "no-conda-publisher-observed",
       "calls": []
+    },
+    {
+      "repository": "uibcdf/membranemt",
+      "source_sha": "94147496f634a28062c327e197b07ab23136b147",
+      "kind": "no-conda-publisher-observed",
+      "calls": []
     }
   ],
   "scope": "All registered publisher calls refreshed from fetched immutable origin/main sources for #87; the central row receives published delivery 95f693be10c9205ab9b912cb53453710a207bf45. Source observation only; suspended/historical/native profiles retain owner-specific readiness. No member adoption or public-artifact qualification is inferred.",

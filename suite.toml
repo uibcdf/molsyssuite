@@ -549,6 +549,7 @@ consumers = [
   "uibcdf/molsyssketcher",
   "uibcdf/landscapemt",
   "uibcdf/viablemt",
+  "uibcdf/membranemt",
 ]
 
 [[guides]]
@@ -1577,3 +1578,38 @@ ci-recipe = "pending"
 publication-access = "unknown"
 review-issue = "https://git.uibcdf.org/MolI/viablemt/issues/1"
 evidence = "Concept documentation at 72c76d5020a049b2c3602cdcacb3bb4b6898b1e6. Package foundation and distribution review are pending."
+
+# Initial MembraneMT admission: https://git.uibcdf.org/MolI/MolSysSuite/issues/135.
+
+[[members]]
+name = "membranemt"
+repository = "uibcdf/membranemt"
+role = "scientific-component"
+membership = "primary"
+maturity = "incubating"
+development-mode = "active"
+capabilities = ["python-package"]
+zenodo-archival = "optional"
+
+[[python-ecosystem-reviews]]
+repository = "uibcdf/membranemt"
+support-libraries = "pending"
+developer-tools = "pending"
+review-issue = "https://git.uibcdf.org/MolI/membranemt/issues/1"
+
+[[python-ci-reviews]]
+repository = "uibcdf/membranemt"
+state = "pending"
+routine-test-level = "unreviewed"
+platform-claims-reviewed = false
+platform-claims = []
+review-issue = "https://git.uibcdf.org/MolI/membranemt/issues/1"
+evidence = "Project identity documented at 94147496f634a28062c327e197b07ab23136b147. Installed-package and compatibility gates remain pending."
+
+[[python-distribution-reviews]]
+repository = "uibcdf/membranemt"
+state = "pending"
+ci-recipe = "pending"
+publication-access = "unknown"
+review-issue = "https://git.uibcdf.org/MolI/membranemt/issues/1"
+evidence = "Initial documentation checkpoint 94147496f634a28062c327e197b07ab23136b147. Review package, publisher and channel evidence with the component owner."

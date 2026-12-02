@@ -189,3 +189,10 @@ state = "unknown"
 evidence-date = 2026-11-24
 evidence-issue = "https://git.uibcdf.org/MolI/MolSysSuite/issues/129"
 note = "Optional for this incubating member. No archival claim at the initial source review."
+
+[[components]]
+repository = "uibcdf/membranemt"
+state = "unknown"
+evidence-date = 2026-12-01
+evidence-issue = "https://git.uibcdf.org/MolI/MolSysSuite/issues/135"
+note = "Optional during incubation. Review archival evidence with the first public release."

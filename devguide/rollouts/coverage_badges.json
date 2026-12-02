@@ -1806,6 +1806,21 @@
       "native_uploads": [],
       "owning_issue": "https://git.uibcdf.org/MolI/viablemt/issues/1",
       "admission_issue": "https://git.uibcdf.org/MolI/MolSysSuite/issues/129"
+    },
+    {
+      "repository": "uibcdf/membranemt",
+      "source_sha": "94147496f634a28062c327e197b07ab23136b147",
+      "default_branch": "main",
+      "observed_date": "2026-12-01",
+      "applicability": "Review measured scope after representative membrane analysis is implemented.",
+      "producer_route": "Documentation checkpoint. Coverage review belongs to the component.",
+      "workflow_paths": [],
+      "readme_badge_before": false,
+      "readme_outcome": "Initial README with scientific scope and MIT license.",
+      "complete_report_observed": null,
+      "native_uploads": [],
+      "owning_issue": "https://git.uibcdf.org/MolI/membranemt/issues/1",
+      "admission_issue": "https://git.uibcdf.org/MolI/MolSysSuite/issues/135"
     }
   ],
   "delivery": {
