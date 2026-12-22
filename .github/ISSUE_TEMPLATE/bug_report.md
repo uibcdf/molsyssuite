@@ -2,8 +2,8 @@
 name: Suite-wide bug
 about: Report a defect in a shared contract or collective automation
 title: ""
-labels: bug, needs-triage
-assignees: ""
+labels: [bug, needs-triage]
+assignees: []
 ---
 
 ## What

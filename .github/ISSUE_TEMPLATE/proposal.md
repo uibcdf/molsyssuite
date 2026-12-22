@@ -2,8 +2,8 @@
 name: Suite-wide proposal
 about: Propose a policy or contract shared by multiple components
 title: ""
-labels: proposal, needs-triage
-assignees: ""
+labels: [proposal, needs-triage]
+assignees: []
 ---
 
 ## What
