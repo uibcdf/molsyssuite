@@ -116,6 +116,13 @@ Byte-identical live guides remain checked by their separate synchronization
 route. The admission input does not add new guide consumers to an old snapshot.
 Register and distribute those relationships centrally at admission as usual.
 
+For Forgejo, the archived `policy-v1.6.0` checker recognizes only the
+historical GitHub origins. [The December review](rollouts/component_admissions_20261227.md#starter-verification)
+reproduces this limitation. Use the live central checker with the same
+admission arguments to inspect a staged tree. Record that result separately
+from the frozen workflow. Keep the authoritative Forgejo origin and immutable
+tag intact. [Follow-up](https://git.uibcdf.org/MolI/MolSysSuite/issues/135)
+
 ## Generate the repository
 
 From a MolSysSuite checkout, run:

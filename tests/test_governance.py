@@ -1715,6 +1715,52 @@ class StarterKitTests(unittest.TestCase):
 
         self.assertIn("SIBLING_CI_ROUTE", {finding.code for finding in findings})
 
+    def test_python_starter_routes_current_and_historical_issue_numbers(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            target = Path(temporary) / "truxy"
+            bootstrap_component.bootstrap(target, "uibcdf/truxy", "Geometry tools")
+            template = (target / "devguide/templates/report.md").read_text()
+            queue = target / "devguide/pending_bugs"
+            owner = "https://git.uibcdf.org/MolI/truxy/issues/17"
+            central = "https://git.uibcdf.org/MolI/MolSysSuite/issues/143"
+            sample = "https://git.uibcdf.org/MolI/truxy/issues/1"
+            self.assertIn("issue: " + sample, template)
+            current = queue / "current.md"
+            current.write_text(
+                template.replace(sample, owner).replace(
+                    "blocked_by: []", f"blocked_by: [{central}, uibcdf/topomt#1]"
+                )
+            )
+            (queue / "history.md").write_text(
+                template.replace(sample, "uibcdf/truxy#17")
+            )
+
+            def generate(*args):
+                return subprocess.run(
+                    [sys.executable, "devtools/devguide_index.py", *args],
+                    cwd=target,
+                    check=False,
+                    capture_output=True,
+                    text=True,
+                    timeout=30,
+                )
+
+            result = generate()
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(generate("--check").returncode, 0)
+            index = (queue / "README.md").read_text()
+            self.assertIn(f"[#17]({owner})", index)
+            self.assertIn("[#17](https://github.com/uibcdf/truxy/issues/17)", index)
+            for invalid in (
+                central,
+                owner + "/comments",
+                owner.replace("/17", "/0"),
+                owner.replace("git.uibcdf.org", "other.example"),
+            ):
+                with self.subTest(issue=invalid):
+                    current.write_text(template.replace(sample, invalid))
+                    self.assertIn("current.md: use ", generate().stderr)
+
     def test_generated_repository_passes_the_common_offline_gates(self):
         with tempfile.TemporaryDirectory() as temporary:
             target = Path(temporary) / "topomt"

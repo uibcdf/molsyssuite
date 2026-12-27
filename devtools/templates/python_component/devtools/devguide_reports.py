@@ -9,12 +9,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DEVGUIDE = ROOT / "devguide"
 REPOSITORY = "__REPOSITORY__"
+TRACKER = "https://git.uibcdf.org/MolI/__COMPONENT_NAME__/issues/"
 OPEN_STATUSES = ("active", "partial", "blocked", "open")
 CLOSED_STATUSES = ("resolved", "withdrawn", "superseded")
 VERIFICATIONS = {"reproduced", "measured", "inspected", "upstream", "asserted"}
 SEVERITIES = {"critical", "high", "medium", "low"}
-OWN_ISSUE = re.compile(rf"^{re.escape(REPOSITORY)}#[1-9]\d*$")
-ISSUE = re.compile(r"^[\w.-]+/[\w.-]+#[1-9]\d*$")
+OWN_ISSUE = re.compile(rf"(?:{re.escape(TRACKER)}|{re.escape(REPOSITORY)}#)[1-9][0-9]*")
+ISSUE = re.compile(
+    r"(?:https://git\.uibcdf\.org/MolI/[\w.-]+/issues/|[\w.-]+/[\w.-]+#)[1-9][0-9]*"
+)
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 LOCATIONS = (
     ("pending_bugs", "bug", False),
@@ -84,7 +87,9 @@ def validate_report(report: Report) -> list[str]:
         if not fields.get(key)
     ]
     if not OWN_ISSUE.fullmatch(str(fields.get("issue", ""))):
-        errors.append(f"{prefix}: issue must be {REPOSITORY}#<positive integer>")
+        errors.append(
+            f"{prefix}: use {TRACKER}<number> or a historical {REPOSITORY} issue"
+        )
     if not DATE.fullmatch(str(fields.get("opened", ""))):
         errors.append(f"{prefix}: opened must be an ISO date")
 

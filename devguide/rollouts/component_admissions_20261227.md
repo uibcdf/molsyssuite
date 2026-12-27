@@ -122,3 +122,47 @@ The suite inspected source and owner reports. No member engine, installation,
 scientific campaign or public release was qualified here. Ecosystem, CI and
 distribution reviews stay pending. Python transition membership, platform
 claims, consumer defaults and the frozen policy remain unchanged.
+
+## Starter verification
+
+The published [registration commit](https://git.uibcdf.org/MolI/MolSysSuite/src/commit/20166aa343637df56fb214ebada4d941edb8f626/suite.toml)
+is `20166aa343637df56fb214ebada4d941edb8f626`. Use that full SHA for
+`--admission-sha` with the current starter. The published policy tag resolves
+to the commit above. The frozen registry gains only the requested member.
+
+On Linux with Python 3.14.10 in `MolI_dev@3.14`, the official generator
+created four empty-stage projects. For each member, the current central
+checker passed with the published admission. Both generated tests passed
+per stage using the development pytest-receptor `1.2.3+6.g4687c72`.
+Ruff 0.16.5 and the offline indexes passed. These were serial source checks
+in disposable directories. They do not qualify the pinned test environment,
+an installed component, a hosted workflow or a laboratory workload budget.
+
+```bash
+python -B devtools/scripts/bootstrap_component.py "$stage" \
+  --repository "uibcdf/$member" --description "$description" --admission-sha "$sha"
+python -B devtools/scripts/check_repository.py "$stage" \
+  --repository "uibcdf/$member" --admission-root . --admission-sha "$sha"
+(cd "$stage" && ruff check . && ruff format --check . && \
+  python -B devtools/devguide_index.py --check && python -B -m pytest --receptor=llm -q)
+```
+
+A filled report exposed a gap that an empty queue could not detect. The
+initial Python template rejected the Forgejo owner URL and upstream issue.
+After updating the template, each generated index preserved the actual owner
+URL and accepted its central dependency. The [regression test](../../tests/test_governance.py)
+also distinguishes equal issue numbers on the two hosts and rejects foreign
+owners. The admission SHA remains the one above when the generator advances.
+
+The same staged projects failed the separate checker exported from
+`policy-v1.6.0` with `--skip-guide-content`. It rejected the verified Forgejo
+origin before evaluating the projects. [MolSysSuite #135](https://git.uibcdf.org/MolI/MolSysSuite/issues/135)
+tracks the frozen checker and hosted badge gap. The tag and remote are unchanged.
+
+On the actual member revisions, the instruction checks passed for ModelMT
+and ProteinMT. Their packages, callers and badges remain pending. T-Ruxy
+and Metabasis need local instruction and packaging reviews. The official
+synchronizer found two missing guide copies for T-Ruxy and six for Metabasis.
+After staging the eight copies in isolated clones, all ten new relationships
+matched and `check_vendored_guides.py` passed for the 117 relationships in
+that workspace. Only owner commits can establish delivery.

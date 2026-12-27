@@ -5,15 +5,20 @@ This repository implements the common issue-backed lifecycle defined by
 
 ## Identity and ownership
 
-Component-local work uses `__REPOSITORY__#<number>`. Suite-wide rules and coordinated
-changes use `uibcdf/molsyssuite`. Open the owning issue before creating a queued record.
+Use full [component issue URLs](https://git.uibcdf.org/MolI/__COMPONENT_NAME__/issues)
+for new internal reports. [MolSysSuite](https://git.uibcdf.org/MolI/MolSysSuite/issues)
+owns suite-wide rules and coordination. Use full Forgejo URLs for dependencies
+and keep historical GitHub references such as `__REPOSITORY__#<number>` intact.
+Open the owning issue before creating a queued record.
 Every queued document has an issue, although an incoming issue may await triage without
 a document.
 
 Agents follow the mandatory guide's
 [external-publication authorization rule](../MOLSYSSUITE_GUIDE.md#human-approval-for-external-issues-and-pull-requests).
-Before creating/publishing an issue or PR in a third-party repository outside
-`github.com/uibcdf`, obtain explicit
+Consult the [MolI Git operations guide](https://git.uibcdf.org/MolI/MolI-git/src/branch/main/MOLI_GIT_GUIDE.md)
+for the current tracker and push destination. Before creating or publishing
+an issue or PR in a third-party repository outside both `git.uibcdf.org` and
+the `uibcdf` organization on GitHub, obtain explicit
 permission from Diego Prada Gracia or Liliana Marisol Moreno Vargas. A remote
 draft PR counts. Without permission, prepare a reviewable internal finding for
 the human. The issue-first lifecycle and generic feedback duty do not authorize

@@ -1,6 +1,6 @@
 ---
 summary: One line describing the independently closable theme.
-issue: __REPOSITORY__#1
+issue: https://git.uibcdf.org/MolI/__COMPONENT_NAME__/issues/1
 status: open
 opened: 2026-01-01
 closed:
@@ -14,6 +14,8 @@ supersedes: []
 ---
 
 # Report title
+
+Replace the example issue URL with the owning Forgejo issue.
 
 ## What
 
