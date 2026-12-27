@@ -1,5 +1,58 @@
 # Coordination checkpoint
 
+## 2026-12-27 — Forgejo coordination
+
+Use [MolI/MolSysSuite](https://git.uibcdf.org/MolI/MolSysSuite/issues) for
+internal work. The [tracker map](ISSUE_TRACKING.md) connects the original
+GitHub issue numbers below to Forgejo, including 19 later recovery threads.
+The [bug](pending_bugs/README.md), [proposal](pending_proposals/README.md)
+and [archive](archive/README.md#report-index) indexes cover the reports in
+this checkout. Incoming issues can still be awaiting triage.
+
+### Registry and new members
+
+The [registry](../suite.toml) lists 22 members. Twenty carry `python-package`,
+MolSysSketcher carries `typescript-package` and MolSys-AI carries
+`governed-subsystem`. [LandscapeMT and ViableMT](https://git.uibcdf.org/MolI/MolSysSuite/issues/129)
+and [MembraneMT](https://git.uibcdf.org/MolI/MolSysSuite/issues/135) joined
+after the 19-member `policy-v1.6.0` snapshot. Use their
+[separate admission commits](new_component_starter_kit.md#immutable-policy-and-separate-admission)
+with the frozen policy. The [Python starter](new_component_starter_kit.md#generate-the-repository)
+now places the package at the checkout root and uses safe-path Python for
+the installed import check in both CI jobs. Existing layouts remain supported.
+
+The [ProteinMT admission request](https://git.uibcdf.org/MolI/MolSysSuite/issues/149),
+[ModelMT review](https://git.uibcdf.org/MolI/MolSysSuite/issues/146) and
+[Metabasis proposal](https://git.uibcdf.org/MolI/MolSysSuite/issues/148)
+remain outside the registered membership. The
+[BindingInterface decision of 24 November](native_interface_characterization.md)
+records the accepted source profiles and the PeptideMT P2 export expectations.
+
+### Validation and pending decisions
+
+- Follow the [interim Linux procedure](https://git.uibcdf.org/MolI/MolI/src/branch/main/devguide/policies/interim_linux_validation_and_conda.md)
+  while automated execution is paused. Preserve hosted workflow definitions.
+  For full runs on Ixtlilton, coordinate the [site turn and limits](https://git.uibcdf.org/MolI/MolI-Infraestructura/src/branch/main/operations/ixtlilton-local-ci.md#interim-manual-work-on-ixtlilton)
+  and record the tested commit, environment, command and result in the owning thread.
+- [Environment qualification](https://git.uibcdf.org/MolI/MolSysSuite/issues/107)
+  remains open. Keep the [shared prefix pause](development_workspace.md#controlled-name-migration-and-future-production-profiles)
+  in effect. The [production recipe](production_environment_profiles.md) is a candidate.
+- [Policy adoption](https://git.uibcdf.org/MolI/MolSysSuite/issues/17) tracks
+  each owner's caller and validation separately from guide delivery. On
+  case-sensitive filesystems, `adoption_status.py` currently looks for
+  `molsyssuite/` and can report the central row and common guide source as
+  unavailable for a `MolSysSuite/` checkout. Use
+  `python devtools/scripts/check_vendored_guides.py ..` to compare local copies
+  independently of that inventory.
+- The [generated dependency view](component_dependencies.md) matches the registry.
+  [Manifest reconciliation](https://git.uibcdf.org/MolI/MolSysSuite/issues/141)
+  covers OpenCASTp, AlloMT, LandscapeMT, ViableMT and MembraneMT. Review the
+  member manifests before planning installations. The [headless installation
+  review](https://git.uibcdf.org/MolI/MolSysSuite/issues/142) leaves the
+  MolSysMT–MolSysViewer dependency cycle in place.
+
+## Earlier checkpoints
+
 **Current — 2026-11-17: ArgDigest and DepDigest proposals and CI-profile review.**
 [ArgDigest PR #56](https://github.com/uibcdf/argdigest/pull/56) and
 [DepDigest PR #51](https://github.com/uibcdf/depdigest/pull/51) adopt the

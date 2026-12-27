@@ -32,9 +32,10 @@ closable themes.
 Consult the [MolI Git operations guide](https://git.uibcdf.org/MolI/MolI-git/src/branch/main/MOLI_GIT_GUIDE.md)
 for current trackers. Use full URLs for new Forgejo issue references. The central suite queue accepts these URLs in front matter. Member-owned report validators follow their adoption process.
 
-The issue reference is the stable identity. Local work uses the owning member's issue;
-suite-wide work uses `uibcdf/molsyssuite`. Use full URLs for new cross-repository references and preserve historical
-`uibcdf/<repo>#<number>` identities. Cite the issue from a sibling developer guide.
+The issue reference is the stable identity. Local work uses the owning member's
+issue. File internal suite-wide work in [MolI/MolSysSuite](https://git.uibcdf.org/MolI/MolSysSuite/issues).
+Preserve historical `uibcdf/<repo>#<number>` identities and use the
+[tracker map](ISSUE_TRACKING.md) to locate recovered threads.
 
 The owning `issue` always belongs to the responsible MolSysSuite repository. Dependency
 fields such as `blocked_by` and `supersedes` may also use an upstream issue URL or a historical identity in
@@ -52,7 +53,7 @@ Every queued or archived report starts with:
 ```yaml
 ---
 summary: One line describing the theme.
-issue: uibcdf/<owning-repository>#1
+issue: https://git.uibcdf.org/MolI/<owning-repository>/issues/<number>
 status: open
 opened: 2026-09-06
 closed:
@@ -95,8 +96,8 @@ permission request; declined or deferred human disclosure does not authorize
 publishing confidential material. Ordinary authorized reporting remains due.
 
 Agents also follow the [external-publication authorization rule](cross_component_feedback.md#agents-external-publication-authorization).
-Before creating/publishing an issue or PR in a third-party repository outside
-`github.com/uibcdf`, obtain explicit
+Before creating or publishing an issue or PR outside both `git.uibcdf.org`
+and the `uibcdf` organization on GitHub, obtain explicit
 permission from Diego Prada Gracia or Liliana Marisol Moreno Vargas. A remote
 draft PR counts. Without it, keep a reviewable report internally and hand it to
 the human; the issue-first queue lifecycle does not require an unauthorized
@@ -229,9 +230,9 @@ Every member repository provides, either directly or through documented equivale
 - an offline validator for identity, metadata, status and index consistency;
 - contributor guidance that links this protocol and explains local paths and commands.
 
-The offline validator is the mandatory merge gate. Network synchronization with the
-GitHub board is a separate authenticated operation and may be manual or automated, but
-it must be performed when filing and closing tracked reports. A temporary rollout may
+The offline validator is the mandatory merge gate. Synchronize the owning tracker
+when filing and closing tracked reports. This separate authenticated operation
+may be manual or automated. A temporary rollout may
 document missing machinery; it may not redefine the shared meanings.
 
 ## Labels
@@ -240,29 +241,33 @@ document missing machinery; it may not redefine the shared meanings.
 - state, zero or one: `in-progress`, `blocked`, `partial`;
 - triage: `needs-triage` for reports not yet attended.
 
-No state label means open and unstarted. GitHub's closed state represents completion; a
-separate `done` label is unnecessary.
+An open issue without a state label is unstarted. The tracker's closed state
+represents completion.
 
 ### Cross-component relationships
 
 When work owned by one repository is requested, consumed, blocked or otherwise affected
 by another registered MolSysSuite component, add `component:<name>` for each related
-component. For example, an SDF-support issue owned by MolSysMT and required by DockingMT
-uses `component:dockingmt`. Do not add `component:molsysmt` to an issue already owned by
+component. An SDF-support issue owned by MolSysMT and required by BindingMT
+uses `component:bindingmt`. Do not add `component:molsysmt` to an issue already owned by
 MolSysMT. Central MolSysSuite issues may name every affected component.
 
 The label is a searchable index, not evidence. The issue body must state the relationship
 and link the related issue, requirement or concrete use case. Multiple labels are allowed;
 relation types remain in prose rather than multiplying label namespaces.
 
-Names, color and descriptions derive from `suite.toml`. Labels are created on demand to
-avoid preloading every repository with every possible component. From the central
-checkout, create or repair a label before applying it with GitHub's native issue command:
+Names, colors and descriptions derive from `suite.toml`. Create labels on demand.
+For internal issues, check the destination and available labels in Forgejo.
+Use `fj -H git.uibcdf.org issue edit <repo>#<number> labels --add component:bindingmt`
+to apply an existing label for BindingMT.
+
+The central `component_issue_labels.py` tool operates on GitHub. For a public
+GitHub report, create or repair the label before applying it to the issue.
 
 ```bash
 python devtools/scripts/component_issue_labels.py \
-  --repository molsysmt --component dockingmt --write
-gh issue edit 215 --repo uibcdf/molsysmt --add-label component:dockingmt
+  --repository molsysmt --component bindingmt --write
+gh issue edit "$issue_number" --repo uibcdf/molsysmt --add-label component:bindingmt
 ```
 
 Audit every existing `component:` label without modifying GitHub:
@@ -282,7 +287,9 @@ GitHub security advisory. The public protocol resumes after a fix can be disclos
 
 ## Automated checks
 
-The central repository runs locally:
+From the central repository, regenerate the active and archived report indexes
+and validate the results. To check them without writing, use
+`python devtools/scripts/devguide_index.py --check`.
 
 ```bash
 python devtools/scripts/devguide_index.py

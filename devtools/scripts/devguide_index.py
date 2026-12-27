@@ -1,19 +1,27 @@
-"""Render queue indexes from report front matter."""
+"""Render the active queue and archive indexes from report front matter."""
 
 from __future__ import annotations
 
 import argparse
 import sys
+from pathlib import Path
 
 try:
     from devtools.scripts.devguide_reports import (
+        CLOSED_STATUSES,
         OPEN_STATUSES,
         ROOT,
         Report,
         validate_all,
     )
 except ImportError:
-    from devguide_reports import OPEN_STATUSES, ROOT, Report, validate_all
+    from devguide_reports import (
+        CLOSED_STATUSES,
+        OPEN_STATUSES,
+        ROOT,
+        Report,
+        validate_all,
+    )
 
 
 BEGIN = "<!-- generated: devguide_index -->"
@@ -21,12 +29,16 @@ END = "<!-- /generated -->"
 QUEUES = {
     "bug": ROOT / "devguide" / "pending_bugs" / "README.md",
     "proposal": ROOT / "devguide" / "pending_proposals" / "README.md",
+    "archive": ROOT / "devguide" / "archive" / "README.md",
 }
 HEADINGS = {
     "active": "In progress",
     "partial": "Partially resolved",
     "blocked": "Blocked",
     "open": "Open",
+    "resolved": "Resolved",
+    "withdrawn": "Withdrawn",
+    "superseded": "Superseded",
 }
 
 
@@ -37,20 +49,29 @@ def _issue_link(reference: str) -> str:
     return f"[#{number}](https://github.com/{repository}/issues/{number})"
 
 
-def _render(reports: list[Report]) -> str:
+def _render(reports: list[Report], directory: Path) -> str:
     if not reports:
         return "*No entries.*"
     lines: list[str] = []
-    for status in OPEN_STATUSES:
+    for status in OPEN_STATUSES + CLOSED_STATUSES:
         group = sorted(
             (report for report in reports if report.fields["status"] == status),
-            key=lambda report: report.path.name,
+            key=lambda report: report.path,
         )
         if not group:
             continue
+        if status in CLOSED_STATUSES:
+            group.sort(key=lambda report: str(report.fields["closed"]), reverse=True)
         lines.extend((f"### {HEADINGS[status]} ({len(group)})", ""))
         for report in group:
             fields = report.fields
+            path = report.path.relative_to(directory).as_posix()
+            issue = _issue_link(str(fields["issue"]))
+            if report.archived:
+                lines.append(
+                    f"- {fields['closed']} · {issue} · [{fields['summary']}]({path})"
+                )
+                continue
             qualifiers = [
                 str(fields[key])
                 for key in ("severity", "verification")
@@ -58,8 +79,7 @@ def _render(reports: list[Report]) -> str:
             ]
             suffix = f" *({', '.join(qualifiers)})*" if qualifiers else ""
             lines.append(
-                f"- [`{report.path.name}`]({report.path.name}) — "
-                f"{_issue_link(str(fields['issue']))} — {fields['summary']}{suffix}"
+                f"- [`{path}`]({path}) — {issue} — {fields['summary']}{suffix}"
             )
         lines.append("")
     return "\n".join(lines).rstrip()
@@ -79,11 +99,10 @@ def process(check: bool) -> list[str]:
         raise ValueError("\n".join(errors))
     stale: list[str] = []
     for kind, readme in QUEUES.items():
-        selected = [
-            report for report in reports if report.kind == kind and not report.archived
-        ]
-        updated = _replace(readme.read_text(encoding="utf-8"), _render(selected))
-        if updated == readme.read_text(encoding="utf-8"):
+        selected = [report for report in reports if report.kind == kind]
+        original = readme.read_text(encoding="utf-8")
+        updated = _replace(original, _render(selected, readme.parent))
+        if updated == original:
             continue
         stale.append(readme.relative_to(ROOT).as_posix())
         if not check:
@@ -106,7 +125,7 @@ def main() -> int:
     for path in stale:
         print(f"wrote {path}")
     if arguments.check:
-        print("Generated queue indexes are current.")
+        print("Generated queue and archive indexes are current.")
     return 0
 
 

@@ -15,6 +15,9 @@ supersedes: []
 
 # Title describing the theme, not its preferred solution
 
+For a new internal report, replace the entire `uibcdf/molsyssuite#000`
+value with the owning Forgejo issue URL. See the [reporting protocol](../reporting_protocol.md).
+
 **Reported:** Date and how this surfaced.
 **Status:** One line agreeing with the `status` field.
 

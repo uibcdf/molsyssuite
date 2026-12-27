@@ -1,10 +1,11 @@
 # Issue tracking
 
-Use the [private Forgejo tracker](https://git.uibcdf.org/MolI/molsyssuite/issues) for internal work.
-GitHub continues to receive [public reports](https://github.com/uibcdf/molsyssuite/issues) and holds
-historical references. Cite internal work as `MolI/molsyssuite#number` or use the
-full Forgejo URL. Retain `uibcdf/molsyssuite#number` in existing source records.
-Numbers cited in the imported source text retain their GitHub meaning.
+Use the [private Forgejo tracker](https://git.uibcdf.org/MolI/MolSysSuite/issues)
+for internal work and full Forgejo URLs for new references. GitHub receives
+[public reports](https://github.com/uibcdf/molsyssuite/issues). Preserve
+`uibcdf/molsyssuite#number` and the meaning of numbers in imported text.
+Consult the [original import](#github-to-forgejo) and
+[later recovery](#later-recovery-in-forgejo) before following a historical number.
 
 ## GitHub to Forgejo
 
@@ -123,11 +124,42 @@ shows the number copied and the count reported by GitHub.
 | [#204](https://github.com/uibcdf/molsyssuite/issues/204) | [#106](https://git.uibcdf.org/MolI/molsyssuite/issues/106) | closed | 1 / 1 |
 | [#205](https://github.com/uibcdf/molsyssuite/issues/205) | [#18](https://git.uibcdf.org/MolI/molsyssuite/issues/18) | open | 0 / 0 |
 
+## Later recovery in Forgejo
+
+The following 19 Forgejo threads identify their GitHub source in the title.
+The mapping was checked on 2026-12-27. The evidence column retains the
+original location of each historical reference. [Forgejo #110](https://git.uibcdf.org/MolI/MolSysSuite/issues/110)
+contains fragments of [GitHub #199](https://github.com/uibcdf/molsyssuite/issues/199).
+Check the individual thread for the scope of
+recovery before relying on its discussion or closure.
+
+| GitHub | Forgejo | Original reference |
+| --- | --- | --- |
+| [#82](https://github.com/uibcdf/molsyssuite/issues/82) | [#128](https://git.uibcdf.org/MolI/MolSysSuite/issues/128) | [molsyssuite, CHECKPOINT.md:1840](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/CHECKPOINT.md#L1840) |
+| [#108](https://github.com/uibcdf/molsyssuite/issues/108) | [#111](https://git.uibcdf.org/MolI/MolSysSuite/issues/111) | [molsyssuite, shared_conda_environment_tools_108_20261007.json:112](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/rollouts/shared_conda_environment_tools_108_20261007.json#L112) |
+| [#140](https://github.com/uibcdf/molsyssuite/issues/140) | [#112](https://git.uibcdf.org/MolI/MolSysSuite/issues/112) | [moli-storage, README.md:69](https://git.uibcdf.org/MolI/moli-storage/src/commit/aab3d6379144d3bc76f268b9eea23264194e2c14/README.md#L69) |
+| [#162](https://github.com/uibcdf/molsyssuite/issues/162) | [#113](https://git.uibcdf.org/MolI/MolSysSuite/issues/113) | [molsyssuite, README.md:26](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/pending_proposals/README.md#L26) |
+| [#163](https://github.com/uibcdf/molsyssuite/issues/163) | [#114](https://git.uibcdf.org/MolI/MolSysSuite/issues/114) | [molsyssuite, README.md:23](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/archive/README.md#L23) |
+| [#166](https://github.com/uibcdf/molsyssuite/issues/166) | [#115](https://git.uibcdf.org/MolI/MolSysSuite/issues/115) | [molsyssuite, README.md:13](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/archive/README.md#L13) |
+| [#173](https://github.com/uibcdf/molsyssuite/issues/173) | [#116](https://git.uibcdf.org/MolI/MolSysSuite/issues/116) | [molsyssuite, README.md:15](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/archive/README.md#L15) |
+| [#174](https://github.com/uibcdf/molsyssuite/issues/174) | [#117](https://git.uibcdf.org/MolI/MolSysSuite/issues/117) | [molsyssuite, README.md:17](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/archive/README.md#L17) |
+| [#175](https://github.com/uibcdf/molsyssuite/issues/175) | [#118](https://git.uibcdf.org/MolI/MolSysSuite/issues/118) | [molsyssuite, README.md:19](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/archive/README.md#L19) |
+| [#176](https://github.com/uibcdf/molsyssuite/issues/176) | [#119](https://git.uibcdf.org/MolI/MolSysSuite/issues/119) | [molsyssuite, CHECKPOINT.md:525](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/CHECKPOINT.md#L525) |
+| [#177](https://github.com/uibcdf/molsyssuite/issues/177) | [#120](https://git.uibcdf.org/MolI/MolSysSuite/issues/120) | [molsyssuite, README.md:43](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/archive/README.md#L43) |
+| [#178](https://github.com/uibcdf/molsyssuite/issues/178) | [#121](https://git.uibcdf.org/MolI/MolSysSuite/issues/121) | [molsyssuite, dependency_route_preflight.md:496](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/dependency_route_preflight.md#L496) |
+| [#182](https://github.com/uibcdf/molsyssuite/issues/182) | [#122](https://git.uibcdf.org/MolI/MolSysSuite/issues/122) | [molsyssuite, README.md:33](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/archive/README.md#L33) |
+| [#184](https://github.com/uibcdf/molsyssuite/issues/184) | [#123](https://git.uibcdf.org/MolI/MolSysSuite/issues/123) | [molsyssuite, README.md:35](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/archive/README.md#L35) |
+| [#189](https://github.com/uibcdf/molsyssuite/issues/189) | [#124](https://git.uibcdf.org/MolI/MolSysSuite/issues/124) | [molsyssuite, README.md:41](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/archive/README.md#L41) |
+| [#190](https://github.com/uibcdf/molsyssuite/issues/190) | [#125](https://git.uibcdf.org/MolI/MolSysSuite/issues/125) | [molsyssuite, README.md:53](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/archive/README.md#L53) |
+| [#195](https://github.com/uibcdf/molsyssuite/issues/195) | [#126](https://git.uibcdf.org/MolI/MolSysSuite/issues/126) | [molsyssuite, native_interface_characterization.md:5](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/native_interface_characterization.md#L5) |
+| [#198](https://github.com/uibcdf/molsyssuite/issues/198) | [#127](https://git.uibcdf.org/MolI/MolSysSuite/issues/127) | [molsyssuite, receive_pharmacophoremt_060.md:3](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/archive/receive_pharmacophoremt_060.md#L3) |
+| [#199](https://github.com/uibcdf/molsyssuite/issues/199) | [#110](https://git.uibcdf.org/MolI/MolSysSuite/issues/110) | [molsyssuite, README.md:17](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/pending_proposals/README.md#L17) |
+
 ## Historical references awaiting recovery
 
-These references occur in versioned documents or commits and were absent
-from the authenticated GitHub listing. The evidence identifies the reference.
-Verify authorship and availability when the source becomes accessible.
+The original GitHub export missed these references from documents or commits.
+Verify the source and authorship as recovery proceeds. Move confirmed mappings
+to the later recovery table and retain their original evidence.
 
 | GitHub | Type | Evidence |
 | --- | --- | --- |
@@ -163,7 +195,6 @@ Verify authorship and availability when the source becomes accessible.
 | [#72](https://github.com/uibcdf/molsyssuite/issues/72) | Issue | [molsyssuite, audit_opencastp_auxiliary_governance.md:3](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/archive/audit_opencastp_auxiliary_governance.md#L3) |
 | [#76](https://github.com/uibcdf/molsyssuite/issues/76) | Issue | [molsyssuite, README.md:85](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/archive/README.md#L85) |
 | [#79](https://github.com/uibcdf/molsyssuite/issues/79) | Issue | [molsyssuite, cross_component_feedback.md:135](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/cross_component_feedback.md#L135) |
-| [#82](https://github.com/uibcdf/molsyssuite/issues/82) | Issue | [molsyssuite, CHECKPOINT.md:1840](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/CHECKPOINT.md#L1840) |
 | [#83](https://github.com/uibcdf/molsyssuite/issues/83) | Issue | [molsyssuite, cross_component_feedback.md:75](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/cross_component_feedback.md#L75) |
 | [#84](https://github.com/uibcdf/molsyssuite/issues/84) | Issue | [molsyssuite, archive_tags_84.json:680](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/rollouts/archive_tags_84.json#L680) |
 | [#94](https://github.com/uibcdf/molsyssuite/issues/94) | Issue | [molsyssuite, direct_push_instructions_94.json:436](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/rollouts/direct_push_instructions_94.json#L436) |
@@ -171,7 +202,6 @@ Verify authorship and availability when the source becomes accessible.
 | [#102](https://github.com/uibcdf/molsyssuite/issues/102) | Issue | [molsyssuite, private_member_audit_recovery_102_20261010.json:18](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/rollouts/private_member_audit_recovery_102_20261010.json#L18) |
 | [#106](https://github.com/uibcdf/molsyssuite/issues/106) | Issue | [molsyssuite, README.md:29](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/pending_proposals/README.md#L29) |
 | [#107](https://github.com/uibcdf/molsyssuite/issues/107) | Issue | [molsyssuite, dependency_route_preflight.md:4](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/dependency_route_preflight.md#L4) |
-| [#108](https://github.com/uibcdf/molsyssuite/issues/108) | Issue | [molsyssuite, shared_conda_environment_tools_108_20261007.json:112](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/rollouts/shared_conda_environment_tools_108_20261007.json#L112) |
 | [#109](https://github.com/uibcdf/molsyssuite/issues/109) | Issue | [molsyssuite, qualify_context_specific_directory_installations.md:3](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/archive/qualify_context_specific_directory_installations.md#L3) |
 | [#110](https://github.com/uibcdf/molsyssuite/issues/110) | Issue | [molsyssuite, installed_import_roots_110_20261007.json:175](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/rollouts/installed_import_roots_110_20261007.json#L175) |
 | [#111](https://github.com/uibcdf/molsyssuite/issues/111) | Issue | [molsyssuite, README.md:79](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/archive/README.md#L79) |
@@ -183,7 +213,6 @@ Verify authorship and availability when the source becomes accessible.
 | [#119](https://github.com/uibcdf/molsyssuite/issues/119) | Issue | [molsyssuite, use_version_only_release_titles.md:3](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/archive/use_version_only_release_titles.md#L3) |
 | [#131](https://github.com/uibcdf/molsyssuite/issues/131) | Issue | [pharmacophoremt, README.md:28](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/79fc8532dbe4c53d90ae27b9c9ec873eb7af589a/README.md#L28) |
 | [#139](https://github.com/uibcdf/molsyssuite/issues/139) | Issue | [molsyssuite, README.md:10](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/pending_bugs/README.md#L10) |
-| [#140](https://github.com/uibcdf/molsyssuite/issues/140) | Issue | [moli-storage, README.md:69](https://git.uibcdf.org/MolI/moli-storage/src/commit/aab3d6379144d3bc76f268b9eea23264194e2c14/README.md#L69) |
 | [#149](https://github.com/uibcdf/molsyssuite/issues/149) | Issue | [molsyssuite, README.md:67](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/archive/README.md#L67) |
 | [#150](https://github.com/uibcdf/molsyssuite/issues/150) | Issue | [molsyssuite, README.md:65](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/archive/README.md#L65) |
 | [#151](https://github.com/uibcdf/molsyssuite/issues/151) | Issue | [molsyssuite, README.md:61](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/archive/README.md#L61) |
@@ -193,23 +222,7 @@ Verify authorship and availability when the source becomes accessible.
 | [#159](https://github.com/uibcdf/molsyssuite/issues/159) | Issue | [molsyssuite, cross_component_feedback.md:86](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/cross_component_feedback.md#L86) |
 | [#160](https://github.com/uibcdf/molsyssuite/issues/160) | Issue | [molsyssuite, README.md:57](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/archive/README.md#L57) |
 | [#161](https://github.com/uibcdf/molsyssuite/issues/161) | Issue | [molsyssuite, frontend_dom_pattern_161_20261103.json:172](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/rollouts/frontend_dom_pattern_161_20261103.json#L172) |
-| [#162](https://github.com/uibcdf/molsyssuite/issues/162) | Issue | [molsyssuite, README.md:26](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/pending_proposals/README.md#L26) |
-| [#163](https://github.com/uibcdf/molsyssuite/issues/163) | Issue | [molsyssuite, README.md:23](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/archive/README.md#L23) |
-| [#166](https://github.com/uibcdf/molsyssuite/issues/166) | Issue | [molsyssuite, README.md:13](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/archive/README.md#L13) |
 | [#167](https://github.com/uibcdf/molsyssuite/issues/167) | Issue | [molsyssuite, README.md:35](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/pending_proposals/README.md#L35) |
-| [#173](https://github.com/uibcdf/molsyssuite/issues/173) | Issue | [molsyssuite, README.md:15](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/archive/README.md#L15) |
-| [#174](https://github.com/uibcdf/molsyssuite/issues/174) | Issue | [molsyssuite, README.md:17](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/archive/README.md#L17) |
-| [#175](https://github.com/uibcdf/molsyssuite/issues/175) | Issue | [molsyssuite, README.md:19](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/archive/README.md#L19) |
-| [#176](https://github.com/uibcdf/molsyssuite/issues/176) | Issue | [molsyssuite, CHECKPOINT.md:525](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/CHECKPOINT.md#L525) |
-| [#177](https://github.com/uibcdf/molsyssuite/issues/177) | Issue | [molsyssuite, README.md:43](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/archive/README.md#L43) |
-| [#178](https://github.com/uibcdf/molsyssuite/issues/178) | Issue | [molsyssuite, dependency_route_preflight.md:496](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/dependency_route_preflight.md#L496) |
-| [#182](https://github.com/uibcdf/molsyssuite/issues/182) | Issue | [molsyssuite, README.md:33](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/archive/README.md#L33) |
-| [#184](https://github.com/uibcdf/molsyssuite/issues/184) | Issue | [molsyssuite, README.md:35](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/archive/README.md#L35) |
-| [#189](https://github.com/uibcdf/molsyssuite/issues/189) | Issue | [molsyssuite, README.md:41](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/archive/README.md#L41) |
-| [#190](https://github.com/uibcdf/molsyssuite/issues/190) | Issue | [molsyssuite, README.md:53](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/archive/README.md#L53) |
-| [#195](https://github.com/uibcdf/molsyssuite/issues/195) | Issue | [molsyssuite, native_interface_characterization.md:5](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/native_interface_characterization.md#L5) |
-| [#198](https://github.com/uibcdf/molsyssuite/issues/198) | Issue | [molsyssuite, receive_pharmacophoremt_060.md:3](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/archive/receive_pharmacophoremt_060.md#L3) |
-| [#199](https://github.com/uibcdf/molsyssuite/issues/199) | Issue | [molsyssuite, README.md:17](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/pending_proposals/README.md#L17) |
 | [#105](https://github.com/uibcdf/molsyssuite/pull/105) | Pull request | [ackredit, distribution_adoption_runtime_review.md:108](https://git.uibcdf.org/MolI/ackredit/src/commit/c427fc344759292a4c6565d6ea83054efb07a0fa/devguide/archive/distribution_adoption_runtime_review.md#L108) |
 | #6 | Unclassified | [molsyssuite, python_ecosystem_policy.md:6](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/python_ecosystem_policy.md#L6) |
 | #13 | Unclassified | [molsyssuite, reporting_lifecycle_wave_1.md:3](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/rollouts/reporting_lifecycle_wave_1.md#L3) |
@@ -221,7 +234,6 @@ Numbering gaps without a documented reference (4)
 
 #2, #58, #145, #154.
 
-282 comments remain pending across 65 imported threads.
+The 2026-11-19 import left 282 comments pending across 65 threads.
 Append recovered comments to the mapped thread using their original IDs and
-provenance. Extend the table with the source ID and Forgejo number when a
-missing issue is recovered.
+provenance. Record subsequent recovery separately from the original import counts.

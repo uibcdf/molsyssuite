@@ -1,9 +1,9 @@
 # Suite-wide rollouts
 
-Rollouts apply an accepted policy or contract across member repositories. They are not
-proposals: the decision is already normative. Their documents hold the changing adoption
-matrix and link local implementation issues; the central issue holds public state and the
-final outcome.
+Rollouts apply an accepted policy or contract across member repositories.
+Each record links the implementation issues and identifies the evidence for
+its reporting period. Use the [tracker map](../ISSUE_TRACKING.md) to follow
+historical issues into Forgejo.
 
 - [`policy_v1.md`](policy_v1.md) — `uibcdf/molsyssuite#6` — adoption of the Python,
   Ruff and governance baseline.
@@ -20,3 +20,10 @@ final outcome.
   role identity and evidence-badge design, with component adoption still pending.
 
 - [`conda_publication.md`](conda_publication.md) — Conda profiles, shared verifier/guard adoption and the central metapackage exception.
+- [`installed_noarch_88_89.md`](installed_noarch_88_89.md) — installed-file testing and provenance.
+- [`python_distribution.md`](python_distribution.md) — package and publication readiness by member.
+- [`macos_arm64.md`](macos_arm64.md) — Apple Silicon source and platform review.
+- [`coverage_badges.md`](coverage_badges.md) — coverage reporting and badge evidence.
+- [`quantity_boundaries.md`](quantity_boundaries.md) — unit authority and physical quantity interchange.
+- [`working_instructions.md`](working_instructions.md) — shared and repository-specific instructions.
+- [`reporting_lifecycle_wave_1.md`](reporting_lifecycle_wave_1.md) — initial reporting lifecycle rollout.

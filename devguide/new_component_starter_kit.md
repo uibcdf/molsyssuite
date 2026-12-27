@@ -221,6 +221,11 @@ The initial qualification below remains necessary before admission claims.
 
 ## First-commit checklist
 
+During the automation pause, follow MolI's [interim Linux validation
+procedure](https://git.uibcdf.org/MolI/MolI/src/branch/main/devguide/policies/interim_linux_validation_and_conda.md).
+Preserve the generated workflows and defer the hosted runs in step 5.
+Record the manual result and outstanding checks in the owning Forgejo thread.
+
 1. Run `python devtools/devguide_index.py --check` and
    `python -m pytest --receptor=llm` in the inherited routine Python version.
 2. Run `ruff check .` and `ruff format --check .`.

@@ -14,7 +14,7 @@ and coordinated through uibcdf/molsyssuite#79. Use
 inventory. `--check-publishers WORKSPACE` detects caller drift against fetched
 main; `--observe-publishers WORKSPACE` emits a fresh observation for review.
 This inventory records configured adoption and scope, not release qualification.
-The [active impact-notice record](../pending_proposals/shared_provider_impact_notices.md)
+The [archived impact-notice record](../archive/shared_provider_impact_notices.md)
 explains complete membership, refresh commands and the source-inspection limits.
 
 | Consumer/profile | Measured evidence | Adoption and remaining scope |

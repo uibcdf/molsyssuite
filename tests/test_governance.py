@@ -21,6 +21,7 @@ from devtools.scripts import (
     check_repository,
     check_vendored_guides,
     component_issue_labels,
+    devguide_index,
     devguide_reports,
     repository_badges,
     suite_policy,
@@ -46,6 +47,46 @@ class GovernanceTests(unittest.TestCase):
                 timeout=60,
             )
         self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
+
+    def test_archive_index_checks_all_closures_and_preserves_notes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            readme = root / "README.md"
+            notes = "Historical closure notes\n"
+            original = f"{devguide_index.BEGIN}\n{devguide_index.END}\n{notes}"
+            readme.write_text(original)
+            reports = [
+                devguide_reports.Report(
+                    path=root / "history" / f"{status}.md",
+                    fields={
+                        "status": status,
+                        "closed": "2026-12-01",
+                        "issue": "https://git.uibcdf.org/MolI/MolSysSuite/issues/17",
+                        "summary": f"Example {status}",
+                    },
+                    kind="archive",
+                    archived=True,
+                )
+                for status in devguide_reports.CLOSED_STATUSES
+            ]
+            with (
+                mock.patch.object(devguide_index, "ROOT", root),
+                mock.patch.object(devguide_index, "QUEUES", {"archive": readme}),
+                mock.patch.object(
+                    devguide_index, "validate_all", return_value=(reports, [])
+                ),
+            ):
+                self.assertEqual(devguide_index.process(check=True), ["README.md"])
+                self.assertEqual(readme.read_text(), original)
+                self.assertEqual(devguide_index.process(check=False), ["README.md"])
+                self.assertEqual(devguide_index.process(check=True), [])
+            updated = readme.read_text()
+            self.assertTrue(updated.endswith(notes))
+            for report in reports:
+                self.assertIn(f"(history/{report.path.name})", updated)
+            self.assertIn(
+                "[#17](https://git.uibcdf.org/MolI/MolSysSuite/issues/17)", updated
+            )
 
     def test_registry_contains_the_agreed_members(self):
         data = tomllib.loads((ROOT / "suite.toml").read_text(encoding="utf-8"))

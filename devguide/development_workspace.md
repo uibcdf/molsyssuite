@@ -21,9 +21,9 @@ new suite development environments use `MolSysSuite_dev@<python>`;
 `MolSysSuite@<python>` and `MolI@<python>` production profiles require their own
 runtime purposes, package/engine closure, clean install and reproducibility;
 these names do not create a production environment or change metapackage names.
-The [production-profile design](production_environment_profiles.md) records
-purpose, installed artifact/engine closure, qualification and reproducibility
-requirements, with implementation explicitly pending.
+The [production profile](production_environment_profiles.md) identifies the
+first [candidate recipe](../devtools/conda-envs/molsyssuite-prod-py314.yaml)
+and the installed artifact, engine and reproducibility checks still due.
 
 Preserve the existing `molsyssuite@uibcdf_3.14` prefix and its original receipts.
 The #82 shared-prefix pause stays in force. Create a separate replacement from
