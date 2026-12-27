@@ -24,9 +24,16 @@ the installed import check in both CI jobs. Existing layouts remain supported.
 The [ProteinMT admission request](https://git.uibcdf.org/MolI/MolSysSuite/issues/149),
 [ModelMT review](https://git.uibcdf.org/MolI/MolSysSuite/issues/146) and
 [Metabasis proposal](https://git.uibcdf.org/MolI/MolSysSuite/issues/148)
-remain outside the registered membership. The
-[BindingInterface decision of 24 November](native_interface_characterization.md)
-records the accepted source profiles and the PeptideMT P2 export expectations.
+remain outside the registered membership.
+
+### Consumer decisions
+
+- [BindingInterface](native_interface_characterization.md#peptidemt-exchanges)
+  accepts both P1 cases, P2 correspondence and P3 saved-result views at the
+  tested revisions. BindingSite K/N and T1 remain separate.
+- [MolSysSketcher P0.4](pending_proposals/admit_molsyssketcher_typescript.md#private-p04-decision)
+  is complete for the original private archive and installed linked consumers.
+  The later candidate has a different digest. Public qualification stays open.
 
 ### Validation and pending decisions
 

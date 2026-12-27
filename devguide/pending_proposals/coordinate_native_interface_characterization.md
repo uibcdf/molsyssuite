@@ -102,3 +102,12 @@ supplies the input, composed map and independent expectations. The public export
 and save/read evidence are pending in
 [PeptideMT #15](https://git.uibcdf.org/MolI/peptidemt/issues/15) and its receiving
 in [BindingMT #44](https://git.uibcdf.org/MolI/bindingmt/issues/44).
+
+## PeptideMT decision — 2026-12-27
+
+The [suite review](../native_interface_characterization.md#peptidemt-exchanges)
+accepts P2, P3 and both P1 cases for the recorded exports and readbacks.
+The second P1 was still pending in the [original request](https://git.uibcdf.org/MolI/MolSysSuite/issues/126#issuecomment-11580).
+The [subsequent replay](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11732)
+addresses that request. Keep the wider record partial for independent
+qualification. BindingSite K/N and T1 remain with their separate owner.

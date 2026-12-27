@@ -58,7 +58,7 @@ documented tested local adapter for this artifact kind. Python-only noarch SDKs
 remain Python-only; do not silently substitute a generic profile into them.
 
 The central provider fixture, adversarial guards and a real private fixture
-archive qualify the engineering mechanism only. MolSysSketcher's original
-component archive, installed visual consumers, platform claims and public release
-remain owner-local follow-up under #199. No private 0.0.0 bootstrap artifact is
-a selected component release.
+archive qualify the engineering mechanism only. The [private P0.4 decision](pending_proposals/admit_molsyssketcher_typescript.md#private-p04-decision)
+records MolSysSketcher's original archive and installed linked consumers.
+Additional hosts, platform claims and public release remain with the owners
+under [Forgejo #110](https://git.uibcdf.org/MolI/MolSysSuite/issues/110).

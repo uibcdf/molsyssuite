@@ -1,8 +1,10 @@
 # Native interface characterization: bounded shared review
 
-Status: **bounded shared source disposition received; per-consumer acceptance partial**,
-2026-11-15 Mexico City / 2026-11-16 UTC, under
-[MolSysSuite #195](https://github.com/uibcdf/molsyssuite/issues/195).
+**Current decision, 2026-12-27.** The [PeptideMT exchanges](#peptidemt-exchanges)
+are accepted for the tested source revisions and saved inputs under
+[MolSysSuite #126](https://git.uibcdf.org/MolI/MolSysSuite/issues/126).
+The earlier [MolSysSuite #195](https://github.com/uibcdf/molsyssuite/issues/195)
+review and November checkpoints below preserve the status at each date.
 The initial 2026-11-12 proposal review is supplemented by the immutable molecular
 owner contract and delivered BindingMT native/saved-result profiles below. This
 central receiving introduces no scientific API, record schema, dependency floor
@@ -180,7 +182,7 @@ Owner tests freeze expectations and tolerances before interpreting outputs.
 Start with small serial controls under explicit resource budgets; do not add a
 scientific campaign, full suite per internal push or another molecular kernel.
 
-## Finite decisions and receiving state
+## Finite decisions and receiving state before the PeptideMT exchanges
 
 | Decision / evidence | Received disposition | Remaining owner scope |
 | --- | --- | --- |
@@ -193,6 +195,29 @@ scientific campaign, full suite per internal push or another molecular kernel.
 | Optional saved PISA | BindingMT c09c6f90302e3b726371b1869afa33749235179c receives actual public TopoMT intake and original-source reported-contact footprints, with original outcomes/attribution retained. | No originating PISA execution, native-method equivalence, transferred/current-finding or installed/public proof follows. |
 | Dependency graph | #204 records BindingMT→TopoMT as a reviewed optional `runtime-integration`, with actual soft availability declaration and lazy public calls. Package requirements/extras remain unchanged. | No public provider floor, extra or compatible installed pair is fabricated. |
 | Actual P consumer cases | Existing PeptideMT #60 requests exact P1/P2/P3 inputs, maps, independently expected outcomes and public export seams, or an owned unsupported/deferred disposition. | Those actual owner inputs and per-consumer acceptance remain pending; a central synthetic substitute is not adoption. |
+
+## PeptideMT exchanges
+
+On 2026-12-27 MolSysSuite reviewed the [joint request](https://git.uibcdf.org/MolI/MolSysSuite/issues/126#issuecomment-11580)
+and the subsequent owner decisions. The following cases complete the outstanding
+PeptideMT export and independent BindingMT readback for these inputs.
+
+| Case | PeptideMT revision and acceptance | Limits of the result |
+| --- | --- | --- |
+| P2 correspondence | [`dbc4ff1`](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11418) passed 11 independent `InterfaceInput.read()` and `validate_carrier()` checks on three synthetic pairs. | Reordering preserves group identity. A generated H on a core residue has no original atom. The residue retains its role and sequence position. |
+| P3 saved results | [`688299f`](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11466) reads the shared BindingMT reference. | Core and terminal views retain their contributions and coverage. Both use the full peptide-side loss as denominator. |
+| P1 retained atoms | [`aea4c16`](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11572) preserves separate contexts and the independent monomer. | The fixed-frame comparison gives 0.25 nm for all 22 atoms and is unavailable with one missing. Unevaluated observations stay unavailable. |
+| P1 lineage and confidence | [`b2d15ea` export](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11718) and [independent readback](https://git.uibcdf.org/MolI/bindingmt/issues/44#issuecomment-11732) complete the second P1 after migration. | The composed map distinguishes retained, removed and generated atoms. Original confidence stays with the original. Derived observations and confidence remain `not_evaluated` with null values pending reevaluation. |
+
+The [second P1 replay](https://git.uibcdf.org/MolI/bindingmt/src/commit/c67467f07ea6dc8fdc7ee6fa08339da81d911f74/devguide/binding_interface_peptide_receiving.md#migrated-second-p1-replay-with-current-molsysmt)
+used BindingMT `3fe543e` and MolSysMT `98d662b` with
+`molsysmt.element.atom.compose_atom_maps`. All 14 version 2 checks and four
+version 1 regressions passed. The manifest and 18 assets kept their hashes.
+
+The suite reviewed owner records without repeating the scientific runs.
+[BindingSite #43](https://git.uibcdf.org/MolI/bindingmt/issues/43) retains
+the K/N exchanges and T1 control. H-R1, strict unyt, installed artifacts,
+hosted execution and releases retain their own evidence and conditions.
 
 ## Shared BindingInterface receiving — 2026-11-24
 

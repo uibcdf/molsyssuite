@@ -146,3 +146,32 @@ after published GH Run Receptor 1.5.0. Existing finite provider/native/browser
 profiles execute in disposable CI prefixes; no local scientific campaign or shared
 prefix operation occurs. Full product/Qt/original archive/public/resource gates
 retain their independent pending acceptance.
+
+## Private P0.4 decision
+
+On 2026-12-27 MolSysSuite accepted the original private linked profile under
+[Forgejo #110](https://git.uibcdf.org/MolI/MolSysSuite/issues/110). No further
+evidence is due for that P0.4 scope. The suite compared these committed owner
+receipts without downloading, installing or executing the private artifact.
+
+- [MolSysSketcher](https://git.uibcdf.org/MolI/molsyssketcher/src/commit/faae6cfed4001a6e5aa3b7c59b759a9c2ed716aa/devguide/evidence/installed_linked_readback_20261129.json)
+  records a fresh offline Conda install and 59 matching resource hashes from
+  the shared inspector. Node 24.22.3 read BTS (17 atoms) and both native
+  observations. Source atom 431 mapped to viewer index 29. The stale frame
+  was rejected.
+- [Sabueso](https://git.uibcdf.org/MolI/sabueso/src/commit/0eb48d7e53edd5ab84ff8c647f401bc9069d0fa5/devguide/evidence/interactive_linked_sketcher_20261125.json)
+  exercised the installed linked module in the 1BRS Card/Deck on Linux/Xvfb
+  with QtWebEngine 6.11.2. All 55 recorded checks across four profiles passed,
+  including missing resources and an incompatible manifest.
+
+The receipts agree on the archive SHA-256
+`9dc48d2586b1799a91e2461523e35fa95ef2cd364a263777f41da6569c71b222`
+and linked module SHA-256
+`2c2646af62836262bdbca300e286275ef109ddfb7771c3d6724d412fb2e437db`.
+The [later private candidate](https://git.uibcdf.org/MolI/molsyssketcher/src/commit/2e627166bae1335062346a4a25cd30286455eb24/devguide/evidence/ixtlilton_candidate_qualification_20261203.json)
+uses the same `noarch/molsyssketcher-0.0.0-res_0.tar.bz2` coordinate with
+86 resources and SHA-256
+`cfdeb5ec2b4eb13f5ee6e80316d36fac1501c30dda91d53627b8cb8f173a6d71`.
+Keep the broader [component review](https://git.uibcdf.org/MolI/molsyssketcher/issues/1)
+and #110 partial. Each public candidate, platform and additional product
+profile needs its own qualification and release decision.
