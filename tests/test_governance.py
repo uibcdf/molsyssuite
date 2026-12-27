@@ -114,8 +114,43 @@ class GovernanceTests(unittest.TestCase):
             "landscapemt",
             "viablemt",
             "membranemt",
+            "truxy",
+            "modelmt",
+            "metabasis",
+            "proteinmt",
         }
         self.assertEqual(actual, expected)
+
+    def test_incubating_python_members_have_local_review_routes_and_guides(self):
+        data = tomllib.loads((ROOT / "suite.toml").read_text())
+        members = {row["name"]: row for row in data["members"]}
+        guides = {g["filename"]: g["consumers"] for g in data["guides"]}
+        for name, issue in (
+            ("truxy", 17),
+            ("modelmt", 1),
+            ("metabasis", 1),
+            ("proteinmt", 1),
+        ):
+            with self.subTest(name=name):
+                member = members[name]
+                repo = member["repository"]
+                self.assertEqual(
+                    member["membership"], "auxiliary" if name == "truxy" else "primary"
+                )
+                self.assertEqual(member["capabilities"], ["python-package"])
+                self.assertIn(repo, guides["MOLSYSSUITE_GUIDE.md"])
+                for key in (
+                    "python-ecosystem-reviews",
+                    "python-ci-reviews",
+                    "python-distribution-reviews",
+                ):
+                    review = next(row for row in data[key] if row["repository"] == repo)
+                    self.assertEqual(
+                        review["review-issue"],
+                        f"https://git.uibcdf.org/MolI/{name}/issues/{issue}",
+                    )
+        for tool in ("ARGDIGEST", "DEPDIGEST", "SMONITOR", "PYUNITWIZARD", "ACKREDIT"):
+            self.assertIn("uibcdf/metabasis", guides[f"{tool}_GUIDE.md"])
 
     def test_platform_architecture_is_owned_by_moli_not_suite_registry(self):
         data = tomllib.loads((ROOT / "suite.toml").read_text(encoding="utf-8"))
@@ -234,6 +269,10 @@ class GovernanceTests(unittest.TestCase):
                 "landscapemt",
                 "viablemt",
                 "membranemt",
+                "truxy",
+                "modelmt",
+                "metabasis",
+                "proteinmt",
             },
         )
         self.assertEqual(
@@ -335,6 +374,7 @@ class GovernanceTests(unittest.TestCase):
                     "uibcdf/peptidemt",
                     "uibcdf/allomt",
                     "uibcdf/molsyssketcher",
+                    "uibcdf/metabasis",
                 ],
             },
         )
@@ -380,6 +420,7 @@ class GovernanceTests(unittest.TestCase):
                     "uibcdf/peptidemt",
                     "uibcdf/allomt",
                     "uibcdf/molsyssketcher",
+                    "uibcdf/truxy",
                 ],
             },
         )
@@ -425,7 +466,7 @@ class GovernanceTests(unittest.TestCase):
         }
         self.assertEqual(qualification["bindingmt"], "authorized")
         self.assertNotIn("dockingmt", {row["name"] for row in data["members"]})
-        self.assertEqual(len(data["members"]), 22)
+        self.assertEqual(len(data["members"]), 26)
         self.assertEqual(
             check_repository.accepted_quality_callers(
                 suite_policy.effective_registry(data), member
@@ -1480,6 +1521,10 @@ class RepositoryBadgeTests(unittest.TestCase):
                 "landscapemt": "scientific-component",
                 "viablemt": "scientific-component",
                 "membranemt": "scientific-component",
+                "truxy": "support-library",
+                "modelmt": "scientific-component",
+                "metabasis": "scientific-component",
+                "proteinmt": "scientific-component",
             },
         )
         self.assertEqual(set(roles.values()), set(repository_badges.ROLE_LABELS))

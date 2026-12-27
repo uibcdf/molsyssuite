@@ -20,78 +20,86 @@ flowchart TD
   n7["landscapemt"]
   n8["lindelint"]
   n9["membranemt"]
-  n10["molsys-ai"]
-  n11["molsysmt"]
-  n12["molsyssketcher"]
-  n13["molsysviewer"]
-  n14["opencastp"]
-  n15["peptidemt"]
-  n16["pharmacophoremt"]
-  n17["pytest-receptor"]
-  n18["pyunitwizard"]
-  n19["smonitor"]
-  n20["topomt"]
-  n21["viablemt"]
+  n10["metabasis"]
+  n11["modelmt"]
+  n12["molsys-ai"]
+  n13["molsysmt"]
+  n14["molsyssketcher"]
+  n15["molsysviewer"]
+  n16["opencastp"]
+  n17["peptidemt"]
+  n18["pharmacophoremt"]
+  n19["proteinmt"]
+  n20["pytest-receptor"]
+  n21["pyunitwizard"]
+  n22["smonitor"]
+  n23["topomt"]
+  n24["truxy"]
+  n25["viablemt"]
   n0 --> n2
   n0 --> n4
-  n0 --> n19
+  n0 --> n22
   n2 --> n4
-  n2 --> n19
+  n2 --> n22
   n3 --> n2
   n3 --> n4
-  n3 --> n11
-  n3 --> n18
-  n3 --> n19
-  n4 --> n19
+  n3 --> n13
+  n3 --> n21
+  n3 --> n22
+  n4 --> n22
   n5 --> n2
   n5 --> n4
   n5 --> n8
-  n5 --> n11
-  n5 --> n18
-  n5 --> n19
+  n5 --> n13
+  n5 --> n21
+  n5 --> n22
   n7 --> n2
   n7 --> n4
-  n7 --> n18
-  n7 --> n19
+  n7 --> n21
+  n7 --> n22
   n8 --> n2
   n8 --> n4
-  n8 --> n18
-  n8 --> n19
+  n8 --> n21
+  n8 --> n22
   n9 --> n2
   n9 --> n4
-  n9 --> n11
-  n9 --> n19
-  n11 --> n2
-  n11 --> n4
-  n11 --> n13
-  n11 --> n18
-  n11 --> n19
+  n9 --> n13
+  n9 --> n22
+  n10 --> n2
+  n10 --> n4
+  n10 --> n21
+  n10 --> n22
   n13 --> n2
   n13 --> n4
-  n13 --> n11
-  n13 --> n18
-  n13 --> n19
-  n14 --> n2
-  n14 --> n18
+  n13 --> n15
+  n13 --> n21
+  n13 --> n22
+  n15 --> n2
   n15 --> n4
-  n15 --> n19
+  n15 --> n13
+  n15 --> n21
+  n15 --> n22
   n16 --> n2
-  n16 --> n4
-  n16 --> n11
-  n16 --> n18
-  n16 --> n19
+  n16 --> n21
+  n17 --> n4
+  n17 --> n22
   n18 --> n2
   n18 --> n4
-  n18 --> n19
-  n20 --> n2
-  n20 --> n4
-  n20 --> n11
-  n20 --> n18
-  n20 --> n19
+  n18 --> n13
+  n18 --> n21
+  n18 --> n22
   n21 --> n2
   n21 --> n4
-  n21 --> n18
-  n21 --> n19
+  n21 --> n22
+  n23 --> n2
+  n23 --> n4
+  n23 --> n13
+  n23 --> n21
+  n23 --> n22
+  n25 --> n2
+  n25 --> n4
+  n25 --> n21
+  n25 --> n22
 ```
 
 ## Provider-first layers
@@ -101,11 +109,11 @@ internal topological order. Layers do not authorize releases or replace #27.
 
 | Layer | Components / coordinated units |
 | --- | --- |
-| 1 | allomt; gh-run-receptor; molsys-ai; molsyssketcher; pytest-receptor; smonitor |
+| 1 | allomt; gh-run-receptor; modelmt; molsys-ai; molsyssketcher; proteinmt; pytest-receptor; smonitor; truxy |
 | 2 | depdigest |
 | 3 | argdigest; peptidemt |
 | 4 | ackredit; pyunitwizard |
-| 5 | landscapemt; lindelint; [molsysmt, molsysviewer]; opencastp; viablemt |
+| 5 | landscapemt; lindelint; metabasis; [molsysmt, molsysviewer]; opencastp; viablemt |
 | 6 | bindingmt; elastnetmt; membranemt; pharmacophoremt; topomt |
 
 Runtime cycles: molsysmt, molsysviewer.
@@ -144,6 +152,7 @@ Runtime cycles: molsysmt, molsysviewer.
 | lindelint | test-tooling | argdigest, depdigest, pyunitwizard, smonitor |
 | membranemt | runtime | argdigest, depdigest, molsysmt, smonitor |
 | membranemt | test-tooling | pytest-receptor (extras: test) |
+| metabasis | runtime | ackredit (optional: attribution), argdigest, depdigest, pyunitwizard, smonitor |
 | molsysmt | ci-tooling | gh-run-receptor |
 | molsysmt | documentation-tooling | argdigest, depdigest, pyunitwizard, smonitor |
 | molsysmt | runtime | argdigest, depdigest, molsysviewer, pyunitwizard, smonitor |
@@ -173,9 +182,18 @@ Runtime cycles: molsysmt, molsysviewer.
 | topomt | ci-tooling | gh-run-receptor |
 | topomt | documentation-tooling | argdigest, depdigest, molsysmt, pyunitwizard, smonitor |
 | topomt | runtime | argdigest, depdigest, molsysmt, molsysviewer (optional: viewer), pyunitwizard, smonitor |
+| topomt | runtime-integration | truxy (optional source route) |
 | topomt | test-tooling | argdigest, depdigest, molsysmt, pytest-receptor (extras: test), pyunitwizard, smonitor |
+| truxy | test-tooling | pytest-receptor (extras: test) |
 | viablemt | runtime | argdigest, depdigest, pyunitwizard, smonitor |
 | viablemt | test-tooling | pytest-receptor (extras: test) |
+
+## Static manifest exceptions
+
+Review these members before using graph layers for installations.
+
+- `uibcdf/modelmt` (missing manifest only) through 2027-01-31. ModelMT maintainers track removal in https://git.uibcdf.org/MolI/modelmt/issues/1.
+- `uibcdf/proteinmt` (missing manifest only) through 2027-01-31. ProteinMT maintainers track removal in https://git.uibcdf.org/MolI/proteinmt/issues/1.
 
 Only observed direct relationships are recorded. A runtime integration records
 an explicitly reviewed conditional source route, not a package requirement or

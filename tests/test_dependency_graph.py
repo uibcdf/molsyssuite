@@ -281,6 +281,55 @@ class DependencyGraphTests(unittest.TestCase):
                 dependency_graph.manifest_findings(self.policy, Path(temporary), ["a"])
             )
 
+    def test_missing_only_exception_exposes_the_first_manifest_and_its_drift(self):
+        entry = {
+            "repository": "uibcdf/a",
+            "issue": "https://git.uibcdf.org/MolI/a/issues/1",
+            "owner": "maintainers",
+            "reason": "documentation stage",
+            "removal-condition": "first package manifest",
+            "expires-on": "2099-12-31",
+            "missing-only": True,
+        }
+        self.policy["dependency-manifest-exceptions"] = [entry]
+        with tempfile.TemporaryDirectory() as temporary:
+            workspace = Path(temporary)
+            self.assertEqual(
+                dependency_graph.manifest_findings(self.policy, workspace, ["a"]), []
+            )
+            self.assertIn(entry["issue"], dependency_graph.render(self.policy))
+            self.manifests(workspace)
+            manifest = workspace / "a/pyproject.toml"
+            manifest.write_text('[project]\ndependencies=["b"]\n')
+            errors = dependency_graph.manifest_findings(self.policy, workspace)
+            self.assertIn("retire the missing-only exception", errors[0])
+            self.assertIn("missing=['b']", errors[1])
+            entry["missing-only"] = "true"
+            self.assertTrue(dependency_graph.validate(self.policy))
+
+    def test_truxy_is_opt_in_and_metabasis_attribution_remains_optional(self):
+        policy = tomllib.loads((ROOT / "suite.toml").read_text())
+        required = dependency_graph.query(policy, consumers=["topomt", "metabasis"])
+        self.assertNotIn("truxy", required["members"])
+        integrations = dependency_graph.query(
+            policy, kinds={"runtime-integration"}, include_optional=True
+        )
+        self.assertIn(
+            ("topomt", "truxy"),
+            {(e["consumer"], e["provider"]) for e in integrations["edges"]},
+        )
+        edges = {
+            e["provider"]: e
+            for e in dependency_graph.query(policy, include_optional=True)["edges"]
+            if e["consumer"] == "metabasis"
+        }
+        self.assertEqual(
+            {name for name, edge in edges.items() if not edge["optional"]},
+            {"smonitor", "argdigest", "depdigest", "pyunitwizard"},
+        )
+        self.assertTrue(edges["ackredit"]["optional"])
+        self.assertEqual(edges["ackredit"]["extras"], ["attribution"])
+
     def test_generated_view_detects_staleness_and_names_real_suite_cycle(self):
         policy = tomllib.loads((ROOT / "suite.toml").read_text())
         text = dependency_graph.render(policy)

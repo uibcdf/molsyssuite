@@ -108,8 +108,11 @@ needs a reviewed local profile or a bounded `[[dependency-manifest-exceptions]]`
 entry: `repository`, owning `issue`, `owner`, `reason`, `removal-condition`, ISO
 `expires-on`. The suite validator uses the existing owned-exception validator;
 unknown/duplicate members, foreign issue owners, missing fields or expiry fail.
-An exception skips that member's static comparison only; it does not remove its
-edges, suppress graph validation or certify compatibility. Record the measured
+An exception applies only to that member's static comparison. For an incubating
+member awaiting its first package use `missing-only = true`. When the manifest
+appears the audit checks it immediately and reports the exception for removal.
+Other exception profiles retain the existing static comparison exemption.
+The generated view lists each owner, issue and expiry. Record the measured
 source and next action in the owning issue. Non-Python governed subsystems have
 no Python-manifest obligation; new actual relationships still require typed edges.
 

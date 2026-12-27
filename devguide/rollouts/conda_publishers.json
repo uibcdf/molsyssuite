@@ -273,6 +273,30 @@
       "source_sha": "94147496f634a28062c327e197b07ab23136b147",
       "kind": "no-conda-publisher-observed",
       "calls": []
+    },
+    {
+      "repository": "uibcdf/truxy",
+      "source_sha": "e10fc89b18635f81235de04196469681db85ae2a",
+      "kind": "no-conda-publisher-observed",
+      "calls": []
+    },
+    {
+      "repository": "uibcdf/modelmt",
+      "source_sha": "015ea4a9242e400b73d633b535f29cb1e19b6dde",
+      "kind": "no-conda-publisher-observed",
+      "calls": []
+    },
+    {
+      "repository": "uibcdf/metabasis",
+      "source_sha": "887cfe53baa06b8d127bdf4a4bbaeb79837ad20b",
+      "kind": "no-conda-publisher-observed",
+      "calls": []
+    },
+    {
+      "repository": "uibcdf/proteinmt",
+      "source_sha": "0b56c8602e88171e16e6b5d0641393984a907cf4",
+      "kind": "no-conda-publisher-observed",
+      "calls": []
     }
   ],
   "scope": "All registered publisher calls refreshed from fetched immutable origin/main sources for #87; the central row receives published delivery 95f693be10c9205ab9b912cb53453710a207bf45. Source observation only; suspended/historical/native profiles retain owner-specific readiness. No member adoption or public-artifact qualification is inferred.",

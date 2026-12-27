@@ -3,12 +3,11 @@ from __future__ import annotations
 import copy
 import subprocess
 import tempfile
+import tomllib
 import unittest
 from datetime import date
 from pathlib import Path
 from unittest import mock
-
-import tomllib
 
 from devtools.scripts import (
     agent_instructions,
@@ -222,10 +221,29 @@ class AgentInstructionTests(unittest.TestCase):
             [entry, entry],
             [dict(entry, repository="uibcdf/unknown")],
             [dict(entry, issue="uibcdf/molsysmt#195")],
+            [dict(entry, issue="https://git.uibcdf.org/MolI/molsysmt/issues/195")],
+            [dict(entry, issue="https://git.uibcdf.org/MolI/topomt/pulls/1")],
+            [dict(entry, issue="https://git.uibcdf.org/MolI/topomt/issues/0")],
+            [dict(entry, issue="https://other.example/MolI/topomt/issues/1")],
         ):
             policy = dict(self.policy, **{"working-instruction-exceptions": entries})
             self.assertTrue(
                 agent_instructions.validate_exceptions(policy, date(2026, 10, 1))
+            )
+
+    def test_exception_accepts_member_and_suite_forgejo_issues(self):
+        for owner in ("topomt", "MolSysSuite"):
+            entry = {
+                "repository": "uibcdf/topomt",
+                "issue": f"https://git.uibcdf.org/MolI/{owner}/issues/1",
+                "owner": "maintainers",
+                "reason": "migration",
+                "removal-condition": "adopt routes",
+                "expires-on": "2026-12-31",
+            }
+            policy = dict(self.policy, **{"working-instruction-exceptions": [entry]})
+            self.assertEqual(
+                agent_instructions.validate_exceptions(policy, date(2026, 10, 1)), []
             )
 
     @mock.patch.object(

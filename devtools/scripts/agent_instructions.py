@@ -5,11 +5,15 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import tomllib
 from dataclasses import asdict, dataclass
 from datetime import UTC, date, datetime
 from pathlib import Path
 
-import tomllib
+if __package__:
+    from .suite_policy import review_issue_repository
+else:
+    from suite_policy import review_issue_repository
 
 ROOT = Path(__file__).resolve().parents[2]
 ROUTE = "MOLSYSSUITE_GUIDE.md#durable-working-instructions"
@@ -124,10 +128,7 @@ def validate_exceptions(policy: dict, today: date | None = None) -> list[str]:
             errors.append(f"{prefix}: unknown or duplicate repository")
         seen.add(repository)
         issue = str(entry.get("issue", ""))
-        if not any(
-            re.fullmatch(re.escape(owner) + r"#[1-9][0-9]*", issue)
-            for owner in (repository, "uibcdf/molsyssuite")
-        ):
+        if review_issue_repository(issue) not in (repository, "uibcdf/molsyssuite"):
             errors.append(f"{prefix}: issue must belong to the member or suite")
         for key in ("owner", "reason", "removal-condition"):
             if not str(entry.get(key, "")).strip():

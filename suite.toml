@@ -550,6 +550,10 @@ consumers = [
   "uibcdf/landscapemt",
   "uibcdf/viablemt",
   "uibcdf/membranemt",
+  "uibcdf/truxy",
+  "uibcdf/modelmt",
+  "uibcdf/metabasis",
+  "uibcdf/proteinmt",
 ]
 
 [[guides]]
@@ -571,6 +575,7 @@ consumers = [
   "uibcdf/peptidemt",
   "uibcdf/allomt",
   "uibcdf/molsyssketcher",
+  "uibcdf/metabasis",
 ]
 
 [[guides]]
@@ -591,6 +596,7 @@ consumers = [
   "uibcdf/peptidemt",
   "uibcdf/allomt",
   "uibcdf/molsyssketcher",
+  "uibcdf/metabasis",
 ]
 
 [[guides]]
@@ -607,6 +613,7 @@ consumers = [
   "uibcdf/bindingmt",
   "uibcdf/allomt",
   "uibcdf/molsyssketcher",
+  "uibcdf/metabasis",
 ]
 
 [[guides]]
@@ -624,6 +631,7 @@ consumers = [
   "uibcdf/opencastp",
   "uibcdf/allomt",
   "uibcdf/molsyssketcher",
+  "uibcdf/metabasis",
 ]
 
 [[guides]]
@@ -640,6 +648,7 @@ consumers = [
   "uibcdf/peptidemt",
   "uibcdf/allomt",
   "uibcdf/molsyssketcher",
+  "uibcdf/metabasis",
 ]
 
 [[guides]]
@@ -684,6 +693,7 @@ consumers = [
   "uibcdf/peptidemt",
   "uibcdf/allomt",
   "uibcdf/molsyssketcher",
+  "uibcdf/truxy",
 ]
 
 [[members]]
@@ -1393,6 +1403,13 @@ edges = [
   { consumer = "membranemt", provider = "molsysmt", kind = "runtime", optional = false, evidence = ["uibcdf/membranemt@605a7d57c21c101d6b75cb7a422958968699b1ef:pyproject.toml"] },
   { consumer = "membranemt", provider = "smonitor", kind = "runtime", optional = false, evidence = ["uibcdf/membranemt@605a7d57c21c101d6b75cb7a422958968699b1ef:pyproject.toml"] },
   { consumer = "membranemt", provider = "pytest-receptor", kind = "test-tooling", optional = true, evidence = ["uibcdf/membranemt@605a7d57c21c101d6b75cb7a422958968699b1ef:pyproject.toml"], extras = ["test"] },
+  { consumer = "topomt", provider = "truxy", kind = "runtime-integration", optional = true, evidence = ["uibcdf/topomt@ab842a542b22ce30c2c5b5aa31b9092a81818179:topomt/_depdigest.py", "uibcdf/topomt@ab842a542b22ce30c2c5b5aa31b9092a81818179:topomt/dfnd/config.py", "uibcdf/topomt@ab842a542b22ce30c2c5b5aa31b9092a81818179:topomt/dfnd/graph.py", "uibcdf/topomt@ab842a542b22ce30c2c5b5aa31b9092a81818179:topomt/dfnd/_trux.py", "uibcdf/truxy@e10fc89b18635f81235de04196469681db85ae2a:python/truxy/__init__.py"] },
+  { consumer = "truxy", provider = "pytest-receptor", kind = "test-tooling", optional = true, evidence = ["uibcdf/truxy@e10fc89b18635f81235de04196469681db85ae2a:pyproject.toml"], extras = ["test"] },
+  { consumer = "metabasis", provider = "ackredit", kind = "runtime", optional = true, evidence = ["uibcdf/metabasis@887cfe53baa06b8d127bdf4a4bbaeb79837ad20b:pyproject.toml"], extras = ["attribution"] },
+  { consumer = "metabasis", provider = "argdigest", kind = "runtime", optional = false, evidence = ["uibcdf/metabasis@887cfe53baa06b8d127bdf4a4bbaeb79837ad20b:pyproject.toml"] },
+  { consumer = "metabasis", provider = "depdigest", kind = "runtime", optional = false, evidence = ["uibcdf/metabasis@887cfe53baa06b8d127bdf4a4bbaeb79837ad20b:pyproject.toml"] },
+  { consumer = "metabasis", provider = "pyunitwizard", kind = "runtime", optional = false, evidence = ["uibcdf/metabasis@887cfe53baa06b8d127bdf4a4bbaeb79837ad20b:pyproject.toml"] },
+  { consumer = "metabasis", provider = "smonitor", kind = "runtime", optional = false, evidence = ["uibcdf/metabasis@887cfe53baa06b8d127bdf4a4bbaeb79837ad20b:pyproject.toml"] },
 ]
 
 [[members]]
@@ -1632,3 +1649,161 @@ ci-recipe = "pending"
 publication-access = "unknown"
 review-issue = "https://git.uibcdf.org/MolI/membranemt/issues/1"
 evidence = "Initial documentation checkpoint 94147496f634a28062c327e197b07ab23136b147. Review package, publisher and channel evidence with the component owner."
+
+# T-Ruxy admission at https://git.uibcdf.org/MolI/MolSysSuite/issues/143
+
+[[members]]
+name = "truxy"
+repository = "uibcdf/truxy"
+role = "support-library"
+membership = "auxiliary"
+maturity = "incubating"
+development-mode = "active"
+capabilities = ["python-package"]
+zenodo-archival = "optional"
+
+[[python-ecosystem-reviews]]
+repository = "uibcdf/truxy"
+support-libraries = "pending"
+developer-tools = "pending"
+review-issue = "https://git.uibcdf.org/MolI/truxy/issues/17"
+
+[[python-ci-reviews]]
+repository = "uibcdf/truxy"
+state = "pending"
+routine-test-level = "unreviewed"
+platform-claims-reviewed = false
+platform-claims = []
+review-issue = "https://git.uibcdf.org/MolI/truxy/issues/17"
+evidence = "Python package and native Rust extension at e10fc89b18635f81235de04196469681db85ae2a. Installed-package and compatibility gates remain pending."
+
+[[python-distribution-reviews]]
+repository = "uibcdf/truxy"
+state = "pending"
+ci-recipe = "pending"
+publication-access = "unknown"
+review-issue = "https://git.uibcdf.org/MolI/truxy/issues/17"
+evidence = "Python package and native Rust extension at e10fc89b18635f81235de04196469681db85ae2a. Review native builds, recipes, channels and publication access with the owner."
+
+# ModelMT admission at https://git.uibcdf.org/MolI/MolSysSuite/issues/146
+
+[[members]]
+name = "modelmt"
+repository = "uibcdf/modelmt"
+role = "scientific-component"
+membership = "primary"
+maturity = "incubating"
+development-mode = "active"
+capabilities = ["python-package"]
+zenodo-archival = "optional"
+
+[[python-ecosystem-reviews]]
+repository = "uibcdf/modelmt"
+support-libraries = "pending"
+developer-tools = "pending"
+review-issue = "https://git.uibcdf.org/MolI/modelmt/issues/1"
+
+[[python-ci-reviews]]
+repository = "uibcdf/modelmt"
+state = "pending"
+routine-test-level = "unreviewed"
+platform-claims-reviewed = false
+platform-claims = []
+review-issue = "https://git.uibcdf.org/MolI/modelmt/issues/1"
+evidence = "Documentation and offline examples at 015ea4a9242e400b73d633b535f29cb1e19b6dde. Installed-package and compatibility gates remain pending."
+
+[[python-distribution-reviews]]
+repository = "uibcdf/modelmt"
+state = "pending"
+ci-recipe = "pending"
+publication-access = "unknown"
+review-issue = "https://git.uibcdf.org/MolI/modelmt/issues/1"
+evidence = "Documentation and offline examples at 015ea4a9242e400b73d633b535f29cb1e19b6dde. Package foundation and distribution review are pending."
+
+[[dependency-manifest-exceptions]]
+repository = "uibcdf/modelmt"
+issue = "https://git.uibcdf.org/MolI/modelmt/issues/1"
+owner = "ModelMT maintainers"
+reason = "Documentation and offline evidence at 015ea4a9242e400b73d633b535f29cb1e19b6dde precede the first package manifest."
+missing-only = true
+removal-condition = "Review the first root pyproject.toml, record its direct relationships and remove this exception."
+expires-on = 2027-01-31
+
+# Metabasis admission at https://git.uibcdf.org/MolI/MolSysSuite/issues/148
+
+[[members]]
+name = "metabasis"
+repository = "uibcdf/metabasis"
+role = "scientific-component"
+membership = "primary"
+maturity = "incubating"
+development-mode = "active"
+capabilities = ["python-package"]
+zenodo-archival = "optional"
+
+[[python-ecosystem-reviews]]
+repository = "uibcdf/metabasis"
+support-libraries = "pending"
+developer-tools = "pending"
+review-issue = "https://git.uibcdf.org/MolI/metabasis/issues/1"
+
+[[python-ci-reviews]]
+repository = "uibcdf/metabasis"
+state = "pending"
+routine-test-level = "unreviewed"
+platform-claims-reviewed = false
+platform-claims = []
+review-issue = "https://git.uibcdf.org/MolI/metabasis/issues/1"
+evidence = "Python package and native Rust extension at 887cfe53baa06b8d127bdf4a4bbaeb79837ad20b. Installed-package and compatibility gates remain pending."
+
+[[python-distribution-reviews]]
+repository = "uibcdf/metabasis"
+state = "pending"
+ci-recipe = "pending"
+publication-access = "unknown"
+review-issue = "https://git.uibcdf.org/MolI/metabasis/issues/1"
+evidence = "Python package and native Rust extension at 887cfe53baa06b8d127bdf4a4bbaeb79837ad20b. Review native builds, recipes, channels and publication access with the owner."
+
+# ProteinMT admission at https://git.uibcdf.org/MolI/MolSysSuite/issues/149
+
+[[members]]
+name = "proteinmt"
+repository = "uibcdf/proteinmt"
+role = "scientific-component"
+membership = "primary"
+maturity = "incubating"
+development-mode = "active"
+capabilities = ["python-package"]
+zenodo-archival = "optional"
+
+[[python-ecosystem-reviews]]
+repository = "uibcdf/proteinmt"
+support-libraries = "pending"
+developer-tools = "pending"
+review-issue = "https://git.uibcdf.org/MolI/proteinmt/issues/1"
+
+[[python-ci-reviews]]
+repository = "uibcdf/proteinmt"
+state = "pending"
+routine-test-level = "unreviewed"
+platform-claims-reviewed = false
+platform-claims = []
+review-issue = "https://git.uibcdf.org/MolI/proteinmt/issues/1"
+evidence = "Documentation and offline examples at 0b56c8602e88171e16e6b5d0641393984a907cf4. Installed-package and compatibility gates remain pending."
+
+[[python-distribution-reviews]]
+repository = "uibcdf/proteinmt"
+state = "pending"
+ci-recipe = "pending"
+publication-access = "unknown"
+review-issue = "https://git.uibcdf.org/MolI/proteinmt/issues/1"
+evidence = "Documentation and offline examples at 0b56c8602e88171e16e6b5d0641393984a907cf4. Package foundation and distribution review are pending."
+
+[[dependency-manifest-exceptions]]
+repository = "uibcdf/proteinmt"
+issue = "https://git.uibcdf.org/MolI/proteinmt/issues/1"
+owner = "ProteinMT maintainers"
+reason = "Documentation and offline evidence at 0b56c8602e88171e16e6b5d0641393984a907cf4 precede the first package manifest."
+missing-only = true
+removal-condition = "Review the first root pyproject.toml, record its direct relationships and remove this exception."
+expires-on = 2027-01-31

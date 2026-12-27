@@ -55,9 +55,21 @@ class WorkspaceReinstallationTests(unittest.TestCase):
         }
         plan = development.reinstallation_plan(suite, moli)
         names = {item["name"] for item in plan["included"]}
-        self.assertEqual(len(names), 23)
+        self.assertEqual(len(names), 27)
         self.assertTrue(
-            {"allomt", "membranemt", "topomt", "sabueso", "praxis", "recorda"} <= names
+            {
+                "allomt",
+                "membranemt",
+                "truxy",
+                "modelmt",
+                "metabasis",
+                "proteinmt",
+                "topomt",
+                "sabueso",
+                "praxis",
+                "recorda",
+            }
+            <= names
         )
         self.assertFalse({"molsys-ai", "nextia", "molsyssuite"} & names)
         self.assertNotIn(
@@ -73,7 +85,7 @@ class WorkspaceReinstallationTests(unittest.TestCase):
         self.assertEqual(
             {item["name"] for item in reduced["excluded"]}, {"topomt", "recorda"}
         )
-        self.assertEqual(len(reduced["included"]), 21)
+        self.assertEqual(len(reduced["included"]), 25)
         for excluded in (["not-a-component"], ["molsyssuite"]):
             with self.subTest(excluded=excluded), self.assertRaises(ValueError):
                 development.reinstallation_plan(suite, moli, excluded=excluded)

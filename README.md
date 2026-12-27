@@ -35,6 +35,10 @@ MolI
         ├── BindingMT
         ├── AlloMT
         ├── MembraneMT
+        ├── ProteinMT
+        ├── ModelMT
+        ├── Metabasis
+        ├── T-Ruxy
         ├── MolSysSketcher
         ├── ...
         └── MolSys-AI
@@ -63,12 +67,16 @@ The authoritative member registry is [`suite.toml`](suite.toml). Registration do
 | [PyUnitWizard](https://github.com/uibcdf/pyunitwizard) | Support library | Interoperable physical units |
 | [Ackredit](https://github.com/uibcdf/ackredit) | Support library | Scientific attribution and citation support |
 | [OpenCASTp](https://github.com/uibcdf/opencastp) | Support library (auxiliary, incubating) | Independent local CASTp numerical reconstruction in development |
+| [T-Ruxy](https://git.uibcdf.org/MolI/truxy) | Support library (auxiliary, incubating) | Ordinary and weighted 3D triangulation, connectivity and point location for prepared arrays |
 | [Pytest Receptor](https://github.com/uibcdf/pytest-receptor) | Developer tool | Compact pytest evidence reports |
 | [GH Run Receptor](https://github.com/uibcdf/gh-run-receptor) | Developer tool | GitHub Actions run inspection |
 | [Lindelint](https://github.com/uibcdf/lindelint) | Developer tool (auxiliary) | Interpolation support developed for ElastNetMT |
-| [LandscapeMT](https://git.uibcdf.org/MolI/landscapemt) | Scientific component (primary, incubating) | Conformational landscapes, kinetics, and reweighting; package foundation pending |
-| [ViableMT](https://git.uibcdf.org/MolI/viablemt) | Scientific component (primary, incubating) | Molecular developability and liability profiling; package foundation pending |
+| [LandscapeMT](https://git.uibcdf.org/MolI/landscapemt) | Scientific component (primary, incubating) | Conformational landscapes, kinetics, and reweighting |
+| [ViableMT](https://git.uibcdf.org/MolI/viablemt) | Scientific component (primary, incubating) | Molecular developability and liability profiling |
 | [MembraneMT](https://git.uibcdf.org/MolI/membranemt) | Scientific component (primary, incubating) | Membrane preparation and analysis, permeation, and membrane-protein context for rational drug design |
+| [ProteinMT](https://git.uibcdf.org/MolI/proteinmt) | Scientific component (primary, incubating) | Protein characterization, inference and design. Package foundation pending. |
+| [ModelMT](https://git.uibcdf.org/MolI/modelmt) | Scientific component (primary, incubating) | Structural prediction for supplied identities and assessment of models from any source. Package foundation pending. |
+| [Metabasis](https://git.uibcdf.org/MolI/metabasis) | Scientific component (primary, incubating) | Transition networks, kinetic hierarchies and pathways from discrete trajectories |
 | [MolSys-AI](https://github.com/uibcdf/molsys-ai) | Specialist subsystem | AI subsystem specialized in understanding and operating MolSysSuite |
 
 The stable member Python baseline, transitions and admission state are recorded in `suite.toml` and decided by MolSysSuite.

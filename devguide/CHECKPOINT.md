@@ -11,7 +11,7 @@ this checkout. Incoming issues can still be awaiting triage.
 
 ### Registry and new members
 
-The [registry](../suite.toml) lists 22 members. Twenty carry `python-package`,
+The [registry](../suite.toml) lists 26 members. Twenty-four carry `python-package`,
 MolSysSketcher carries `typescript-package` and MolSys-AI carries
 `governed-subsystem`. [LandscapeMT and ViableMT](https://git.uibcdf.org/MolI/MolSysSuite/issues/129)
 and [MembraneMT](https://git.uibcdf.org/MolI/MolSysSuite/issues/135) joined
@@ -21,10 +21,12 @@ with the frozen policy. The [Python starter](new_component_starter_kit.md#genera
 now places the package at the checkout root and uses safe-path Python for
 the installed import check in both CI jobs. Existing layouts remain supported.
 
-The [ProteinMT admission request](https://git.uibcdf.org/MolI/MolSysSuite/issues/149),
-[ModelMT review](https://git.uibcdf.org/MolI/MolSysSuite/issues/146) and
-[Metabasis proposal](https://git.uibcdf.org/MolI/MolSysSuite/issues/148)
-remain outside the registered membership.
+The [December decisions](rollouts/component_admissions_20261227.md) add
+ProteinMT, ModelMT and Metabasis as primary scientific components and T-Ruxy
+as an auxiliary support library. All four are active and incubating. Of the
+24 Python members, 22 have static manifests. Review [ModelMT](https://git.uibcdf.org/MolI/modelmt/issues/1)
+and [ProteinMT](https://git.uibcdf.org/MolI/proteinmt/issues/1) when their first
+manifests land or by 2027-01-31. The Python transition roster is unchanged.
 
 ### Consumer decisions
 

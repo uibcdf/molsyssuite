@@ -167,6 +167,12 @@ It preserves source revisions, local work and tags; explicit exclusions are
 recorded. See the [refresh and Git-version instructions](../devtools/conda-envs/README.md#refresh-every-local-editable-installation)
 for alternate workspaces, registry paths and generated-version behavior.
 
+The planner lists all Python members, including those awaiting their first
+package. While [ModelMT and ProteinMT](rollouts/component_admissions_20261227.md#engineering-follow-up)
+have no root manifest, pass `--exclude modelmt --exclude proteinmt` to both
+commands. Check the [manifest exceptions](component_dependencies.md#static-manifest-exceptions)
+before each refresh. A dependency audit exception cannot make a source installable.
+
 Publishing a new tag does not update installed metadata or a versioningit
 generated `_version.py`. Reinstall after the tag is available locally; restart
 existing Python processes to refresh cached version values and native code.

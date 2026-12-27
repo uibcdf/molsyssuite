@@ -99,6 +99,9 @@ def validate(policy: dict) -> list[str]:
         error.replace("working instruction exception", "dependency manifest exception")
         for error in agent_instructions.validate_exceptions(exceptions)
     )
+    for entry in policy.get("dependency-manifest-exceptions", []):
+        if not isinstance(entry.get("missing-only", False), bool):
+            errors.append("dependency manifest exception: missing-only must be boolean")
     return errors
 
 
@@ -232,18 +235,23 @@ def manifest_findings(
     if selected and not set(selected) <= names:
         return ["unknown manifest member selector"]
     edges = policy["dependency-graph"]["edges"]
+    exceptions = {
+        entry["repository"]: entry
+        for entry in policy.get("dependency-manifest-exceptions", [])
+    }
     for member in policy["members"]:
         if selected and member["name"] not in selected:
             continue
         if "python-package" not in member["capabilities"]:
             continue
         name, repository = member["name"], member["repository"]
-        if any(
-            e.get("repository") == repository
-            for e in policy.get("dependency-manifest-exceptions", [])
-        ):
-            continue
         manifest = workspace / name / "pyproject.toml"
+        if exception := exceptions.get(repository):
+            if not exception.get("missing-only") or not manifest.is_file():
+                continue
+            errors.append(
+                f"{repository}: manifest present, retire the missing-only exception"
+            )
         if not manifest.is_file():
             errors.append(
                 f"{repository}: missing static manifest; record an owned exception"
@@ -339,6 +347,17 @@ def render(policy: dict) -> str:
         )
     for (consumer, kind), providers in sorted(grouped.items()):
         text += f"| {consumer} | {kind} | " + ", ".join(providers) + " |\n"
+    if exceptions := policy.get("dependency-manifest-exceptions"):
+        text += "\n## Static manifest exceptions\n\n"
+        text += "Review these members before using graph layers for installations.\n\n"
+        for entry in exceptions:
+            scope = (
+                "missing manifest only" if entry.get("missing-only") else "static audit"
+            )
+            text += (
+                f"- `{entry['repository']}` ({scope}) through {entry['expires-on']}. "
+                f"{entry['owner']} track removal in {entry['issue']}.\n"
+            )
     text += "\nOnly observed direct relationships are recorded. A runtime integration records\nan explicitly reviewed conditional source route, not a package requirement or\ninstalled/public qualification. A synchronized guide, incidental import or\nplatform architecture reference alone creates neither relationship. MolSys-AI\nis a governed subsystem without a Python manifest; its child implementation\nrepositories are outside this registered-member graph.\n"
     return text
 
