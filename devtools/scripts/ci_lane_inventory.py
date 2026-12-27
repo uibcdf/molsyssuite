@@ -26,7 +26,8 @@ except ImportError:  # pragma: no cover - diagnosed by the CLI
 ROOT = Path(__file__).resolve().parents[2]
 MATRIX_REFERENCE = re.compile(r"^\s*\${{\s*matrix\.([A-Za-z0-9_.-]+)\s*}}\s*$")
 PYTEST_COMMAND = re.compile(
-    r"^\s*(?:(?:python(?:\d+(?:\.\d+)?)?\s+-m\s+)?pytest|xvfb-run\s+.*?\bpytest)(?:\s|$)"
+    r"^\s*(?:(?:python(?:\d+(?:\.\d+)?)?\s+(?:-P\s+)?-m\s+)?pytest"
+    r"|xvfb-run\s+.*?\bpytest)(?:\s|$)"
 )
 MICROMAMBA_PYTHON = re.compile(
     r"(?:^|\s)python\s*=\s*(\${{\s*matrix\.[A-Za-z0-9_.-]+\s*}}|\d+\.\d+)"

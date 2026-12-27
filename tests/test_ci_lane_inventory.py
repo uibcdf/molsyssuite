@@ -368,6 +368,12 @@ jobs:
 
         self.assertIsNone(lanes[0]["event_eligible"])
 
+    def test_safe_path_pytest_requires_a_direct_module_invocation(self):
+        command = "python -P -m pytest --receptor=ci"
+        self.assertEqual(ci_lane_inventory.pytest_commands(command), [command])
+        for script in (f"echo {command}", "python -P helper.py -m pytest"):
+            self.assertEqual(ci_lane_inventory.pytest_commands(script), [])
+
     def test_starter_workflow_routes_routine_and_full_jobs_to_their_events(self):
         path = (
             Path(__file__).resolve().parents[1]

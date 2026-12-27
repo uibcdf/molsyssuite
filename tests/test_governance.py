@@ -1648,7 +1648,8 @@ class StarterKitTests(unittest.TestCase):
                 timeout=30,
             )
             smoke_program = (
-                "import sys; sys.path.insert(0, 'src'); import topomt; "
+                "from pathlib import Path; import topomt; "
+                "assert Path(topomt.__file__).resolve() == Path('topomt/__init__.py').resolve(); "
                 "assert topomt.__doc__"
             )
             import_smoke = subprocess.run(
@@ -1704,6 +1705,7 @@ class StarterKitTests(unittest.TestCase):
         self.assertNotIn("__REPOSITORY__", texts)
         self.assertIn("mamba-org/setup-micromamba@", workflow)
         self.assertIn("pip install --no-deps --no-build-isolation .", workflow)
+        self.assertNotIn("pythonpath", pyproject["tool"]["pytest"]["ini_options"])
         self.assertIn("pytest-receptor ==1.1.0", test_environment)
         self.assertIn("python=3.14", development_environment)
         self.assertIn("import topomt", texts)
@@ -1718,6 +1720,17 @@ class StarterKitTests(unittest.TestCase):
         )
         self.assertIs(tag2version["require-match"], True)
         self.assertNotIn("tag-filter", pyproject["tool"]["versioningit"]["vcs"])
+
+    def test_package_cannot_replace_a_starter_directory(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            target = Path(temporary) / "topomt"
+            for name in ("tests", "devtools", "devguide"):
+                with self.subTest(package=name):
+                    with self.assertRaisesRegex(ValueError, "conflicts"):
+                        bootstrap_component.bootstrap(
+                            target, "uibcdf/topomt", "Topography", package=name
+                        )
+                    self.assertFalse(target.exists())
 
     def test_generator_rejects_unregistered_and_nonempty_destinations(self):
         with tempfile.TemporaryDirectory() as temporary:

@@ -123,6 +123,10 @@ def bootstrap(
     package_name = package or _package_name(component_name)
     if not package_name.isidentifier():
         raise ValueError(f"{package_name!r} is not a valid Python package name")
+    if (TEMPLATE / package_name).exists():
+        raise ValueError(
+            f"package name {package_name!r} conflicts with a starter directory"
+        )
     if not description.strip() or '"' in description or "\n" in description:
         raise ValueError("description must be one non-empty line without double quotes")
     if target.exists() and (not target.is_dir() or any(target.iterdir())):

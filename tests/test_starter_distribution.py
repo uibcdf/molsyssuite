@@ -7,12 +7,12 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import tomllib
 import unittest
 import zipfile
 from pathlib import Path
 from unittest import mock
 
-import tomllib
 from packaging.requirements import Requirement
 
 from devtools.scripts import bootstrap_component
@@ -36,6 +36,9 @@ class StarterDistributionTests(unittest.TestCase):
             project = bootstrap_component.bootstrap(
                 root / "source", "uibcdf/bindingmt", "Starter fixture"
             )
+            package = project / "bindingmt/__init__.py"
+            self.assertTrue(package.is_file())
+            self.assertFalse((project / "src").exists())
             for arguments in (
                 ["init", "-q"],
                 ["add", "."],
@@ -73,6 +76,9 @@ class StarterDistributionTests(unittest.TestCase):
 
             def check_wheel(path):
                 with zipfile.ZipFile(path) as archive:
+                    self.assertEqual(
+                        archive.read("bindingmt/__init__.py"), package.read_bytes()
+                    )
                     metadata_path = next(
                         n
                         for n in archive.namelist()

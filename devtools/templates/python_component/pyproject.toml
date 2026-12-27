@@ -36,11 +36,11 @@ test = [
 ]
 
 [tool.setuptools.packages.find]
-where = ["src"]
+include = ["__PACKAGE_NAME__", "__PACKAGE_NAME__.*"]
+namespaces = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src"]
 
 [tool.ruff]
 target-version = "__RUFF_TARGET__"

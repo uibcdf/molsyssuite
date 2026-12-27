@@ -49,9 +49,10 @@ runtime/package compatibility, adoption or debt clearance.
 
 The implementation is `devtools/scripts/python_ci_status.py::inspect_pilot`.
 It calls the existing `ci_lane_inventory` operations for configured job/event
-and matrix facts. Their bounded command reader recognizes direct pytest and
-`python -m coverage run ... -m pytest`, including the actual GH Run Receptor
-coverage producer. It does not run shell code or follow arbitrary wrappers.
+and matrix facts. The command reader recognizes direct `pytest`, `python -m pytest`,
+the starter's `python -P -m pytest` and the GH Run Receptor coverage command
+`python -m coverage run ... -m pytest`. It does not run shell code or follow
+arbitrary wrappers.
 
 ## Use
 

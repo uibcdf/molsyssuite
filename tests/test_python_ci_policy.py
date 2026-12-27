@@ -268,6 +268,11 @@ class PythonCIPolicyTests(unittest.TestCase):
         )
         routine = workflow["jobs"]["test"]
         full = workflow["jobs"]["full_matrix"]
+        for job in (routine, full):
+            self.assertIn(
+                "python -P -m pytest --receptor=ci",
+                [step.get("run") for step in job["steps"]],
+            )
         self.assertEqual(
             routine["steps"][1]["with"]["create-args"],
             f"python={policy['python']['development-version']}",

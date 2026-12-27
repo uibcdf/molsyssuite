@@ -126,8 +126,10 @@ python devtools/scripts/bootstrap_component.py ../newcomponent \
   --description "One sentence describing the component"
 ```
 
-The command refuses unregistered repositories and non-empty destinations. It derives a
-valid import name from the registered component name unless `--package` is supplied.
+The command refuses unregistered repositories and non-empty destinations. It
+derives the import name from the registered component name unless you supply
+`--package`. The generator rejects names that collide with existing starter
+directories such as `tests`, `devtools` or `devguide` before creating files.
 
 The generated baseline contains:
 
@@ -163,7 +165,17 @@ The generated baseline contains:
   documentation under the repository's own formatter;
 - pending bug and proposal queues, a permanent archive, report template, generated
   indexes and an offline lifecycle validator;
-- a `src/` package, import smoke test, README and Git ignore baseline.
+- the importable Python package at the repository root, an installed import smoke
+  test, a README and a Git ignore baseline.
+
+For an import name of `example`, the package starts at `example/__init__.py`.
+Setuptools includes that package and its regular subpackages. Both generated
+CI test jobs install the project with `python -m pip install --no-deps
+--no-build-isolation .` and run `python -P -m pytest --receptor=ci`. The
+`-P` flag keeps Python from prepending the checkout to the import path.
+Keep the checkout off `PYTHONPATH` during that check. The local editable
+workflow remains available for development. Existing members keep their
+chosen source layout.
 
 The generated `devguide/optional_engine_review.md` worksheet links the
 [optional engine integration contract](optional_engine_integration.md). Use it
