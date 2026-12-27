@@ -51,10 +51,10 @@ remain outside the registered membership.
   unavailable for a `MolSysSuite/` checkout. Use
   `python devtools/scripts/check_vendored_guides.py ..` to compare local copies
   independently of that inventory.
-- The [generated dependency view](component_dependencies.md) matches the registry.
-  [Manifest reconciliation](https://git.uibcdf.org/MolI/MolSysSuite/issues/141)
-  covers OpenCASTp, AlloMT, LandscapeMT, ViableMT and MembraneMT. Review the
-  member manifests before planning installations. The [headless installation
+- The [generated dependency view](component_dependencies.md) includes the
+  [manifest corrections](dependency_graph_policy.md#maintenance-and-conformance)
+  for OpenCASTp, AlloMT, LandscapeMT, ViableMT and MembraneMT. Repeat the
+  workspace audit on admission and at the weekly review. The [headless installation
   review](https://git.uibcdf.org/MolI/MolSysSuite/issues/142) leaves the
   MolSysMT–MolSysViewer dependency cycle in place.
 

@@ -224,7 +224,7 @@ def query(
 def manifest_findings(
     policy: dict, workspace: Path, selected: list[str] | None = None
 ) -> list[str]:
-    """Compare declared required and optional runtime relationships, without imports."""
+    """Compare required runtime edges and all named package extras without imports."""
     errors = validate(policy)
     if errors:
         return errors
@@ -270,35 +270,29 @@ def manifest_findings(
                 f"{repository}: required runtime mismatch; missing={sorted(declared - recorded)}, extra={sorted(recorded - declared)}"
             )
         extras = project.get("project", {}).get("optional-dependencies", {})
-        for extra, requirements in extras.items():
-            declared_extra = _required_sibling_dependencies(
+        declared_extras = {
+            extra: _required_sibling_dependencies(
                 {"project": {"dependencies": requirements}}, policy, repository
             )
-            for provider in declared_extra:
-                if not any(
-                    e["consumer"] == name
-                    and e["provider"] == provider
-                    and extra in e.get("extras", [])
-                    for e in edges
-                ):
-                    errors.append(
-                        f"{repository}: unrecorded extra relationship {extra}: {provider}"
-                    )
-        for edge in edges:
-            if (
-                edge["consumer"] != name
-                or edge["kind"] != "runtime"
-                or not edge["optional"]
-            ):
-                continue
-            for extra in edge["extras"]:
-                candidate = {"project": {"dependencies": extras.get(extra, [])}}
-                if edge["provider"] not in _required_sibling_dependencies(
-                    candidate, policy, repository
-                ):
-                    errors.append(
-                        f"{repository}: optional runtime {edge['provider']} absent from extra {extra}"
-                    )
+            for extra, requirements in extras.items()
+        }
+        declared_pairs = {
+            (extra, provider)
+            for extra, providers in declared_extras.items()
+            for provider in providers
+        }
+        recorded_pairs = {
+            (extra, edge["provider"])
+            for edge in edges
+            if edge["consumer"] == name
+            for extra in edge.get("extras", [])
+        }
+        for extra, provider in sorted(declared_pairs - recorded_pairs):
+            errors.append(
+                f"{repository}: unrecorded extra relationship {extra}: {provider}"
+            )
+        for extra, provider in sorted(recorded_pairs - declared_pairs):
+            errors.append(f"{repository}: {provider} absent from extra {extra}")
     return errors
 
 
@@ -338,6 +332,8 @@ def render(policy: dict) -> str:
         )
         if e["kind"] == "runtime-integration":
             suffix = " (optional source route)"
+        elif e.get("extras") and not suffix:
+            suffix = " (extras: " + ", ".join(e["extras"]) + ")"
         grouped.setdefault((e["consumer"], e["kind"]), []).append(
             e["provider"] + suffix
         )

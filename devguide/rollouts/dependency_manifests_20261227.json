@@ -1,0 +1,90 @@
+{
+  "issue": "https://git.uibcdf.org/MolI/MolSysSuite/issues/141",
+  "date": "2026-12-27",
+  "baseline": "9bc7641fee5a3ee2dafdeddf195668e87e154d91",
+  "source": "Forgejo origin/main exports of root pyproject.toml before the four December admissions",
+  "command": "python -B devtools/scripts/dependency_graph.py --workspace <exports> --check",
+  "environment": "Linux, Python 3.14.10, MolI_dev@3.14, serial metadata checks only",
+  "manifests": {
+    "smonitor": {
+      "revision": "6ff940ccd9a67b5521611ad1bc8a4981b575f412",
+      "pyproject_sha256": "2a68e0784bba62a89a4702ece2ee2152d07b84050a8d7d542f8920e0758e885e"
+    },
+    "argdigest": {
+      "revision": "81f1c55e59a00f5afa3d5469b43cb23fc53833fe",
+      "pyproject_sha256": "6db3cc91ea13a2a06dd24da4d35e1092c44890ecbd6ce1944be2e8bc313e32f6"
+    },
+    "depdigest": {
+      "revision": "5ef6b22c8dc1ddec99cf33f030d9ec70d693bc4b",
+      "pyproject_sha256": "39d7c1fc7d223f74897f55949dbe9ae0d509f5796121baee50a944c7312fe942"
+    },
+    "pyunitwizard": {
+      "revision": "e26492d6eace02d64307b99e214d533be41fffe6",
+      "pyproject_sha256": "428129231e6607a3c28659a22600aea5387d2ab1d69907dd6c8f07db9703dc31"
+    },
+    "pytest-receptor": {
+      "revision": "894c3b65df7f4c9afcc1c720994c5e848da01c3c",
+      "pyproject_sha256": "7340ddb511b3b7d7ef2bc0ef023da7ab4a5048e0fdba5e4103b575d8dcb9b33f"
+    },
+    "gh-run-receptor": {
+      "revision": "65805e2e1fe4364e493001abccefa7d5f715d6c6",
+      "pyproject_sha256": "ce170ab6061681b0ab860b694f4861b1cc5af8bef10e1b94404e2560a0a9ffa0"
+    },
+    "molsysmt": {
+      "revision": "fb169fc9a8f5e3cc2cbb0e3827755c1f1c74d772",
+      "pyproject_sha256": "ddfd45149b57e5efc1e9c6e4976621d17688dab3bb1d0b660de477716537dea2"
+    },
+    "molsysviewer": {
+      "revision": "1e06f46f543fd53d8d86d5c71daeee289347c4a5",
+      "pyproject_sha256": "7da1116f1fc4168153846223d46cf2f8570b6fd28dc1006087f9b548be8ff35f"
+    },
+    "topomt": {
+      "revision": "ab842a542b22ce30c2c5b5aa31b9092a81818179",
+      "pyproject_sha256": "84f655c1eef473f98b30e1a17e90ee1fe57e676b27119924b1a9b786db18c9b3"
+    },
+    "pharmacophoremt": {
+      "revision": "3436effc859f19837f3b8d53614911e430b987c0",
+      "pyproject_sha256": "90bb756e7044ab5130ccff4b1ff8bdae10a3ae335f2c3ec87cfce36a2aa792f6"
+    },
+    "elastnetmt": {
+      "revision": "ef376ef07f1d6bdc6edf22191d323d86a8744622",
+      "pyproject_sha256": "d3cce0a31beb4689e6682cf567fe578e93ce1512813ae4538dff9dc5b81f86a0"
+    },
+    "bindingmt": {
+      "revision": "e4bba9a4a71d88288713f996245407b21928667d",
+      "pyproject_sha256": "b8bbfc4c4a1854c217cef6963f5fc34450d91889911aa4ac743a764b12067617"
+    },
+    "ackredit": {
+      "revision": "a95a95beece69748e1d5c5d936a7d4e58a1e786a",
+      "pyproject_sha256": "088e5162b23df24e48f744175e87325458b167805584bc4fa9647ab79f33a913"
+    },
+    "lindelint": {
+      "revision": "150b2a4010bbed6918be96f209c4d90c9dddd1a0",
+      "pyproject_sha256": "f16f78cdd004f5a9da50b3f9823ff378eb468bde06ba980ae63eed6a2bc6469f"
+    },
+    "opencastp": {
+      "revision": "078140c192286741a81726db97151a5cad779c09",
+      "pyproject_sha256": "7e1891a78cefb2c64c434cf9d317689f159ac6a307b2e59dae9440369f53c79c"
+    },
+    "peptidemt": {
+      "revision": "f2a0d160b8c7d7b42e03df7ce2535a23f46eab28",
+      "pyproject_sha256": "bc208819950a55a8c37191860682016f4fd713f12a344ada048459cdc4580f7f"
+    },
+    "allomt": {
+      "revision": "f4e7294945b67297165d9f4fef845f95642759d3",
+      "pyproject_sha256": "5effd9bfd3fb149841a217fdbe6d638c867815079bcfab7e0767905437daeafb"
+    },
+    "landscapemt": {
+      "revision": "3807806f00b53fb2769acdbf1f404b8888c08d15",
+      "pyproject_sha256": "235d907ab073dd90188784db382e703cd7928fd88fb74765f145c084c5dfc43f"
+    },
+    "viablemt": {
+      "revision": "2138441eac76d0208d05c05ae90b7e551b7af562",
+      "pyproject_sha256": "3e13998074c7a2cb39eafe6c362627d5eec5cffb1555b2db12dc884b39cc4501"
+    },
+    "membranemt": {
+      "revision": "605a7d57c21c101d6b75cb7a422958968699b1ef",
+      "pyproject_sha256": "299dc2ca0f1125a55a7bc126ce1ad802836f56c068924e5011e6d01ebe7a41a6"
+    }
+  }
+}

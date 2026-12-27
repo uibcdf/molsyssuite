@@ -49,10 +49,18 @@ flowchart TD
   n5 --> n11
   n5 --> n18
   n5 --> n19
+  n7 --> n2
+  n7 --> n4
+  n7 --> n18
+  n7 --> n19
   n8 --> n2
   n8 --> n4
   n8 --> n18
   n8 --> n19
+  n9 --> n2
+  n9 --> n4
+  n9 --> n11
+  n9 --> n19
   n11 --> n2
   n11 --> n4
   n11 --> n13
@@ -63,6 +71,7 @@ flowchart TD
   n13 --> n11
   n13 --> n18
   n13 --> n19
+  n14 --> n2
   n14 --> n18
   n15 --> n4
   n15 --> n19
@@ -79,6 +88,10 @@ flowchart TD
   n20 --> n11
   n20 --> n18
   n20 --> n19
+  n21 --> n2
+  n21 --> n4
+  n21 --> n18
+  n21 --> n19
 ```
 
 ## Provider-first layers
@@ -88,12 +101,12 @@ internal topological order. Layers do not authorize releases or replace #27.
 
 | Layer | Components / coordinated units |
 | --- | --- |
-| 1 | allomt; gh-run-receptor; landscapemt; membranemt; molsys-ai; molsyssketcher; pytest-receptor; smonitor; viablemt |
+| 1 | allomt; gh-run-receptor; molsys-ai; molsyssketcher; pytest-receptor; smonitor |
 | 2 | depdigest |
 | 3 | argdigest; peptidemt |
 | 4 | ackredit; pyunitwizard |
-| 5 | lindelint; [molsysmt, molsysviewer]; opencastp |
-| 6 | bindingmt; elastnetmt; pharmacophoremt; topomt |
+| 5 | landscapemt; lindelint; [molsysmt, molsysviewer]; opencastp; viablemt |
+| 6 | bindingmt; elastnetmt; membranemt; pharmacophoremt; topomt |
 
 Runtime cycles: molsysmt, molsysviewer.
 
@@ -105,6 +118,7 @@ Runtime cycles: molsysmt, molsysviewer.
 | ackredit | documentation-tooling | argdigest, depdigest, smonitor |
 | ackredit | runtime | argdigest, depdigest, smonitor |
 | ackredit | test-tooling | argdigest, depdigest, pytest-receptor, smonitor |
+| allomt | test-tooling | pytest-receptor (extras: test) |
 | argdigest | ci-tooling | gh-run-receptor |
 | argdigest | documentation-tooling | depdigest, smonitor |
 | argdigest | runtime | depdigest, pyunitwizard (optional: all, pyunitwizard), smonitor |
@@ -112,7 +126,7 @@ Runtime cycles: molsysmt, molsysviewer.
 | bindingmt | ci-tooling | gh-run-receptor |
 | bindingmt | runtime | argdigest, depdigest, molsysmt, molsysviewer (optional: viewer), pyunitwizard, smonitor |
 | bindingmt | runtime-integration | topomt (optional source route) |
-| bindingmt | test-tooling | argdigest, depdigest, molsysmt, molsysviewer, pytest-receptor, pyunitwizard, smonitor |
+| bindingmt | test-tooling | argdigest, depdigest, molsysmt, molsysviewer, pytest-receptor (extras: test), pyunitwizard, smonitor |
 | depdigest | ci-tooling | gh-run-receptor |
 | depdigest | documentation-tooling | smonitor |
 | depdigest | runtime | smonitor |
@@ -121,11 +135,15 @@ Runtime cycles: molsysmt, molsysviewer.
 | elastnetmt | documentation-tooling | lindelint, molsysmt, pyunitwizard |
 | elastnetmt | runtime | argdigest, depdigest, lindelint, molsysmt, pyunitwizard, smonitor |
 | elastnetmt | test-tooling | molsysmt, pytest-receptor, pyunitwizard |
-| gh-run-receptor | test-tooling | pytest-receptor |
+| gh-run-receptor | test-tooling | pytest-receptor (extras: dev, test) |
+| landscapemt | runtime | argdigest, depdigest, pyunitwizard, smonitor |
+| landscapemt | test-tooling | pytest-receptor (extras: test) |
 | lindelint | ci-tooling | gh-run-receptor |
 | lindelint | documentation-tooling | argdigest, depdigest, pyunitwizard, smonitor |
 | lindelint | runtime | argdigest, depdigest, pyunitwizard, smonitor |
 | lindelint | test-tooling | argdigest, depdigest, pyunitwizard, smonitor |
+| membranemt | runtime | argdigest, depdigest, molsysmt, smonitor |
+| membranemt | test-tooling | pytest-receptor (extras: test) |
 | molsysmt | ci-tooling | gh-run-receptor |
 | molsysmt | documentation-tooling | argdigest, depdigest, pyunitwizard, smonitor |
 | molsysmt | runtime | argdigest, depdigest, molsysviewer, pyunitwizard, smonitor |
@@ -133,14 +151,14 @@ Runtime cycles: molsysmt, molsysviewer.
 | molsysviewer | ci-tooling | gh-run-receptor |
 | molsysviewer | documentation-tooling | argdigest, depdigest, molsysmt, pyunitwizard, smonitor |
 | molsysviewer | runtime | argdigest, depdigest, molsysmt, pyunitwizard, smonitor |
-| molsysviewer | test-tooling | argdigest, depdigest, molsysmt, pytest-receptor, pyunitwizard, smonitor |
+| molsysviewer | test-tooling | argdigest, depdigest, molsysmt, pytest-receptor (extras: dev), pyunitwizard, smonitor |
 | opencastp | ci-tooling | gh-run-receptor |
-| opencastp | runtime | pyunitwizard |
-| opencastp | test-tooling | pytest-receptor, pyunitwizard |
+| opencastp | runtime | argdigest, molsysmt (optional: viewer), molsysviewer (optional: viewer), pyunitwizard (extras: processes, scientific-export) |
+| opencastp | test-tooling | pytest-receptor (extras: test), pyunitwizard |
 | peptidemt | ci-tooling | gh-run-receptor |
 | peptidemt | documentation-tooling | depdigest, smonitor |
 | peptidemt | runtime | depdigest, smonitor |
-| peptidemt | test-tooling | ackredit, argdigest, depdigest, molsysmt, molsysviewer, pytest-receptor, pyunitwizard, smonitor |
+| peptidemt | test-tooling | ackredit, argdigest, depdigest, molsysmt, molsysviewer, pytest-receptor (extras: test), pyunitwizard, smonitor |
 | pharmacophoremt | ci-tooling | gh-run-receptor |
 | pharmacophoremt | documentation-tooling | molsysmt, pyunitwizard |
 | pharmacophoremt | runtime | argdigest, depdigest, molsysmt, pyunitwizard, smonitor |
@@ -151,11 +169,13 @@ Runtime cycles: molsysmt, molsysviewer.
 | pyunitwizard | runtime | argdigest, depdigest, smonitor |
 | pyunitwizard | test-tooling | argdigest, depdigest, pytest-receptor, smonitor |
 | smonitor | ci-tooling | gh-run-receptor |
-| smonitor | test-tooling | pytest-receptor |
+| smonitor | test-tooling | pytest-receptor (extras: pytest) |
 | topomt | ci-tooling | gh-run-receptor |
 | topomt | documentation-tooling | argdigest, depdigest, molsysmt, pyunitwizard, smonitor |
 | topomt | runtime | argdigest, depdigest, molsysmt, molsysviewer (optional: viewer), pyunitwizard, smonitor |
-| topomt | test-tooling | argdigest, depdigest, molsysmt, pytest-receptor, pyunitwizard, smonitor |
+| topomt | test-tooling | argdigest, depdigest, molsysmt, pytest-receptor (extras: test), pyunitwizard, smonitor |
+| viablemt | runtime | argdigest, depdigest, pyunitwizard, smonitor |
+| viablemt | test-tooling | pytest-receptor (extras: test) |
 
 Only observed direct relationships are recorded. A runtime integration records
 an explicitly reviewed conditional source route, not a package requirement or

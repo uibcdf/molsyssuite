@@ -168,6 +168,36 @@ class DependencyGraphTests(unittest.TestCase):
             path.write_text(path.read_text().replace('["b"]', "[]"))
             self.assertTrue(dependency_graph.manifest_findings(self.policy, workspace))
 
+    def test_removed_tooling_and_required_provider_extras_are_detected(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            workspace = Path(temporary)
+            self.manifests(workspace)
+            path = workspace / "b/pyproject.toml"
+            original = path.read_text()
+            path.write_text(
+                original
+                + '[project.optional-dependencies]\nexport=["a>=2"]\ntest=["d"]\n'
+            )
+            edges = self.policy["dependency-graph"]["edges"]
+            edges[0]["extras"] = ["export"]
+            edges.append(edge("b", "d", "test-tooling", True, extras=["test"]))
+            self.assertEqual(
+                dependency_graph.manifest_findings(self.policy, workspace), []
+            )
+            self.assertEqual(
+                dependency_graph.query(self.policy, consumers=["b"])["members"],
+                ["a", "b"],
+            )
+            self.assertIn("a (extras: export)", dependency_graph.render(self.policy))
+            path.write_text(original)
+            self.assertEqual(
+                dependency_graph.manifest_findings(self.policy, workspace),
+                [
+                    "uibcdf/b: a absent from extra export",
+                    "uibcdf/b: d absent from extra test",
+                ],
+            )
+
     def test_optional_integration_has_no_package_extra_or_default_runtime_effect(self):
         baseline = dependency_graph.query(self.policy)
         integration = edge("a", "d", kind="runtime-integration", optional=True)

@@ -82,6 +82,24 @@ require correcting the registry or reporting the component defect to its owner.
 Tooling role and instruction relevance remain reviewed facts, not automatic
 inferences from a package name in arbitrary prose.
 
+At admission and at the weekly governance review, compare the generated view
+and run the workspace check against the same registry. The [existing workflow](../.github/workflows/check-component-dependencies.yaml)
+defines both a main-branch trigger and a Monday check. During the automation
+pause use the CLI manually. Export each Python member's root `pyproject.toml`
+from its fetched Forgejo revision into `<workspace>/<name>/pyproject.toml`.
+Record the revisions and any gaps in the owning issue. Leave missing manifests
+absent so the check can report them. Review named extras in both directions,
+including tools and stricter versions of a provider also required at runtime.
+
+The [27 December audit](rollouts/dependency_manifests_20261227.json) for
+[Forgejo #141](https://git.uibcdf.org/MolI/MolSysSuite/issues/141) found 13
+missing required dependencies and eight missing extra/provider pairs in
+20 manifests. LandscapeMT had acquired a manifest since the original report.
+OpenCASTp requires PyUnitWizard and raises its minimum in two extras.
+Its viewer remains optional. The four test extras stay outside runtime.
+The corrected registry has 60 required edges at this checkpoint and retains
+the MolSysMT–MolSysViewer cycle.
+
 ## Exceptions and conditional relationships
 
 Named optional extras describe conditional runtime dependencies without making
