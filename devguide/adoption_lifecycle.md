@@ -61,6 +61,12 @@ From the MolSysSuite checkout, with member repositories as siblings, run:
 python devtools/scripts/adoption_status.py ..
 ```
 
+The inventory, its source receipts and the guide synchronizer use the same
+checkout names. An exact directory name wins. Otherwise, a single match
+ignoring case is accepted, so `MolSysSuite/` works on Linux. Missing or
+ambiguous checkouts remain `unavailable`. A missing file in a known consumer
+is reported separately as `missing`.
+
 The default output is a reviewable line per record. JSON is available for automation:
 
 ```bash

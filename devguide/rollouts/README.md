@@ -5,6 +5,9 @@ Each record links the implementation issues and identifies the evidence for
 its reporting period. Use the [tracker map](../ISSUE_TRACKING.md) to follow
 historical issues into Forgejo.
 
+- [December 2026 admissions](component_admissions_20261227.md) — four
+  component decisions, owner pull requests and the
+  [Forgejo source inventory](adoption_sources_20261227.json).
 - [`policy_v1.md`](policy_v1.md) — `uibcdf/molsyssuite#6` — adoption of the Python,
   Ruff and governance baseline.
 - [`python_ecosystem.md`](python_ecosystem.md) — `uibcdf/molsyssuite#6` — member

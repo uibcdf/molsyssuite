@@ -166,3 +166,41 @@ synchronizer found two missing guide copies for T-Ruxy and six for Metabasis.
 After staging the eight copies in isolated clones, all ten new relationships
 matched and `check_vendored_guides.py` passed for the 117 relationships in
 that workspace. Only owner commits can establish delivery.
+
+## Owner pull requests
+
+The four proposals below target the owners' `main` branches. Their open PR
+heads matched the tested commits on 27 December. All four include the
+reporting queues, indexer and an offline test from the Python starter.
+
+| Owner review | Tested commit | Additional scope |
+| --- | --- | --- |
+| [T-Ruxy #18](https://git.uibcdf.org/MolI/truxy/pulls/18) | `34f8df8d4d3299d4bca615fbf8a3f4ba4895fff6` | Common and Pytest Receptor guides, local instructions and Ruff exclusions |
+| [Metabasis #2](https://git.uibcdf.org/MolI/metabasis/pulls/2) | `c640ce787008becca429af3ff2dfe59d9e16726c` | Common and five provider guides, local instructions and Ruff exclusions |
+| [ModelMT #3](https://git.uibcdf.org/MolI/modelmt/pulls/3) | `a5701a3f666179a845e4e76e9d487f60cfbff80b` | Membership in the development guide, preserving the owner's README review |
+| [ProteinMT #2](https://git.uibcdf.org/MolI/proteinmt/pulls/2) | `d9382a1274232e087a097b4738944dbb43d79c6a` | Membership in the development guide, README and phase 0 plan |
+
+On Linux in `MolI_dev@3.14` with Python 3.14.10 and Ruff 0.16.5, each head
+passed its index check, one reporting test, targeted Ruff checks and the
+central instruction and guide checks. Each PR records its commands.
+ModelMT and ProteinMT received the [updated starter test](https://git.uibcdf.org/MolI/MolSysSuite/src/commit/1160a18952b4ed537c72a563314b439b50bd602a/devtools/templates/python_component/tests/test_reporting_protocol.py)
+with a bounded subprocess and explicit status handling. Both projects
+remain at the documentation stage. Full component tests, native builds,
+hosted workflows and merges remain with the owners.
+
+The [source inventory](adoption_sources_20261227.json) compares exports of
+the 27 verified Forgejo `main` commits with a second export substituting
+only the four PR heads. The dependency check passed on the 22 available
+Python manifests. The 20 previously reviewed manifests retained their
+digests. The [live inventory](../adoption_lifecycle.md#live-inventory)
+and independent guide checker agree on the proposed copies.
+
+| Source selection | Current guides | Missing guides | Current policy records | Older compatible callers | Missing callers |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Published `main` | 109 | 8 | 12 | 10 | 5 |
+| Four proposed heads | 117 | 0 | 12 | 10 | 5 |
+
+The twelve current records cover MolSysSuite and eleven members. LandscapeMT
+and the four new members lack callers. [MolSysSuite #17](https://git.uibcdf.org/MolI/MolSysSuite/issues/17)
+remains open for policy adoption and execution evidence. Recheck the owners'
+default branches after review before recording guide delivery.

@@ -47,12 +47,12 @@ manifests land or by 2027-01-31. The Python transition roster is unchanged.
   remains open. Keep the [shared prefix pause](development_workspace.md#controlled-name-migration-and-future-production-profiles)
   in effect. The [production recipe](production_environment_profiles.md) is a candidate.
 - [Policy adoption](https://git.uibcdf.org/MolI/MolSysSuite/issues/17) tracks
-  each owner's caller and validation separately from guide delivery. On
-  case-sensitive filesystems, `adoption_status.py` currently looks for
-  `molsyssuite/` and can report the central row and common guide source as
-  unavailable for a `MolSysSuite/` checkout. Use
-  `python devtools/scripts/check_vendored_guides.py ..` to compare local copies
-  independently of that inventory.
+  each owner's caller and validation separately from guide delivery. The
+  [inventory](adoption_lifecycle.md#live-inventory) now recognizes
+  `MolSysSuite/` on Linux. The [December review](rollouts/component_admissions_20261227.md#owner-pull-requests)
+  found 109 of 117 guide copies current on Forgejo `main`. Two of the four
+  open component PRs supply the eight missing copies. Ten member callers
+  still use older compatible releases and five members lack a caller.
 - The [generated dependency view](component_dependencies.md) includes the
   [manifest corrections](dependency_graph_policy.md#maintenance-and-conformance)
   for OpenCASTp, AlloMT, LandscapeMT, ViableMT and MembraneMT. Repeat the

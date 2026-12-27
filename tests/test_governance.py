@@ -1273,6 +1273,81 @@ class AdoptionStatusTests(unittest.TestCase):
         self.assertEqual(states["guide", "PROVIDER_GUIDE.md"], "stale")
         self.assertEqual(states["policy", "policy-caller"], "compatible")
 
+    def test_mixed_case_checkouts_preserve_guide_and_caller_states(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            workspace = self._workspace(Path(temporary))
+            (workspace / "provider").rename(workspace / "Provider")
+            consumer = (workspace / "consumer").rename(workspace / "Consumer")
+
+            def states():
+                records = adoption_status.inventory(workspace, policy=self._policy())
+                return {record.kind: record.state for record in records}
+
+            self.assertEqual(states(), {"guide": "current", "policy": "compatible"})
+            guide = consumer / "PROVIDER_GUIDE.md"
+            guide.write_text("old version\n", encoding="utf-8")
+            self.assertEqual(states()["guide"], "stale")
+            guide.unlink()
+            self.assertEqual(states()["guide"], "missing")
+
+    def test_exact_checkout_wins_and_ambiguous_fallback_is_unavailable(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            workspace = self._workspace(Path(temporary))
+            if (workspace / "Consumer").exists():
+                self.skipTest("Requires case-sensitive checkout names")
+            (workspace / "Consumer").mkdir()
+            (workspace / "CONSUMER").mkdir()
+            records = adoption_status.inventory(workspace, policy=self._policy())
+            self.assertEqual({r.state for r in records}, {"current", "compatible"})
+
+            (workspace / "consumer").rename(workspace / "other")
+            records = adoption_status.inventory(workspace, policy=self._policy())
+            self.assertEqual({r.observed for r in records}, {"<consumer-unavailable>"})
+
+    def test_central_receipt_uses_the_audited_checkout(self):
+        policy = self._policy()
+        policy["policies"]["adoption-lifecycle"] = {
+            "require-latest-policy": True,
+            "include-central": True,
+        }
+        with tempfile.TemporaryDirectory() as temporary:
+            workspace = self._workspace(Path(temporary))
+            central = workspace / "MolSysSuite"
+            workflows = central / ".github/workflows"
+            workflows.mkdir(parents=True)
+            (workflows / "audit.yml").write_text("name: audit\n", encoding="utf-8")
+            (central / "suite.toml").write_text(
+                '[governance]\npolicy-release = "policy-v9.1.0"\n'
+                "[policies.adoption-lifecycle]\nrequire-latest-policy = true\n",
+                encoding="utf-8",
+            )
+            receipt = workspace / "receipt.json"
+            argv = [
+                "adoption_status.py",
+                str(workspace),
+                "--repository",
+                "molsyssuite",
+                "--receipt",
+                str(receipt),
+                "--check",
+            ]
+            with (
+                mock.patch.object(adoption_status, "_load_policy", return_value=policy),
+                mock.patch.object(sys, "argv", argv),
+                mock.patch.object(
+                    subprocess, "check_output", return_value="a" * 40
+                ) as git,
+                redirect_stdout(io.StringIO()),
+            ):
+                self.assertEqual(adoption_status.main(), 0)
+            report = json.loads(receipt.read_text(encoding="utf-8"))
+            self.assertEqual(report["records"][0]["state"], "current")
+            self.assertEqual(report["sources"][0]["source_commit"], "a" * 40)
+            self.assertIn(
+                ".github/workflows/audit.yml", report["sources"][0]["workflow_sha256"]
+            )
+            self.assertTrue(Path(git.call_args.args[0][2]).samefile(central))
+
     def test_current_caller_and_excluded_release(self):
         with tempfile.TemporaryDirectory() as temporary:
             workspace = self._workspace(Path(temporary))

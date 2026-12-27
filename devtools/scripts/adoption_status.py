@@ -15,9 +15,11 @@ from pathlib import Path
 
 if __package__:
     from . import check_repository, suite_policy
+    from .check_vendored_guides import _workspace_repository
 else:  # Direct scripts resolve siblings from their own script directory.
     import check_repository
     import suite_policy
+    from check_vendored_guides import _workspace_repository
 
 ROOT = Path(__file__).resolve().parents[2]
 POLICY_CALLER = re.compile(
@@ -159,10 +161,11 @@ def _guide_records(workspace: Path, policy: dict[str, object]) -> list[AdoptionR
         filename = str(guide["filename"])
         source_owner = str(guide["owner"])
         source_path = str(guide["source"])
-        source = workspace / _name(source_owner) / source_path
+        source = _workspace_repository(workspace, source_owner) / source_path
         for raw_consumer in guide["consumers"]:
             consumer = str(raw_consumer)
-            target = workspace / _name(consumer) / filename
+            consumer_root = _workspace_repository(workspace, consumer)
+            target = consumer_root / filename
             expected = f"{source_owner}:{source_path}"
             if not source.is_file():
                 record = AdoptionRecord(
@@ -178,7 +181,7 @@ def _guide_records(workspace: Path, policy: dict[str, object]) -> list[AdoptionR
                     exception="",
                     next_action=f"restore canonical source {expected}",
                 )
-            elif not (workspace / _name(consumer)).is_dir():
+            elif not consumer_root.is_dir():
                 record = AdoptionRecord(
                     kind="guide",
                     repository=consumer,
@@ -248,7 +251,7 @@ def _policy_records(workspace: Path, policy: dict[str, object]) -> list[Adoption
         if not latest and not python_member:
             continue
         repository = str(member["repository"])
-        root = workspace / _name(repository)
+        root = _workspace_repository(workspace, repository)
         workflow_root = root / ".github/workflows"
         if not root.is_dir():
             state = "unavailable"
@@ -335,7 +338,7 @@ def _policy_records(workspace: Path, policy: dict[str, object]) -> list[Adoption
         records.append(_apply_exception(record, policy))
     if latest and policy["policies"]["adoption-lifecycle"].get("include-central"):
         repository = str(policy["governance"]["repository"])
-        root = workspace / _name(repository)
+        root = _workspace_repository(workspace, repository)
         observed = "<central-unavailable>"
         state = "unavailable"
         try:
@@ -497,7 +500,7 @@ def main() -> int:
     if arguments.receipt is not None:
         sources = []
         for repository in sorted({r.repository for r in records}):
-            root = arguments.workspace / _name(repository)
+            root = _workspace_repository(arguments.workspace, repository)
             try:
                 head = subprocess.check_output(
                     ["git", "-C", str(root), "rev-parse", "HEAD"],
