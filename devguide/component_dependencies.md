@@ -130,6 +130,7 @@ Runtime cycles: molsysmt, molsysviewer.
 | ackredit | documentation-tooling | argdigest, depdigest, smonitor |
 | ackredit | runtime | argdigest, depdigest, smonitor |
 | ackredit | test-tooling | argdigest, depdigest, pytest-receptor, smonitor |
+| allomt | runtime-integration | ackredit (optional source route), depdigest (optional source route), smonitor (optional source route) |
 | allomt | test-tooling | pytest-receptor (extras: test) |
 | argdigest | ci-tooling | gh-run-receptor |
 | argdigest | documentation-tooling | depdigest, smonitor |

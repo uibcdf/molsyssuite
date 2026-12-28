@@ -21,8 +21,8 @@ the published baseline and current requirements while the three installation
 fixes and owner checks below remain open. The [0.16.0 source notice](../archive/depdigest_016_source_notice.md)
 confirms the package tree at `321022d`. The [ArgDigest comparison](../archive/argdigest_depdigest_evidence.md)
 adds focused consumer results on the internal tag. [AlloMT #59](https://git.uibcdf.org/MolI/allomt/issues/59)
-later added a direct optional DepDigest check. [MolSysSuite #155](https://git.uibcdf.org/MolI/MolSysSuite/issues/155)
-tracks the resulting inventory review separately from this earlier sample.
+later added a direct optional DepDigest check. The [AlloMT review](../archive/allomt_optional_integrations.md)
+records that integration and checks it against both DepDigest source tags.
 
 ## Which consumers need review
 
@@ -37,8 +37,8 @@ names 16 runtime consumers. Thirteen also belong to the 15 registered
   received runtime notices outside the guide distribution. MembraneMT
   probes `ackredit` directly. ViableMT's seven entries agreed across sources.
 - AlloMT and MolSysSketcher receive the guide without a declared Python
-  runtime edge. We found three desktop and adapter inventories in
-  MolSysSketcher and no direct DepDigest import in AlloMT.
+  runtime edge. The original scan found three desktop and adapter inventories
+  in MolSysSketcher and preceded AlloMT's deferred `is_installed` import.
 
 The search covered Python imports, registry constructors and bases, and
 literal `dep_digest` conditions outside tests, docs, examples, benchmarks

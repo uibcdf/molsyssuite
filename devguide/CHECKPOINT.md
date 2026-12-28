@@ -82,6 +82,10 @@ is unchanged.
   covers 18 candidates. Three owner PRs correct 13 installation suggestions.
   Keep the 0.15.2 baseline while [#152](https://git.uibcdf.org/MolI/MolSysSuite/issues/152)
   tracks owner checks on the development source.
+- [AlloMT attribution](archive/allomt_optional_integrations.md) uses Ackredit,
+  DepDigest and SMonitor conditionally. Select `--kind runtime-integration`
+  with `--include-optional` to see these providers. AlloMT still declares
+  no runtime package dependencies.
 - The [generated dependency view](component_dependencies.md) includes the
   [manifest corrections](dependency_graph_policy.md#maintenance-and-conformance)
   for OpenCASTp, AlloMT, LandscapeMT, ViableMT and MembraneMT. Repeat the

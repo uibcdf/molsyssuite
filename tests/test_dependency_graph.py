@@ -334,6 +334,39 @@ class DependencyGraphTests(unittest.TestCase):
                     self.assertTrue(source.startswith("uibcdf/argdigest@"))
                     self.assertNotEqual(source, obsolete)
 
+    def test_allomt_attribution_is_an_optional_source_integration(self):
+        policy = tomllib.loads((ROOT / "suite.toml").read_text())
+        packages = dependency_graph.query(
+            policy, consumers=["allomt"], include_optional=True
+        )
+        self.assertEqual(packages["members"], ["allomt"])
+        integrations = dependency_graph.query(
+            policy,
+            consumers=["allomt"],
+            kinds={"runtime-integration"},
+            include_optional=True,
+        )
+        routes = {
+            edge["provider"]: edge
+            for edge in integrations["edges"]
+            if edge["consumer"] == "allomt"
+        }
+        self.assertEqual(set(routes), {"ackredit", "depdigest", "smonitor"})
+        for provider, route in routes.items():
+            with self.subTest(provider=provider):
+                self.assertTrue(route["optional"])
+                self.assertNotIn("extras", route)
+                paths = {
+                    ref.split(":", 1)[1]
+                    for ref in route["evidence"]
+                    if ref.startswith("uibcdf/allomt@")
+                }
+                self.assertIn("src/allomt/_depdigest.py", paths)
+                self.assertIn("src/allomt/_ackredit.py", paths)
+                if provider == "smonitor":
+                    self.assertIn("src/allomt/_private/smonitor/__init__.py", paths)
+                    self.assertIn("src/allomt/_private/smonitor/catalog.py", paths)
+
     def test_modelmt_separates_runtime_source_and_test_dependencies(self):
         policy = tomllib.loads((ROOT / "suite.toml").read_text())
         required = dependency_graph.query(policy, consumers=["modelmt"])
