@@ -5,6 +5,9 @@ Each record links the implementation issues and identifies the evidence for
 its reporting period. Use the [tracker map](../ISSUE_TRACKING.md) to follow
 historical issues into Forgejo.
 
+- [DepDigest tracing and migration guide](../pending_proposals/depdigest_tracing_guide.md)
+  — [15 main revisions and review commits](depdigest_tracing_150_20261227.json)
+  for [MolSysSuite #150](https://git.uibcdf.org/MolI/MolSysSuite/issues/150).
 - [December 2026 policy review](policy_review_17_20261227.md) — owner PRs,
   outstanding checks and [27 Forgejo source revisions](policy_review_17_20261227.json)
   for [MolSysSuite #17](https://git.uibcdf.org/MolI/MolSysSuite/issues/17).

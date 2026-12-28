@@ -1,0 +1,110 @@
+---
+summary: Verify reception of the DepDigest tracing and migration guide on 15 member branches.
+issue: https://git.uibcdf.org/MolI/MolSysSuite/issues/150
+status: partial
+opened: 2026-12-27
+closed:
+verification: measured
+area: [governance, documentation]
+guard: tests/test_governance.py::VendoredGuideSynchronizationTests::test_registered_guide_can_be_synchronized_byte_identically
+normative: devguide/vendored_guides.md
+blocked_by: []
+supersedes: []
+---
+
+# DepDigest tracing and migration guide
+
+At 20:49 Mexico City time on 27 December 2026, all 15 proposed copies
+matched the [published guide](https://git.uibcdf.org/MolI/depdigest/src/commit/4536f5b21a1862e5b00db995c06e451c74c2c5d4/standards/DEPDIGEST_GUIDE.md).
+[MolSysMT](https://git.uibcdf.org/MolI/molsysmt/commit/d39313d8516e41d2e7f5225c633f82bd8fab49e1)
+and [MolSysViewer](https://git.uibcdf.org/MolI/molsysviewer/issues/41#issuecomment-18586)
+had integrated that revision. The [source inventory](../rollouts/depdigest_tracing_150_20261227.json)
+records each notice, review, proposed commit and observed main commit.
+
+## What changed and why
+
+[DepDigest #25](https://git.uibcdf.org/MolI/depdigest/issues/25) corrected
+an expectation that could mislead developers investigating missing dependencies.
+`@dep_digest` and `check_dependency` add no trace frame. The
+`DEP-ERR-MISS-001` event still identifies the caller. With tracing enabled,
+an enclosing operation decorated with `@signal` supplies its own frame.
+The [provider example test](https://git.uibcdf.org/MolI/depdigest/src/commit/4536f5b21a1862e5b00db995c06e451c74c2c5d4/tests/test_smonitor_guide.py)
+checks both paths. Whether any consumer depended on the earlier wording
+remains unknown.
+
+The [first correction](https://git.uibcdf.org/MolI/MolSysSuite/issues/150#issuecomment-17896)
+at `1387ecb` reached the review branches. During distribution, DepDigest
+[published a replacement](https://git.uibcdf.org/MolI/MolSysSuite/issues/150#issuecomment-18350)
+at `4536f5b`. It retains the example and adds migration notes for unreleased
+source `69511a4`. Keep the existing package requirements. [MolSysSuite #152](https://git.uibcdf.org/MolI/MolSysSuite/issues/152)
+tracks audit behavior, registry reads and defaults separately. This delivery
+does not qualify those changes for installed consumers or change 0.15.2.
+
+## Owner reviews
+
+| Owner issue | Review | File on main at the recorded revision |
+| --- | --- | --- |
+| [MolSysMT #795](https://git.uibcdf.org/MolI/molsysmt/issues/795#issuecomment-18540) | [#796](https://git.uibcdf.org/MolI/molsysmt/pulls/796) | Current |
+| [MolSysViewer #41](https://git.uibcdf.org/MolI/molsysviewer/issues/41) | [#417](https://git.uibcdf.org/MolI/molsysviewer/pulls/417) | Current |
+| [BindingMT #122](https://git.uibcdf.org/MolI/bindingmt/issues/122) | [#124](https://git.uibcdf.org/MolI/bindingmt/pulls/124) | Tracing only |
+| [Metabasis #1](https://git.uibcdf.org/MolI/metabasis/issues/1) | [#2](https://git.uibcdf.org/MolI/metabasis/pulls/2) | Missing |
+| [ModelMT #1](https://git.uibcdf.org/MolI/modelmt/issues/1) | [#4](https://git.uibcdf.org/MolI/modelmt/pulls/4) | Missing |
+| [ArgDigest #30](https://git.uibcdf.org/MolI/argdigest/issues/30) | [#40](https://git.uibcdf.org/MolI/argdigest/pulls/40) | Previous |
+| [PharmacophoreMT #4](https://git.uibcdf.org/MolI/pharmacophoremt/issues/4) | [#201](https://git.uibcdf.org/MolI/pharmacophoremt/pulls/201) | Previous |
+| [ElastNetMT #6](https://git.uibcdf.org/MolI/elastnetmt/issues/6) | [#17](https://git.uibcdf.org/MolI/elastnetmt/pulls/17) | Previous |
+| [Lindelint #2](https://git.uibcdf.org/MolI/lindelint/issues/2) | [#9](https://git.uibcdf.org/MolI/lindelint/pulls/9) | Previous |
+| [Ackredit #2](https://git.uibcdf.org/MolI/ackredit/issues/2) | [#110](https://git.uibcdf.org/MolI/ackredit/pulls/110) | Previous |
+| [PeptideMT #4](https://git.uibcdf.org/MolI/peptidemt/issues/4) | [#22](https://git.uibcdf.org/MolI/peptidemt/pulls/22) | Previous |
+| [AlloMT #1](https://git.uibcdf.org/MolI/allomt/issues/1) | [#57](https://git.uibcdf.org/MolI/allomt/pulls/57) | Previous |
+| [MolSysSketcher #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1) | [#73](https://git.uibcdf.org/MolI/molsyssketcher/pulls/73) | Previous |
+| [PyUnitWizard #5](https://git.uibcdf.org/MolI/pyunitwizard/issues/5) | [Pre-PR branch](https://git.uibcdf.org/MolI/pyunitwizard/issues/5#issuecomment-18544) | Previous |
+| [TopoMT #51](https://git.uibcdf.org/MolI/topomt/issues/51) | [Pre-PR branch](https://git.uibcdf.org/MolI/topomt/issues/51#issuecomment-18552) | Previous |
+
+MolSysViewer and BindingMT had already integrated the first correction
+through [#416](https://git.uibcdf.org/MolI/molsysviewer/pulls/416#issuecomment-18358)
+and [#123](https://git.uibcdf.org/MolI/bindingmt/pulls/123#issuecomment-18507).
+Their follow-ups start from those owners' main branches. The two existing
+onboarding PRs retain their other changes. Every guide update in this
+round touches only `DEPDIGEST_GUIDE.md`.
+
+## Reproduction and evidence
+
+Use isolated sibling checkouts at the [recorded revisions](../rollouts/depdigest_tracing_150_20261227.json)
+and the central registry at `df34b21`. Run the following twice, first with
+the 15 main commits and then with the 15 proposed commits. Select only
+`DEPDIGEST_GUIDE.md` rows from the second command.
+
+```bash
+python -B devtools/scripts/sync_vendored_guides.py "$workspace" --guide DEPDIGEST_GUIDE.md
+python -B devtools/scripts/adoption_status.py "$workspace" --kind guide --format json
+```
+
+Check mode reported 13 differences on main and passed on all 15 proposed
+commits. Distribution used the same synchronizer with `--write` after it
+verified the canonical source against Forgejo main. Local edits to consumer
+copies would lose the byte identity required by the [guide policy](../vendored_guides.md).
+
+On Ixtlilton, Linux x86-64, Python 3.14.10 in `MolI_dev@3.14`, the
+focused provider run passed 190 tests. All 15 instruction and index checks
+passed. The isolated reporting modules passed 502 tests across 13 members.
+MolSysMT passed its developer guide validator. MolSysSketcher used the
+index check. Repository audits retained their existing findings. The
+inventory lists the exact test commands and remaining findings per owner.
+Temporary merge trees for
+AlloMT, ModelMT, PharmacophoreMT and TopoMT passed another 11 reporting
+tests. These trees describe local checks only.
+
+The administrative checks ran serially with native thread limits.
+Peak demand was unmeasured. No shared heavy-work turn or systemd
+containment was claimed. Full suites require an operator-confirmed
+[site turn](https://git.uibcdf.org/MolI/MolI-Infraestructura/src/commit/1abd05f015bb1a6be9a2b837041c2fa8d69b84e8/operations/ixtlilton-local-ci.md#interim-manual-work-on-ixtlilton).
+
+## Acceptance and follow-up
+
+- [x] Notify every registered owner and verify the published revision
+  against all proposed copies.
+- [ ] PyUnitWizard and TopoMT owners should recheck the base and record
+  `pytest tests/` in the linked threads before opening PRs.
+- [ ] Record each owner's integration commit and recheck fresh main
+  snapshots against the current provider. Reconcile later guide revisions
+  before closing [#150](https://git.uibcdf.org/MolI/MolSysSuite/issues/150).

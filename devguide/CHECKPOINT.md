@@ -56,15 +56,21 @@ is unchanged.
   [review](rollouts/policy_review_17_20261227.md) and [ModelMT update](rollouts/modelmt_manifest_146_20261227.json)
   put 14 of 27 repositories on the current policy. Eight caller PRs await
   review. TopoMT has a patch pending its full pre-PR tests. LandscapeMT,
-  Metabasis, ProteinMT and T-Ruxy lack callers. BindingMT, MembraneMT and
-  ModelMT have current callers with badge findings.
-- The guide inventory now has 122 copies. On the recorded main revisions,
-  96 match, 13 lack files and 13 retain the prior DepDigest guide.
+  Metabasis, ProteinMT and T-Ruxy lack callers. MembraneMT and ModelMT
+  have current callers with badge findings. BindingMT received its
+  [badge correction](https://git.uibcdf.org/MolI/bindingmt/pulls/121)
+  before the [latest guide check](rollouts/depdigest_tracing_150_20261227.json).
+- The [earlier 122-copy inventory](rollouts/modelmt_manifest_146_20261227.json)
+  recorded 96 matches, 13 missing files and 13 older DepDigest copies.
   [ModelMT #4](https://git.uibcdf.org/MolI/modelmt/pulls/4),
   [Metabasis #2](https://git.uibcdf.org/MolI/metabasis/pulls/2) and
   [T-Ruxy #18](https://git.uibcdf.org/MolI/truxy/pulls/18) supply the missing
-  files. [MolSysSuite #150](https://git.uibcdf.org/MolI/MolSysSuite/issues/150)
-  tracks distribution of the corrected DepDigest guide.
+  files. The [later DepDigest review](pending_proposals/depdigest_tracing_guide.md)
+  verified all 15 proposals against `4536f5b`. At 20:49 CDMX, MolSysMT and
+  MolSysViewer had integrated that revision. Eleven PRs awaited review
+  and two branches awaited full pre-PR tests. Track integrations in
+  [#150](https://git.uibcdf.org/MolI/MolSysSuite/issues/150) and unreleased
+  runtime compatibility in [#152](https://git.uibcdf.org/MolI/MolSysSuite/issues/152).
 - The [generated dependency view](component_dependencies.md) includes the
   [manifest corrections](dependency_graph_policy.md#maintenance-and-conformance)
   for OpenCASTp, AlloMT, LandscapeMT, ViableMT and MembraneMT. Repeat the

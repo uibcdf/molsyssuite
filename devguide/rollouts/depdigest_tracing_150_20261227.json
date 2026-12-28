@@ -1,0 +1,325 @@
+{
+  "issue": "https://git.uibcdf.org/MolI/MolSysSuite/issues/150",
+  "checked_at": "2026-12-27T20:49:50-06:00",
+  "registry_commit": "df34b21f796c1abdc5a69736b7c9393fd2ffd08b",
+  "scope": "Compare only the registered DepDigest guide. A proposed commit proves delivery. The main_copy field records the file observed on the separate main revision.",
+  "provider": "MolI/depdigest",
+  "source": "standards/DEPDIGEST_GUIDE.md",
+  "revisions": {
+    "previous": {
+      "commit": "8980970418904fde3702f8692bd731fcf820e257",
+      "sha256": "fa2d1af5dc9a7bc5e583fce0920ef988b08edff884e709b1629a977e4230624c"
+    },
+    "tracing_only": {
+      "commit": "1387ecbd1394bcb044cb997e4215786ce79799e2",
+      "sha256": "deb65a7d8c2f0e4715f92deebe60ac16e36d322dff51a793e746fca0b2480a2e",
+      "notice": "https://git.uibcdf.org/MolI/MolSysSuite/issues/150#issuecomment-17896"
+    },
+    "current": {
+      "commit": "4536f5b21a1862e5b00db995c06e451c74c2c5d4",
+      "sha256": "1b1cadebcbbf39662edf167fc15612436f84a1f8820af9273649c7b48fdfb2e2",
+      "notice": "https://git.uibcdf.org/MolI/MolSysSuite/issues/150#issuecomment-18350",
+      "unreleased_runtime": "69511a4826f538361eb61f30e5fd752e6c1b27e1",
+      "compatibility_review": "https://git.uibcdf.org/MolI/MolSysSuite/issues/152"
+    }
+  },
+  "main_copies": {
+    "previous": 10,
+    "current": 2,
+    "tracing_only": 1,
+    "missing": 2
+  },
+  "proposal_copies": {
+    "current": 15
+  },
+  "review_states": {
+    "open_pr": 11,
+    "pre_pr_tests_pending": 2,
+    "closed_pr": 2
+  },
+  "checks": {
+    "provider_tests": "python -B -m pytest --receptor=llm -q tests/test_smonitor_guide.py tests/test_cli.py tests/test_cli_contract.py tests/test_ast_tools.py tests/test_declared_registry.py tests/test_core.py tests/test_decorator_cache_contract.py tests/test_optional_engines.py",
+    "provider_tests_passed": 190,
+    "reporting_tests": "python -B -m pytest --receptor=llm --noconftest -o addopts= -p no:cacheprovider -q tests/test_reporting_protocol.py",
+    "reporting_tests_passed": 502,
+    "instruction_and_index_checks_passed": 15,
+    "repository_audits": "Compared findings on the tested bases and proposed commits. ModelMT and Metabasis use their previous PR snapshots as bases.",
+    "bindingmt": "Resource and example plan validation passed on the review checkout and a fresh Git archive.",
+    "modelmt_and_metabasis": "Ruff check and format --check passed on devtools and tests/test_reporting_protocol.py.",
+    "scope": "Administrative checks and focused provider tests. Full member suites, installed artifacts and hosted CI were outside these runs."
+  },
+  "consumers": [
+    {
+      "repository": "MolI/argdigest",
+      "main": "7704029e03c4fd4ac46c22164f6b6ea6f35b0314",
+      "main_copy": "previous",
+      "notice": "https://git.uibcdf.org/MolI/argdigest/issues/30",
+      "tracing_commit": "6a3bfd463bc6c08a22adb08994a0c4e99c0846b9",
+      "updated_notice": "https://git.uibcdf.org/MolI/argdigest/issues/30#issuecomment-18405",
+      "review": "https://git.uibcdf.org/MolI/argdigest/pulls/40",
+      "review_state": "open_pr",
+      "branch": "governance/depdigest-tracing-guide",
+      "proposed_commit": "af2fee419b3275dd39afe1f6d86309b9ad4a6952",
+      "unchanged_audit_findings": [],
+      "reporting_tests_passed": 7,
+      "tested_base": "7704029e03c4fd4ac46c22164f6b6ea6f35b0314"
+    },
+    {
+      "repository": "MolI/pyunitwizard",
+      "main": "e26492d6eace02d64307b99e214d533be41fffe6",
+      "main_copy": "previous",
+      "notice": "https://git.uibcdf.org/MolI/pyunitwizard/issues/5#issuecomment-18166",
+      "tracing_commit": "47bfcd36abf53f447024b45ac512c6b08fa128a1",
+      "updated_notice": "https://git.uibcdf.org/MolI/pyunitwizard/issues/5#issuecomment-18409",
+      "review": "https://git.uibcdf.org/MolI/pyunitwizard/issues/5#issuecomment-18544",
+      "review_state": "pre_pr_tests_pending",
+      "branch": "governance/depdigest-tracing-guide",
+      "proposed_commit": "65ce859961da306e86d2da0d0c9e84e8ac7029ea",
+      "unchanged_audit_findings": [],
+      "reporting_tests_passed": 10,
+      "tested_base": "e26492d6eace02d64307b99e214d533be41fffe6"
+    },
+    {
+      "repository": "MolI/molsysmt",
+      "main": "d39313d8516e41d2e7f5225c633f82bd8fab49e1",
+      "main_copy": "current",
+      "notice": "https://git.uibcdf.org/MolI/molsysmt/issues/795",
+      "tracing_commit": "bdd6aadd877e3240acb21a1b1ab52e817794bba9",
+      "updated_notice": "https://git.uibcdf.org/MolI/molsysmt/issues/795#issuecomment-18412",
+      "review": "https://git.uibcdf.org/MolI/molsysmt/pulls/796",
+      "review_state": "closed_pr",
+      "branch": "governance/depdigest-tracing-guide",
+      "proposed_commit": "0668851535eb470099ffb3c5f9073b93c4fd96b3",
+      "verification_comment": "https://git.uibcdf.org/MolI/molsysmt/pulls/796#issuecomment-18548",
+      "includes_proposed_commit": true,
+      "unchanged_audit_findings": [],
+      "devguide_validator": "passed",
+      "owner_confirmation": "https://git.uibcdf.org/MolI/molsysmt/issues/795#issuecomment-18540",
+      "tested_base": "721ceb48687d83d63d38fdec15a09ee5a58426ba"
+    },
+    {
+      "repository": "MolI/molsysviewer",
+      "main": "e4f2e0e888736ab35b3cf26a2bd6de2821831cf1",
+      "main_copy": "current",
+      "notice": "https://git.uibcdf.org/MolI/molsysviewer/issues/41#issuecomment-18171",
+      "tracing_commit": "593afaec26b327824339fd563c0a76f483a5443e",
+      "updated_notice": "https://git.uibcdf.org/MolI/molsysviewer/issues/41#issuecomment-18417",
+      "review": "https://git.uibcdf.org/MolI/molsysviewer/pulls/417",
+      "review_state": "closed_pr",
+      "branch": "governance/depdigest-migration-guide",
+      "proposed_commit": "390d1910ebbbc3a22fdc2d16a76534fa4f1c5de4",
+      "earlier_review": "https://git.uibcdf.org/MolI/molsysviewer/pulls/416",
+      "tracing_received_on": "2f87c613c6ccc2aa5332a5d7981c39b6470f3357",
+      "includes_proposed_commit": true,
+      "unchanged_audit_findings": [],
+      "reporting_tests_passed": 462,
+      "owner_confirmation": "https://git.uibcdf.org/MolI/molsysviewer/issues/41#issuecomment-18586",
+      "tracing_confirmation": "https://git.uibcdf.org/MolI/molsysviewer/issues/41#issuecomment-18348"
+    },
+    {
+      "repository": "MolI/topomt",
+      "main": "05884718bf50638c9b7beec072436d599d8e2a48",
+      "main_copy": "previous",
+      "notice": "https://git.uibcdf.org/MolI/topomt/issues/51#issuecomment-18174",
+      "tracing_commit": "0c7ff8c52720d9f58e0b1b5bc63d86e8a90e3516",
+      "updated_notice": "https://git.uibcdf.org/MolI/topomt/issues/51#issuecomment-18421",
+      "review": "https://git.uibcdf.org/MolI/topomt/issues/51#issuecomment-18552",
+      "review_state": "pre_pr_tests_pending",
+      "branch": "governance/depdigest-tracing-guide",
+      "proposed_commit": "0e1a1ddd92ed10f2cfa6a69bbec7785c470e352c",
+      "clean_merge_tree": "5f1efadfdc0e641756cd8f65e2cd23d1b5582c2f",
+      "unchanged_audit_findings": [
+        "LATEST_POLICY"
+      ],
+      "reporting_tests_passed": 3,
+      "merge_tree_reporting_tests_passed": 3,
+      "tested_base": "ed962f7558373981444bb0642867e292d5dd87b9"
+    },
+    {
+      "repository": "MolI/pharmacophoremt",
+      "main": "03e10a923e12e7ea2176bdbfbf4a68f6509700f0",
+      "main_copy": "previous",
+      "notice": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/4#issuecomment-18177",
+      "tracing_commit": "c5405be048f51c021b3199df6c471df8e923f09e",
+      "updated_notice": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/4#issuecomment-18424",
+      "review": "https://git.uibcdf.org/MolI/pharmacophoremt/pulls/201",
+      "review_state": "open_pr",
+      "branch": "governance/depdigest-tracing-guide",
+      "proposed_commit": "1a7e169357bfb7ec97476e75efff91783bb38740",
+      "clean_merge_tree": "b595ae11bedf7ee076f7963bddc1c80d3e30c237",
+      "unchanged_audit_findings": [
+        "LATEST_POLICY",
+        "PYTHON_BADGE"
+      ],
+      "reporting_tests_passed": 6,
+      "merge_tree_reporting_tests_passed": 6,
+      "tested_base": "264edaaa5faa4da553f164fca7668af8b15751ff"
+    },
+    {
+      "repository": "MolI/elastnetmt",
+      "main": "ef376ef07f1d6bdc6edf22191d323d86a8744622",
+      "main_copy": "previous",
+      "notice": "https://git.uibcdf.org/MolI/elastnetmt/issues/6#issuecomment-18180",
+      "tracing_commit": "250262d6bb018f248685ccc5c322ce87cbb28176",
+      "updated_notice": "https://git.uibcdf.org/MolI/elastnetmt/issues/6#issuecomment-18428",
+      "review": "https://git.uibcdf.org/MolI/elastnetmt/pulls/17",
+      "review_state": "open_pr",
+      "branch": "governance/depdigest-tracing-guide",
+      "proposed_commit": "4bed712ae9df463a29fa0f52753bb178b1619c6f",
+      "unchanged_audit_findings": [
+        "LATEST_POLICY"
+      ],
+      "reporting_tests_passed": 3,
+      "tested_base": "ef376ef07f1d6bdc6edf22191d323d86a8744622"
+    },
+    {
+      "repository": "MolI/lindelint",
+      "main": "150b2a4010bbed6918be96f209c4d90c9dddd1a0",
+      "main_copy": "previous",
+      "notice": "https://git.uibcdf.org/MolI/lindelint/issues/2#issuecomment-18183",
+      "tracing_commit": "9280c8dd77f25de5beae5c461464eba5d1e71e25",
+      "updated_notice": "https://git.uibcdf.org/MolI/lindelint/issues/2#issuecomment-18432",
+      "review": "https://git.uibcdf.org/MolI/lindelint/pulls/9",
+      "review_state": "open_pr",
+      "branch": "governance/depdigest-tracing-guide",
+      "proposed_commit": "d08b6a989eaea2a2dc59965c6c3863e1ee46f113",
+      "unchanged_audit_findings": [
+        "LATEST_POLICY"
+      ],
+      "reporting_tests_passed": 4,
+      "tested_base": "150b2a4010bbed6918be96f209c4d90c9dddd1a0"
+    },
+    {
+      "repository": "MolI/ackredit",
+      "main": "a95a95beece69748e1d5c5d936a7d4e58a1e786a",
+      "main_copy": "previous",
+      "notice": "https://git.uibcdf.org/MolI/ackredit/issues/2#issuecomment-18186",
+      "tracing_commit": "b6f0dccf83859895b05582efb83848c78f94d50b",
+      "updated_notice": "https://git.uibcdf.org/MolI/ackredit/issues/2#issuecomment-18436",
+      "review": "https://git.uibcdf.org/MolI/ackredit/pulls/110",
+      "review_state": "open_pr",
+      "branch": "governance/depdigest-tracing-guide",
+      "proposed_commit": "ba77b5b2027ea53c024fbad0d36cc8970caa97ea",
+      "unchanged_audit_findings": [
+        "LATEST_POLICY"
+      ],
+      "reporting_tests_passed": 1,
+      "tested_base": "a95a95beece69748e1d5c5d936a7d4e58a1e786a"
+    },
+    {
+      "repository": "MolI/bindingmt",
+      "main": "20b6f686491b0e50c3d2122f21dbcfd49316825e",
+      "main_copy": "tracing_only",
+      "notice": "https://git.uibcdf.org/MolI/bindingmt/issues/122",
+      "tracing_commit": "bf2ada39e062f8ce9fd10a4056d023a7bede2859",
+      "updated_notice": "https://git.uibcdf.org/MolI/bindingmt/issues/122#issuecomment-18440",
+      "review": "https://git.uibcdf.org/MolI/bindingmt/pulls/124",
+      "review_state": "open_pr",
+      "branch": "governance/depdigest-migration-guide",
+      "proposed_commit": "0347d543612e7cf612d65c130f50974cc250debf",
+      "earlier_review": "https://git.uibcdf.org/MolI/bindingmt/pulls/123",
+      "tracing_received_on": "20b6f686491b0e50c3d2122f21dbcfd49316825e",
+      "unchanged_audit_findings": [],
+      "reporting_tests_passed": 2,
+      "tracing_confirmation": "https://git.uibcdf.org/MolI/bindingmt/pulls/123#issuecomment-18507"
+    },
+    {
+      "repository": "MolI/peptidemt",
+      "main": "f2a0d160b8c7d7b42e03df7ce2535a23f46eab28",
+      "main_copy": "previous",
+      "notice": "https://git.uibcdf.org/MolI/peptidemt/issues/4#issuecomment-18191",
+      "tracing_commit": "48cefccb3e08bea3798db74f323eba94c04e4ac3",
+      "updated_notice": "https://git.uibcdf.org/MolI/peptidemt/issues/4#issuecomment-18444",
+      "review": "https://git.uibcdf.org/MolI/peptidemt/pulls/22",
+      "review_state": "open_pr",
+      "branch": "governance/depdigest-tracing-guide",
+      "proposed_commit": "1a71e0b538eee392b64c7ea964f10352ca4f0289",
+      "unchanged_audit_findings": [
+        "LATEST_POLICY"
+      ],
+      "reporting_tests_passed": 1,
+      "tested_base": "f2a0d160b8c7d7b42e03df7ce2535a23f46eab28"
+    },
+    {
+      "repository": "MolI/allomt",
+      "main": "fc6d661bbab4da1b0466d2355b2226345deab67b",
+      "main_copy": "previous",
+      "notice": "https://git.uibcdf.org/MolI/allomt/issues/1#issuecomment-18194",
+      "tracing_commit": "a33231699e2b77c9afb5535a3dc1070706b774d8",
+      "updated_notice": "https://git.uibcdf.org/MolI/allomt/issues/1#issuecomment-18448",
+      "review": "https://git.uibcdf.org/MolI/allomt/pulls/57",
+      "review_state": "open_pr",
+      "branch": "governance/depdigest-tracing-guide",
+      "proposed_commit": "e647a171a8e63041cbb34b9fcaea2255db4dfe3e",
+      "clean_merge_tree": "2365c1a6fbf9904391c519f3fc6bfebd1e7a7876",
+      "unchanged_audit_findings": [],
+      "reporting_tests_passed": 1,
+      "merge_tree_reporting_tests_passed": 1,
+      "tested_base": "c228af264986ea609f061139462eb411cf082d1f"
+    },
+    {
+      "repository": "MolI/molsyssketcher",
+      "main": "8619025f6545dde5173eceb4494888873fc1446c",
+      "main_copy": "previous",
+      "notice": "https://git.uibcdf.org/MolI/molsyssketcher/issues/1#issuecomment-18197",
+      "tracing_commit": "e80356a89c2d0111ee801345ebe1086f04877bcd",
+      "updated_notice": "https://git.uibcdf.org/MolI/molsyssketcher/issues/1#issuecomment-18452",
+      "review": "https://git.uibcdf.org/MolI/molsyssketcher/pulls/73",
+      "review_state": "open_pr",
+      "branch": "governance/depdigest-tracing-guide",
+      "proposed_commit": "aadc00fcffc49ca75f1c093f4d1745c7fa68b936",
+      "unchanged_audit_findings": [],
+      "tested_base": "8619025f6545dde5173eceb4494888873fc1446c"
+    },
+    {
+      "repository": "MolI/metabasis",
+      "main": "887cfe53baa06b8d127bdf4a4bbaeb79837ad20b",
+      "main_copy": "missing",
+      "notice": "https://git.uibcdf.org/MolI/metabasis/issues/1#issuecomment-18200",
+      "tracing_commit": "07ab296083c312e2e7db8f351910f8def66a6873",
+      "updated_notice": "https://git.uibcdf.org/MolI/metabasis/issues/1#issuecomment-18456",
+      "review": "https://git.uibcdf.org/MolI/metabasis/pulls/2",
+      "review_state": "open_pr",
+      "branch": "governance/suite-guide-adoption",
+      "proposed_commit": "bc0a2758a8bc1f595cc1dec436c60c2282d51e37",
+      "verification_comment": "https://git.uibcdf.org/MolI/metabasis/pulls/2#issuecomment-18563",
+      "unchanged_audit_findings": [
+        "LATEST_POLICY",
+        "LICENSE_BADGE",
+        "POLICY_BADGE",
+        "PYTHON_BADGE",
+        "PYTHON_CI",
+        "PYTHON_RANGE",
+        "RELEASE_POLICY_GATE",
+        "RELEASE_VERSION",
+        "RUFF_CI",
+        "RUFF_CONFIG",
+        "SIBLING_CI_ROUTE"
+      ],
+      "reporting_tests_passed": 1,
+      "first_delivery_evidence": "modelmt_manifest_146_20261227.json"
+    },
+    {
+      "repository": "MolI/modelmt",
+      "main": "fba5d9f9b7fffaa0104dc84ae46c681dfdb96f04",
+      "main_copy": "missing",
+      "notice": "https://git.uibcdf.org/MolI/modelmt/issues/1#issuecomment-18204",
+      "tracing_commit": "46530db1ede8012d8bfe69461495549cd0b9cc21",
+      "updated_notice": "https://git.uibcdf.org/MolI/modelmt/issues/1#issuecomment-18460",
+      "review": "https://git.uibcdf.org/MolI/modelmt/pulls/4",
+      "review_state": "open_pr",
+      "branch": "governance/modelmt-integration-guides",
+      "proposed_commit": "fff408166674733fb7581e8d240708195f324a03",
+      "verification_comment": "https://git.uibcdf.org/MolI/modelmt/pulls/4#issuecomment-18567",
+      "clean_merge_tree": "06ba7a970f722d009a45b121ac96ff4819b91ff1",
+      "unchanged_audit_findings": [
+        "LICENSE_BADGE",
+        "POLICY_BADGE",
+        "PYTHON_BADGE"
+      ],
+      "reporting_tests_passed": 1,
+      "merge_tree_reporting_tests_passed": 1,
+      "first_delivery_evidence": "modelmt_manifest_146_20261227.json"
+    }
+  ]
+}
