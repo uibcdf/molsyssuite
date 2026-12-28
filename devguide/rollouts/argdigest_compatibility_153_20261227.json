@@ -1,0 +1,630 @@
+{
+  "issue": "https://git.uibcdf.org/MolI/MolSysSuite/issues/153",
+  "date": "2026-12-27",
+  "registry": {
+    "review": "https://git.uibcdf.org/MolI/MolSysSuite/pulls/154",
+    "reviewed_head": "35a09722c0d94b950e27da956a4260ad7ad4bb68",
+    "base": "0016681c9e12d515767aa3cfb3a9cfefe8ac233c",
+    "merged": "73c3c5af9ba11b466aff45f60d4ff1073af9121a",
+    "decision": "https://git.uibcdf.org/MolI/MolSysSuite/pulls/154#issuecomment-19393",
+    "source": "06d60d3ed59391af50e3751b0095b1b3036cc666"
+  },
+  "delivery": "digest_guides_150_151_20261227.json",
+  "environment": {
+    "host": "Ixtlilton",
+    "os": "Linux x86_64",
+    "python": "3.14.10",
+    "profile": "MolI_dev@3.14",
+    "numpy": "2.5.5",
+    "pint": "0.25.3",
+    "pytest": "9.2.0",
+    "pytest_receptor": "1.2.3+6.g4687c72",
+    "smonitor": "dd332330035600f9b8d050a2966bf4ba52dc4d5f"
+  },
+  "argdigest": {
+    "published": "c9c9ee623dab5331fdfa4227bd784dd38620e18b",
+    "base": "81f1c55e59a00f5afa3d5469b43cb23fc53833fe",
+    "first": "7704029e03c4fd4ac46c22164f6b6ea6f35b0314",
+    "handoff": "3c9d217e4b9c53fcc136e14e6ed30c0e9bc82cc6",
+    "main": "a08854335b965bf34572268aca62e950f3d72e19"
+  },
+  "depdigest": {
+    "0.11.0": "d5b259a0f4ab00756858869061604fd64d561850",
+    "0.12.0": "0da46d9ff31fbe2f92e4e667a32868aebe840b39",
+    "0.15.2": "028f8dd8fdcdbaae4d52897deabb690383379195",
+    "0.16.0": "3bb2364aac8fb3eae7cd369cd7b32d8042925a7f"
+  },
+  "controls_with_depdigest_0152": {
+    "published": {
+      "positional_bypass_with_typo": {
+        "result": "all",
+        "body_calls": 1
+      },
+      "bypassed_overlap": [
+        "metadata",
+        [
+          1,
+          2
+        ],
+        {}
+      ],
+      "checked_overlap": [
+        "metadata",
+        [
+          1,
+          2
+        ],
+        {}
+      ],
+      "canonical_value_with_omitted_alias": null,
+      "binder_collisions": [
+        "fn",
+        "sig",
+        "var_keyword_name",
+        "supplied_out",
+        "extras_out"
+      ]
+    },
+    "base": {
+      "positional_bypass_with_typo": {
+        "result": "all",
+        "body_calls": 1
+      },
+      "bypassed_overlap": [
+        "metadata",
+        [
+          1,
+          2
+        ],
+        {}
+      ],
+      "checked_overlap": [
+        "metadata",
+        [
+          1,
+          2
+        ],
+        {}
+      ],
+      "canonical_value_with_omitted_alias": null,
+      "binder_collisions": [
+        "fn",
+        "sig",
+        "var_keyword_name",
+        "supplied_out",
+        "extras_out"
+      ]
+    },
+    "first": {
+      "positional_bypass_with_typo": {
+        "result": {
+          "error": "TypeError"
+        },
+        "body_calls": 0
+      },
+      "bypassed_overlap": [
+        " demo ",
+        [
+          1,
+          2
+        ],
+        {
+          "path": "metadata"
+        }
+      ],
+      "checked_overlap": [
+        "metadata",
+        [
+          1,
+          2
+        ],
+        {}
+      ],
+      "canonical_value_with_omitted_alias": null,
+      "binder_collisions": [
+        "fn",
+        "sig",
+        "var_keyword_name",
+        "supplied_out",
+        "extras_out"
+      ]
+    },
+    "handoff": {
+      "positional_bypass_with_typo": {
+        "result": {
+          "error": "TypeError"
+        },
+        "body_calls": 0
+      },
+      "bypassed_overlap": [
+        " demo ",
+        [
+          1,
+          2
+        ],
+        {
+          "path": "metadata"
+        }
+      ],
+      "checked_overlap": [
+        "demo",
+        [
+          1,
+          2
+        ],
+        {
+          "path": "metadata"
+        }
+      ],
+      "canonical_value_with_omitted_alias": "one",
+      "binder_collisions": []
+    },
+    "main": {
+      "positional_bypass_with_typo": {
+        "result": {
+          "error": "TypeError"
+        },
+        "body_calls": 0
+      },
+      "bypassed_overlap": [
+        " demo ",
+        [
+          1,
+          2
+        ],
+        {
+          "path": "metadata"
+        }
+      ],
+      "checked_overlap": [
+        "demo",
+        [
+          1,
+          2
+        ],
+        {
+          "path": "metadata"
+        }
+      ],
+      "canonical_value_with_omitted_alias": "one",
+      "binder_collisions": []
+    }
+  },
+  "pyunitwizard_installation_hints_with_argdigest_main": {
+    "0.11.0": {
+      "pypi": "pip install None",
+      "conda": "conda install -c conda-forge pyunitwizard"
+    },
+    "0.12.0": {
+      "pypi": null,
+      "conda": "conda install -c uibcdf pyunitwizard"
+    },
+    "0.15.2": {
+      "pypi": null,
+      "conda": "conda install -c uibcdf pyunitwizard"
+    },
+    "0.16.0": {
+      "pypi": null,
+      "conda": "conda install -c uibcdf pyunitwizard"
+    }
+  },
+  "provider_selection": {
+    "command": "python -B -m pytest --receptor=llm -p no:cacheprovider -q tests/test_call_shape_errors.py tests/test_normalization_rules.py tests/test_core_config_additional.py tests/test_config_file.py tests/test_cli.py tests/test_cli_additional.py tests/test_function_contract.py tests/test_compatibility_matrix.py tests/test_molsysmt_representative_paths.py",
+    "depdigest": [
+      "0.12.0",
+      "0.15.2",
+      "0.16.0"
+    ],
+    "passed_each": 145
+  },
+  "owner_selection": {
+    "pairs": [
+      [
+        "published",
+        "0.15.2"
+      ],
+      [
+        "main",
+        "0.15.2"
+      ],
+      [
+        "main",
+        "0.16.0"
+      ]
+    ],
+    "passed_each": 120,
+    "scope": "Isolated source processes for each owner and pair. No package installations. Conftest disabled except in Ackredit. Each owner entry names its selector and optional -k expression."
+  },
+  "scan": "25 members other than ArgDigest. Omitted numeric counts are zero. File and signature counts are static observations. The release tag, source handoffs, guide commits and owner test inputs are separate.",
+  "reviewed_molsysviewer_lines": [
+    "molsysviewer/_private/image_illumination.py:15",
+    "molsysviewer/_private/publication_panels.py:50",
+    "molsysviewer/_private/publication_panels.py:62",
+    "molsysviewer/_scalar_property.py:320",
+    "molsysviewer/addons.py:1661",
+    "molsysviewer/tools/basic/_scene_transfer.py:73",
+    "molsysviewer/viewer/_movie_composition.py:9",
+    "molsysviewer/viewer/_movie_export.py:68",
+    "molsysviewer/viewer/_movie_studio.py:298",
+    "molsysviewer/viewer/panel_actions/viewport.py:109",
+    "molsysviewer/viewer/panel_actions/viewport.py:79",
+    "molsysviewer/viewer/panel_actions/whole.py:57",
+    "molsysviewer/viewer/state.py:1802",
+    "molsysviewer/viewer/state.py:650",
+    "molsysviewer/viewer/state.py:657"
+  ],
+  "members": {
+    "smonitor": {
+      "commit": "dd332330035600f9b8d050a2966bf4ba52dc4d5f",
+      "guide": false,
+      "runtime": false,
+      "requirements": {},
+      "python_files": 53,
+      "direct_import_files": 0
+    },
+    "depdigest": {
+      "commit": "3bb2364aac8fb3eae7cd369cd7b32d8042925a7f",
+      "guide": false,
+      "runtime": false,
+      "requirements": {},
+      "python_files": 16,
+      "direct_import_files": 0
+    },
+    "pyunitwizard": {
+      "commit": "e26492d6eace02d64307b99e214d533be41fffe6",
+      "guide": false,
+      "runtime": true,
+      "requirements": {
+        "depdigest": ">=0.11.0",
+        "argdigest": ">=0.14.0"
+      },
+      "python_files": 94,
+      "direct_import_files": 1,
+      "old_pins": [
+        ".github/workflows/test_staged_conda_package.yaml",
+        "tests/test_staged_conda_install.py"
+      ],
+      "notice": "https://git.uibcdf.org/MolI/pyunitwizard/issues/5#issuecomment-19453",
+      "owner_selection": {
+        "selector": "tests/test_configure.py",
+        "keyword_filter": "load_library_preserves_caller_sequence or load_library_rejects_non_string_or_sequence or default_form_is_still_validated_without_loading",
+        "conftest": false,
+        "passed_each": 4
+      }
+    },
+    "molsysmt": {
+      "commit": "5a481668ffbcc8449a484d61b3b6359f0b124f5a",
+      "guide": true,
+      "runtime": true,
+      "requirements": {
+        "argdigest": ">=0.14.0",
+        "depdigest": ">=0.15.1"
+      },
+      "python_files": 3429,
+      "direct_import_files": 75,
+      "literal_decorated": 10836,
+      "with_var_keywords": 100,
+      "decorated_positional_skip": 10621,
+      "named_skip_calls": 14142,
+      "delegating_domains": [
+        "molsysmt/_private/argdigest/domain/converter_arguments.py:1246"
+      ],
+      "alias_modules": [
+        "molsysmt/_private/argdigest/native_inventory_iterator.py",
+        "molsysmt/_private/argdigest/native_queries.py",
+        "molsysmt/_private/argdigest/normalization/attribute_synonyms.py",
+        "molsysmt/_private/argdigest/normalization/caller_aliases.py",
+        "molsysmt/_private/argdigest/normalization/get_element_names.py"
+      ],
+      "notice": "https://git.uibcdf.org/MolI/molsysmt/issues/795#issuecomment-19463",
+      "owner_selection": {
+        "selector": "tests/_private/argdigest/test_contract_ownership_receiving.py::test_ownership_preserves_aliases_standardizer_domain_and_value_checks",
+        "keyword_filter": "",
+        "conftest": false,
+        "passed_each": 2
+      }
+    },
+    "molsysviewer": {
+      "commit": "d499b80777e62660e49415c6cb5746282b5eba5b",
+      "guide": true,
+      "runtime": true,
+      "requirements": {
+        "argdigest": ">=0.13.0",
+        "depdigest": ">=0.12.0"
+      },
+      "python_files": 770,
+      "direct_import_files": 9,
+      "decorated_positional_skip": 290,
+      "named_skip_calls": 727,
+      "literal_position_candidates": 107,
+      "alias_modules": [
+        "molsysviewer/_private/argdigest/normalization/molecular_queries.py"
+      ],
+      "notice": "https://git.uibcdf.org/MolI/molsysviewer/issues/41#issuecomment-19473",
+      "owner_selection": {
+        "selector": "tests/test_viewer_argument_contracts.py",
+        "keyword_filter": "",
+        "conftest": false,
+        "passed_each": 15
+      }
+    },
+    "pytest-receptor": {
+      "commit": "894c3b65df7f4c9afcc1c720994c5e848da01c3c",
+      "guide": false,
+      "runtime": false,
+      "requirements": {},
+      "python_files": 5,
+      "direct_import_files": 0
+    },
+    "gh-run-receptor": {
+      "commit": "65805e2e1fe4364e493001abccefa7d5f715d6c6",
+      "guide": false,
+      "runtime": false,
+      "requirements": {},
+      "python_files": 45,
+      "direct_import_files": 0
+    },
+    "topomt": {
+      "commit": "eae1a7b522b482054d056ca979997c3b6f43086e",
+      "guide": true,
+      "runtime": true,
+      "requirements": {
+        "argdigest": ">=0.17.0",
+        "depdigest": ">=0.12.0"
+      },
+      "python_files": 486,
+      "direct_import_files": 25,
+      "literal_decorated": 39,
+      "with_var_keywords": 27,
+      "decorated_positional_skip": 7,
+      "named_skip_calls": 97,
+      "delegating_domains": [
+        "topomt/_private/arg_digestion/domain/castp.py:8",
+        "topomt/_private/arg_digestion/domain/pycasta.py:7"
+      ],
+      "notice": "https://git.uibcdf.org/MolI/topomt/issues/51#issuecomment-19479",
+      "owner_selection": {
+        "selector": "tests/test_castp_arguments.py",
+        "keyword_filter": "invalid_original_route or bypass_requires_literal_boolean or original_server_options_are_admitted_without_work or saved_route_rejects_raw",
+        "conftest": false,
+        "passed_each": 45
+      }
+    },
+    "pharmacophoremt": {
+      "commit": "54c55c0b6684f407b652e4d470d5cede212e0ed2",
+      "guide": true,
+      "runtime": true,
+      "requirements": {
+        "argdigest": ">=0.17.1",
+        "depdigest": "*"
+      },
+      "python_files": 295,
+      "direct_import_files": 98,
+      "literal_decorated": 264,
+      "with_var_keywords": 19,
+      "decorated_positional_skip": 28,
+      "named_skip_calls": 61,
+      "delegating_domains": [
+        "pharmacophoremt/_private/arg_digestion/ligand_consensus.py:24",
+        "pharmacophoremt/_private/arg_digestion/model_dispatch.py:37",
+        "pharmacophoremt/_private/arg_digestion/screening_facade.py:32"
+      ],
+      "alias_modules": [
+        "pharmacophoremt/_private/arg_digestion/model_dispatch.py"
+      ],
+      "notice": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/4#issuecomment-19491",
+      "owner_selection": {
+        "selector": "tests/test_model_dispatch_contract.py",
+        "keyword_filter": "dispatch_contract_is_readable or conflicting_source_aliases or unknown_method_keeps or skip_keeps_unsupported",
+        "conftest": false,
+        "passed_each": 7
+      }
+    },
+    "elastnetmt": {
+      "commit": "ef376ef07f1d6bdc6edf22191d323d86a8744622",
+      "guide": true,
+      "runtime": true,
+      "requirements": {
+        "argdigest": "*",
+        "depdigest": "*"
+      },
+      "python_files": 82,
+      "direct_import_files": 30,
+      "literal_decorated": 82,
+      "named_skip_calls": 5,
+      "notice": "https://git.uibcdf.org/MolI/elastnetmt/issues/6#issuecomment-19502"
+    },
+    "bindingmt": {
+      "commit": "788cb4e219d217b587bff25307585eca875491ad",
+      "guide": true,
+      "runtime": true,
+      "requirements": {
+        "argdigest": "*",
+        "depdigest": ">=0.12.0"
+      },
+      "python_files": 165,
+      "direct_import_files": 48,
+      "literal_decorated": 122,
+      "notice": "https://git.uibcdf.org/MolI/bindingmt/issues/122#issuecomment-19538",
+      "owner_selection": {
+        "selector": "tests/test_argument_contracts.py::test_public_closed_signatures_reject_unknown_arguments",
+        "keyword_filter": "",
+        "conftest": false,
+        "passed_each": 4
+      }
+    },
+    "ackredit": {
+      "commit": "a95a95beece69748e1d5c5d936a7d4e58a1e786a",
+      "guide": false,
+      "runtime": true,
+      "requirements": {
+        "depdigest": ">=0.11.0",
+        "argdigest": ">=0.15.0"
+      },
+      "python_files": 68,
+      "direct_import_files": 5,
+      "literal_decorated": 12,
+      "with_var_keywords": 2,
+      "delegating_domains": [
+        "ackredit/_private/argdigest/domain/format_options.py:43"
+      ],
+      "notice": "https://git.uibcdf.org/MolI/ackredit/issues/2#issuecomment-19528",
+      "owner_selection": {
+        "selector": "tests/test_argument_contract.py",
+        "keyword_filter": "",
+        "conftest": true,
+        "passed_each": 38
+      }
+    },
+    "lindelint": {
+      "commit": "150b2a4010bbed6918be96f209c4d90c9dddd1a0",
+      "guide": true,
+      "runtime": true,
+      "requirements": {
+        "argdigest": "*",
+        "depdigest": "*"
+      },
+      "python_files": 15,
+      "direct_import_files": 3,
+      "literal_decorated": 5,
+      "notice": "https://git.uibcdf.org/MolI/lindelint/issues/2#issuecomment-19515"
+    },
+    "molsys-ai": {
+      "commit": "b41e20837c822879d6f549032dac4d59b2315224",
+      "guide": false,
+      "runtime": false,
+      "requirements": {},
+      "python_files": 3,
+      "direct_import_files": 0
+    },
+    "opencastp": {
+      "commit": "078140c192286741a81726db97151a5cad779c09",
+      "guide": false,
+      "runtime": true,
+      "requirements": {
+        "argdigest": ">=0.17.1"
+      },
+      "python_files": 98,
+      "direct_import_files": 3,
+      "literal_decorated": 3,
+      "notice": "https://git.uibcdf.org/MolI/opencastp/issues/3#issuecomment-19605"
+    },
+    "peptidemt": {
+      "commit": "f2a0d160b8c7d7b42e03df7ce2535a23f46eab28",
+      "guide": false,
+      "runtime": false,
+      "requirements": {
+        "depdigest": ">=0.12.0"
+      },
+      "python_files": 48,
+      "direct_import_files": 0,
+      "notice": "https://git.uibcdf.org/MolI/peptidemt/issues/4#issuecomment-19551"
+    },
+    "allomt": {
+      "commit": "95d3279963639655342a44c294d484773a23cc38",
+      "guide": true,
+      "runtime": false,
+      "requirements": {},
+      "python_files": 60,
+      "direct_import_files": 0,
+      "notice": "https://git.uibcdf.org/MolI/allomt/issues/1#issuecomment-19561"
+    },
+    "molsyssketcher": {
+      "commit": "4656fb1e2ec9ca72fecde678ffa9db372dc91f7f",
+      "guide": true,
+      "runtime": false,
+      "requirements": {},
+      "python_files": 7,
+      "direct_import_files": 0,
+      "notice": "https://git.uibcdf.org/MolI/molsyssketcher/issues/1#issuecomment-19574"
+    },
+    "landscapemt": {
+      "commit": "3807806f00b53fb2769acdbf1f404b8888c08d15",
+      "guide": false,
+      "runtime": true,
+      "requirements": {
+        "argdigest": ">=0.17.1",
+        "depdigest": ">=0.15.0"
+      },
+      "python_files": 18,
+      "direct_import_files": 4,
+      "literal_decorated": 8,
+      "notice": "https://git.uibcdf.org/MolI/landscapemt/issues/2#issuecomment-19608"
+    },
+    "viablemt": {
+      "commit": "2138441eac76d0208d05c05ae90b7e551b7af562",
+      "guide": false,
+      "runtime": true,
+      "requirements": {
+        "argdigest": ">=0.17.1",
+        "depdigest": ">=0.15.2"
+      },
+      "python_files": 35,
+      "direct_import_files": 7,
+      "literal_decorated": 22,
+      "named_skip_calls": 2,
+      "notice": "https://git.uibcdf.org/MolI/viablemt/issues/1#issuecomment-19614"
+    },
+    "membranemt": {
+      "commit": "605a7d57c21c101d6b75cb7a422958968699b1ef",
+      "guide": false,
+      "runtime": true,
+      "requirements": {
+        "argdigest": "*",
+        "depdigest": "*"
+      },
+      "python_files": 5,
+      "direct_import_files": 1,
+      "literal_decorated": 1,
+      "notice": "https://git.uibcdf.org/MolI/membranemt/issues/1#issuecomment-19617"
+    },
+    "truxy": {
+      "commit": "e10fc89b18635f81235de04196469681db85ae2a",
+      "guide": false,
+      "runtime": false,
+      "requirements": {},
+      "python_files": 2,
+      "direct_import_files": 0
+    },
+    "modelmt": {
+      "commit": "51225e3f0cf5133746f014bb3b602c6a31ec7ff7",
+      "guide": true,
+      "runtime": true,
+      "requirements": {
+        "argdigest": ">=0.17.1",
+        "depdigest": ">=0.15.2"
+      },
+      "python_files": 16,
+      "direct_import_files": 5,
+      "literal_decorated": 6,
+      "notice": "https://git.uibcdf.org/MolI/modelmt/issues/1#issuecomment-19600",
+      "owner_selection": {
+        "selector": "tests/test_providers.py",
+        "keyword_filter": "requires_a_known_distribution",
+        "conftest": false,
+        "passed_each": 5
+      }
+    },
+    "metabasis": {
+      "commit": "887cfe53baa06b8d127bdf4a4bbaeb79837ad20b",
+      "guide": true,
+      "runtime": true,
+      "requirements": {
+        "argdigest": ">=0.17.1",
+        "depdigest": ">=0.15.0"
+      },
+      "python_files": 18,
+      "direct_import_files": 1,
+      "literal_decorated": 11,
+      "notice": "https://git.uibcdf.org/MolI/metabasis/issues/1#issuecomment-19589"
+    },
+    "proteinmt": {
+      "commit": "0b56c8602e88171e16e6b5d0641393984a907cf4",
+      "guide": false,
+      "runtime": false,
+      "requirements": {},
+      "python_files": 0,
+      "direct_import_files": 0
+    }
+  }
+}

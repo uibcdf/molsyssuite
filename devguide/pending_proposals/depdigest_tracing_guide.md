@@ -14,6 +14,33 @@ supersedes: []
 
 # DepDigest tracing and migration guide
 
+## Internal source 0.16.0 at 23:08 Mexico City time
+
+On 27 December 2026 the [provider lifted the hold](https://git.uibcdf.org/MolI/MolSysSuite/issues/150#issuecomment-19280)
+and confirmed [the 0.16.0 source guide](https://git.uibcdf.org/MolI/depdigest/src/commit/3bb2364aac8fb3eae7cd369cd7b32d8042925a7f/standards/DEPDIGEST_GUIDE.md).
+The [release notice](../archive/depdigest_016_source_notice.md) keeps
+0.15.2 as the public package baseline. The previous 15 review copies differed
+from the new source. The [latest inventory](../rollouts/digest_guides_150_151_20261227.json)
+verifies all 15 updated commits. Eleven include the [ArgDigest domain guide](argdigest_domain_guide.md).
+
+Ten PRs and the PyUnitWizard and TopoMT pre-PR branches were updated.
+[MolSysMT #803](https://git.uibcdf.org/MolI/molsysmt/pulls/803),
+[MolSysViewer #421](https://git.uibcdf.org/MolI/molsysviewer/pulls/421)
+and [BindingMT #126](https://git.uibcdf.org/MolI/bindingmt/pulls/126)
+follow the integrations of the prior copy. At 23:08 all 13 PRs were
+open. Three main branches carried the 321022d guide, ten retained the
+`fa2d1af5` digest and two had no file.
+
+Repeat the synchronization and adoption commands below on the recorded
+checkouts with registry `73c3c5a` and DepDigest `3bb2364`. Each proposal
+passed byte checks locally and on Forgejo, instruction checks and the
+report index. The isolated reporting selection passed 498 tests across
+13 members. Exported integration trees passed another 20 tests. MolSysMT's
+developer guide validator and BindingMT's example recipe and resources
+passed on the review and exported trees. The repository audits retained
+the same findings. These numbers count the joint delivery once, using
+the same Linux, Python and administrative scope as the earlier check.
+
 ## Client isolation update at 21:19 Mexico City time
 
 The [provider handoff](https://git.uibcdf.org/MolI/MolSysSuite/issues/150#issuecomment-18829)
@@ -138,7 +165,7 @@ containment was claimed. Full suites require an operator-confirmed
 ## Acceptance and follow-up
 
 - [x] Notify every registered owner and verify all proposed copies through
-  `321022d`. Preserve separate receipts for each delivery.
+  `3bb2364`. Preserve separate receipts for each delivery.
 - [ ] PyUnitWizard and TopoMT owners should recheck the base and record
   `pytest tests/` in the linked threads before opening PRs.
 - [ ] Record each owner's integration commit and recheck fresh main

@@ -18,8 +18,11 @@ On 27 December 2026 the [first](https://git.uibcdf.org/MolI/MolSysSuite/issues/1
 and [second](https://git.uibcdf.org/MolI/MolSysSuite/issues/152#issuecomment-18825)
 provider handoffs prompted a source comparison against tag 0.15.2. Keep
 the published baseline and current requirements while the three installation
-fixes and owner checks below remain open. [DepDigest #43](https://git.uibcdf.org/MolI/depdigest/issues/43)
-tracks the proposed 0.16.0 source identity separately.
+fixes and owner checks below remain open. The [0.16.0 source notice](../archive/depdigest_016_source_notice.md)
+confirms the package tree at `321022d`. The [ArgDigest comparison](../archive/argdigest_depdigest_evidence.md)
+adds focused consumer results on the internal tag. [AlloMT #59](https://git.uibcdf.org/MolI/allomt/issues/59)
+later added a direct optional DepDigest check. [MolSysSuite #155](https://git.uibcdf.org/MolI/MolSysSuite/issues/155)
+tracks the resulting inventory review separately from this earlier sample.
 
 ## Which consumers need review
 

@@ -12,8 +12,10 @@ See the [tracker map](../ISSUE_TRACKING.md) for the corresponding Forgejo thread
 
 <!-- generated: devguide_index -->
 
-### Resolved (130)
+### Resolved (132)
 
+- 2026-12-27 · [#153](https://git.uibcdf.org/MolI/MolSysSuite/issues/153) · [Verify the ArgDigest minimum of DepDigest 0.12.0 and route consumer checks.](argdigest_depdigest_evidence.md)
+- 2026-12-27 · [#156](https://git.uibcdf.org/MolI/MolSysSuite/issues/156) · [Record the DepDigest 0.16.0 internal source tag and assign guide and consumer follow-up.](depdigest_016_source_notice.md)
 - 2026-11-16 · [#202](https://github.com/uibcdf/molsyssuite/issues/202) · [Admit AlloMT through the official Python starter with explicit initial scope.](allomt_admission.md)
 - 2026-11-15 · [#200](https://github.com/uibcdf/molsyssuite/issues/200) · [Qualify the corrected notebook kernel baseline without mutating the paused prefix.](notebook_kernel_baseline.md)
 - 2026-11-15 · [#198](https://github.com/uibcdf/molsyssuite/issues/198) · [Receive PharmacophoreMT 0.6.0 as an immutable source-only event.](receive_pharmacophoremt_060.md)

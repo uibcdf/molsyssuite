@@ -5,6 +5,12 @@ Each record links the implementation issues and identifies the evidence for
 its reporting period. Use the [tracker map](../ISSUE_TRACKING.md) to follow
 historical issues into Forgejo.
 
+- [ArgDigest domains](../pending_proposals/argdigest_domain_guide.md) and
+  [DepDigest 0.16.0](../archive/depdigest_016_source_notice.md) share
+  [26 guide checks on 15 review commits](digest_guides_150_151_20261227.json).
+- [ArgDigest validation and the DepDigest minimum](../archive/argdigest_depdigest_evidence.md)
+  — [source comparisons and owner notices](argdigest_compatibility_153_20261227.json)
+  for [MolSysSuite #153](https://git.uibcdf.org/MolI/MolSysSuite/issues/153).
 - [DepDigest consumer compatibility](../pending_proposals/depdigest_source_compatibility.md)
   — [three sources, consumer revisions and owner fixes](depdigest_compatibility_152_20261227.json)
   for [MolSysSuite #152](https://git.uibcdf.org/MolI/MolSysSuite/issues/152).

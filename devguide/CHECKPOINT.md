@@ -65,13 +65,19 @@ is unchanged.
   [ModelMT #4](https://git.uibcdf.org/MolI/modelmt/pulls/4),
   [Metabasis #2](https://git.uibcdf.org/MolI/metabasis/pulls/2) and
   [T-Ruxy #18](https://git.uibcdf.org/MolI/truxy/pulls/18) supply the missing
-  files. The [DepDigest review](pending_proposals/depdigest_tracing_guide.md)
-  verified [15 proposed copies](rollouts/depdigest_isolation_150_20261227.json)
-  against `321022d` at 21:19 CDMX. Thirteen PRs awaited review. PyUnitWizard
-  and TopoMT awaited full pre-PR tests. Only MolSysMT, MolSysViewer and
-  BindingMT had integrated the preceding revision `4536f5b`. Track receiving
-  and the provider's next source identity in
+  files. The [latest delivery](rollouts/digest_guides_150_151_20261227.json)
+  verified 11 [ArgDigest](pending_proposals/argdigest_domain_guide.md)
+  and 15 [DepDigest](pending_proposals/depdigest_tracing_guide.md) guide
+  copies at 23:08 CDMX. Thirteen PRs awaited review. PyUnitWizard and
+  TopoMT awaited full pre-PR tests. Track main integration under
+  [#151](https://git.uibcdf.org/MolI/MolSysSuite/issues/151) and
   [#150](https://git.uibcdf.org/MolI/MolSysSuite/issues/150).
+- The [ArgDigest review](archive/argdigest_depdigest_evidence.md)
+  verified the 0.12.0 DepDigest minimum and updated three evidence entries.
+  Keep PyUnitWizard's historical staged pair together until its owner
+  selects a replacement. [DepDigest 0.16.0](archive/depdigest_016_source_notice.md)
+  is an internal source tag. Public baselines remain ArgDigest 0.17.1
+  and DepDigest 0.15.2.
 - The [DepDigest compatibility review](pending_proposals/depdigest_source_compatibility.md)
   covers 18 candidates. Three owner PRs correct 13 installation suggestions.
   Keep the 0.15.2 baseline while [#152](https://git.uibcdf.org/MolI/MolSysSuite/issues/152)

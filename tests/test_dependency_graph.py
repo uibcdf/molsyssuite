@@ -307,6 +307,33 @@ class DependencyGraphTests(unittest.TestCase):
             entry["missing-only"] = "true"
             self.assertTrue(dependency_graph.validate(self.policy))
 
+    def test_argdigest_depdigest_evidence_covers_the_minimum_version_change(self):
+        policy = tomllib.loads((ROOT / "suite.toml").read_text())
+        routes = {
+            row["kind"]: row
+            for row in policy["dependency-graph"]["edges"]
+            if (row["consumer"], row["provider"]) == ("argdigest", "depdigest")
+        }
+        expected = {
+            "runtime": ["pyproject.toml"],
+            "documentation-tooling": ["devtools/conda-envs/docs_env.yaml"],
+            "test-tooling": [
+                "devtools/conda-envs/test_env.yaml",
+                "devtools/conda-envs/test_env_core.yaml",
+            ],
+        }
+        # The old sources allowed 0.11.0. Later reviews may advance each citation.
+        obsolete = "uibcdf/argdigest@e939714525d86c504c52801e8a89eee6b3a48bc4"
+        for kind, paths in expected.items():
+            with self.subTest(kind=kind):
+                self.assertFalse(routes[kind]["optional"])
+                evidence = routes[kind]["evidence"]
+                self.assertCountEqual([ref.split(":", 1)[1] for ref in evidence], paths)
+                for ref in evidence:
+                    source, _ = ref.split(":", 1)
+                    self.assertTrue(source.startswith("uibcdf/argdigest@"))
+                    self.assertNotEqual(source, obsolete)
+
     def test_modelmt_separates_runtime_source_and_test_dependencies(self):
         policy = tomllib.loads((ROOT / "suite.toml").read_text())
         required = dependency_graph.query(policy, consumers=["modelmt"])
