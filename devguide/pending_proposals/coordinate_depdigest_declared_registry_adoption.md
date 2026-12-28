@@ -322,3 +322,14 @@ recover under #118. This supersedes the earlier current-unverified native limit;
 original dated snapshots/manual administrative controls remain retained.
 No guide copy, DepDigest artifact/floor or MolSysMT adoption changed. #115 stays
 partial for MolSysMT #382. [Recovery receipt](../rollouts/native_evidence_recovery_118_20261014.json).
+
+## MolSysMT source comparison on 27 December 2026
+
+The [DepDigest review](depdigest_source_compatibility.md#application-policy-and-guarded-calls)
+ran three [owner tests](https://git.uibcdf.org/MolI/molsysmt/src/commit/560fdfd94ab4ef46edf6097b9054fc0ade60c028/tests/form/test_declared_registry_integration.py)
+on each of the 0.15.2 and 0.16.0 sources. Replacement, explicit retry with
+a real conversion and four concurrent gzip readers passed. The
+[recorded selection](../rollouts/depdigest_receiving_152_20261227.json)
+excludes five other cases from that module. Keep the broader MolSysMT
+acceptance decision with its owner under
+[Forgejo #12](https://git.uibcdf.org/MolI/MolSysSuite/issues/12).

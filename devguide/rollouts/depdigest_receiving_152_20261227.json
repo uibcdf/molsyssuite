@@ -1,0 +1,243 @@
+{
+  "issue": "https://git.uibcdf.org/MolI/MolSysSuite/issues/152",
+  "date": "2026-12-27",
+  "previous": "depdigest_compatibility_152_20261227.json",
+  "scope": "Direct source checks in isolated exports. Review heads awaited owner decisions at 23:51 CDMX. No installed or public qualification.",
+  "environment": {
+    "site": "Ixtlilton",
+    "os": "Linux x86-64",
+    "python": "3.14.10",
+    "environment": "MolI_dev@3.14",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pint": "0.25.3",
+    "openmm": "8.6.1",
+    "pytest": "9.2.0",
+    "pytest_receptor": "1.2.3+6.g4687c72",
+    "depdigest_editable_metadata": "0.15.2+7.g60179c1",
+    "rustc": "1.100.0",
+    "cargo": "1.100.0"
+  },
+  "provider_sources": {
+    "0.15.2": "028f8dd8fdcdbaae4d52897deabb690383379195",
+    "0.16.0": "3bb2364aac8fb3eae7cd369cd7b32d8042925a7f",
+    "smonitor": "dd332330035600f9b8d050a2966bf4ba52dc4d5f",
+    "argdigest": "35b40ab21eac2a214711399fae8528d2b9cc6bfc",
+    "ackredit": "a95a95beece69748e1d5c5d936a7d4e58a1e786a",
+    "pyunitwizard": "e26492d6eace02d64307b99e214d533be41fffe6"
+  },
+  "native_builds": {
+    "reservation": "https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1#issuecomment-19929",
+    "release": "https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1#issuecomment-19985",
+    "site_policy": "https://git.uibcdf.org/MolI/MolI-Infraestructura/src/commit/61bdb94c086f46812f9ffe0a0efd64fee3059f27/operations/ixtlilton-local-ci.md",
+    "owners": [
+      "landscapemt",
+      "metabasis"
+    ],
+    "command": "cargo build --locked --offline --release -j 1 --features extension-module --manifest-path rust/Cargo.toml",
+    "install_in_export": "cp \"$CARGO_TARGET_DIR/release/lib_rust.so\" <package>/_rust.abi3.so",
+    "extension": "PyO3 0.29.0, abi3-py311",
+    "controls": "Same Rust tree and shared object per base and proposal. Each base ran the proposed installation test against its original mapping."
+  },
+  "test_command": "python -B -m pytest --receptor=llm -p no:cacheprovider -q",
+  "proposals": {
+    "elastnetmt": {
+      "main": "ef376ef07f1d6bdc6edf22191d323d86a8744622",
+      "head": "a5ff55c43048efef42cf4886a7be424974e3809d",
+      "feedback": "https://git.uibcdf.org/MolI/elastnetmt/pulls/19#issuecomment-20031",
+      "selector": "tests/test_dependency_hints.py",
+      "passed_per_tag": 5,
+      "changed_conda": {
+        "ackredit": "uibcdf",
+        "cooler": "bioconda",
+        "lindelint": "uibcdf",
+        "molsysmt": "uibcdf",
+        "pyunitwizard": "uibcdf"
+      },
+      "intermediate": "990397fd80e5c2d201198ec010d35a8c8176024d",
+      "missing_cupy_event_caller": "diagonalize_gpu",
+      "inventory_entries": 17
+    },
+    "landscapemt": {
+      "main": "3807806f00b53fb2769acdbf1f404b8888c08d15",
+      "head": "e7139730c03a1c4512e0a432a41434d75bfbd77b",
+      "feedback": "https://git.uibcdf.org/MolI/landscapemt/pulls/6#issuecomment-20034",
+      "selector": "tests/test_molsyssuite_integrations.py",
+      "passed_per_tag": 6,
+      "changed_conda": {
+        "pyunitwizard": "uibcdf",
+        "argdigest": "uibcdf",
+        "smonitor": "uibcdf",
+        "depdigest": "uibcdf",
+        "ackredit": "uibcdf",
+        "molsysmt": "uibcdf"
+      },
+      "cargo_lock_sha256": "04e622497a6861de5cc66d898aa99b42e2f733dc5b75847a7a576d3cee3bfd06",
+      "loaded_extension_sha256": "50da75e0b3251232d35439e9c5097d110d13da5f8f623a316d8b70fd6f9b53e7",
+      "inventory_entries": 10
+    },
+    "metabasis": {
+      "main": "887cfe53baa06b8d127bdf4a4bbaeb79837ad20b",
+      "head": "ff1a15e694dcc131508210e556a6efa462b24bfb",
+      "feedback": "https://git.uibcdf.org/MolI/metabasis/pulls/4#issuecomment-20037",
+      "selector": "tests/test_support.py",
+      "passed_per_tag": 3,
+      "changed_conda": {
+        "argdigest": "uibcdf",
+        "depdigest": "uibcdf",
+        "pyunitwizard": "uibcdf",
+        "smonitor": "uibcdf",
+        "ackredit": "uibcdf"
+      },
+      "cargo_lock_sha256": "847ac7330b6f624e86691c1f8ee892d4206a4a7a32ca32bc8d0c880cd7bc3b00",
+      "loaded_extension_sha256": "1d1d7d9f95c38f459017d7419e65e1055e3b8b27d1850b59eaae4dd430b658f1",
+      "inventory_entries": 9
+    }
+  },
+  "other_selections": {
+    "extra_flags": [
+      "--noconftest"
+    ],
+    "depdigest_016_only": {
+      "selectors": [
+        "tests/test_concurrent_first_load.py",
+        "tests/test_declared_registry.py::test_plugin_error_capture_respects_scope",
+        "tests/test_optional_engines.py::test_dotted_metadata_does_not_import_parents",
+        "tests/test_optional_engines.py::test_passive_cache_is_separate_from_execution",
+        "tests/test_import_cost.py::test_import_preserves_host_logging_and_warnings"
+      ],
+      "passed": 26
+    },
+    "pyunitwizard": {
+      "selector": "tests/test_depdigest_contract.py",
+      "passed_per_tag": 5,
+      "openmm_imported_by_inventory": {
+        "0.15.2": true,
+        "0.16.0": false
+      },
+      "observed_load_checks": [
+        "pint",
+        "openmm.unit"
+      ],
+      "meter_in_centimeters": 100
+    },
+    "molsysmt": {
+      "selector": "tests/form/test_declared_registry_integration.py",
+      "keyword_filter": "adapter_failure or override_removal or cold_concurrent",
+      "passed_per_tag": 3,
+      "deselected_per_tag": 5,
+      "fixture": "tests/form/file_pdb_gz/data/3PTB.pdb.gz",
+      "fixture_sha256": "75b1b8e73b4c197b7dcb217fbcfdd39c451860c0fd5a86cdef587c4dbd9972be",
+      "concurrent_readers": 4
+    }
+  },
+  "source_scan": {
+    "exclusions": [
+      "doc",
+      "docs",
+      "devguide",
+      "examples",
+      "tests",
+      "test",
+      "benchmarks",
+      "benchmark",
+      "attic",
+      "fixtures",
+      "tutorials",
+      "build",
+      ".github",
+      ".forgejo",
+      "test_*.py"
+    ],
+    "selected_python_files": 6785,
+    "members": {
+      "argdigest": {
+        "commit": "35b40ab21eac2a214711399fae8528d2b9cc6bfc",
+        "python_files": 47
+      },
+      "pyunitwizard": {
+        "commit": "e26492d6eace02d64307b99e214d533be41fffe6",
+        "python_files": 106
+      },
+      "molsysmt": {
+        "commit": "560fdfd94ab4ef46edf6097b9054fc0ade60c028",
+        "python_files": 3509,
+        "registry": [
+          "molsysmt/form/_registry.py:8"
+        ],
+        "capture": [
+          "molsysmt/configure/logging_setup.py:98"
+        ]
+      },
+      "molsysviewer": {
+        "commit": "4fc537ee61f56843569ccfb0bf8d87c532108208",
+        "python_files": 1017
+      },
+      "topomt": {
+        "commit": "7b882bbad7a05ce68437dea6f900b826ab7da2bc",
+        "python_files": 956,
+        "capture": [
+          "topomt/config/logging_setup.py:84"
+        ]
+      },
+      "pharmacophoremt": {
+        "commit": "36889f17cd70ecfd03fc3801e46477a909989cf6",
+        "python_files": 401,
+        "capture": [
+          "pharmacophoremt/config/logging_setup.py:69"
+        ]
+      },
+      "elastnetmt": {
+        "commit": "ef376ef07f1d6bdc6edf22191d323d86a8744622",
+        "python_files": 101,
+        "capture": [
+          "elastnetmt/config/logging_setup.py:69"
+        ]
+      },
+      "lindelint": {
+        "commit": "150b2a4010bbed6918be96f209c4d90c9dddd1a0",
+        "python_files": 30
+      },
+      "ackredit": {
+        "commit": "a95a95beece69748e1d5c5d936a7d4e58a1e786a",
+        "python_files": 84
+      },
+      "bindingmt": {
+        "commit": "6439ad5155a19072c890d70dee9f05caf682da4a",
+        "python_files": 208
+      },
+      "peptidemt": {
+        "commit": "f2a0d160b8c7d7b42e03df7ce2535a23f46eab28",
+        "python_files": 73
+      },
+      "allomt": {
+        "commit": "5e7ecb8f53885ac2195f33f76bb37d3881fa2c4f",
+        "python_files": 65
+      },
+      "molsyssketcher": {
+        "commit": "be06e8580e66a1c99d2913c69b2c8dc4ba78ed5e",
+        "python_files": 87
+      },
+      "metabasis": {
+        "commit": "887cfe53baa06b8d127bdf4a4bbaeb79837ad20b",
+        "python_files": 18
+      },
+      "modelmt": {
+        "commit": "4339a87f0cdc34bf51d2e72c5671420e9e4eb859",
+        "python_files": 20
+      },
+      "landscapemt": {
+        "commit": "3807806f00b53fb2769acdbf1f404b8888c08d15",
+        "python_files": 18
+      },
+      "viablemt": {
+        "commit": "2138441eac76d0208d05c05ae90b7e551b7af562",
+        "python_files": 38
+      },
+      "membranemt": {
+        "commit": "605a7d57c21c101d6b75cb7a422958968699b1ef",
+        "python_files": 7
+      }
+    }
+  }
+}

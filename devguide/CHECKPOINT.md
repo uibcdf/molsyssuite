@@ -78,10 +78,12 @@ is unchanged.
   selects a replacement. [DepDigest 0.16.0](archive/depdigest_016_source_notice.md)
   is an internal source tag. Public baselines remain ArgDigest 0.17.1
   and DepDigest 0.15.2.
-- The [DepDigest compatibility review](pending_proposals/depdigest_source_compatibility.md)
-  covers 18 candidates. Three owner PRs correct 13 installation suggestions.
-  Keep the 0.15.2 baseline while [#152](https://git.uibcdf.org/MolI/MolSysSuite/issues/152)
-  tracks owner checks on the development source.
+- The [DepDigest compatibility review](pending_proposals/depdigest_source_compatibility.md#checks-against-the-two-source-tags)
+  now covers 16 corrected Conda commands, including three additional
+  ElastNetMT entries. LandscapeMT and Metabasis passed the selected tests
+  with their compiled extensions. Keep the 0.15.2 baseline pending the
+  three owner decisions and remaining client checks under
+  [#152](https://git.uibcdf.org/MolI/MolSysSuite/issues/152).
 - [AlloMT attribution](archive/allomt_optional_integrations.md) uses Ackredit,
   DepDigest and SMonitor conditionally. Select `--kind runtime-integration`
   with `--include-optional` to see these providers. AlloMT still declares

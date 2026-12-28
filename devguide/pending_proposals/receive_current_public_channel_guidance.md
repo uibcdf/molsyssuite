@@ -21,6 +21,17 @@ supersedes: []
 
 The current-state channel inventory and reusable `package_channels.py` generate explicit uibcdf Conda routes with unavailable PyPI disabled; pytest-receptor retains both verified routes. Third-party providers and pip --no-deps editable/source development remain separate. Canonical guide, starter and maintained channel guidance are aligned. The bounded 17-member / 29-input static audit finds 16 literal hint findings in six members (ArgDigest, PyUnitWizard, MolSysMT, TopoMT, PHMT and ElastNetMT). Those owner source corrections remain pending, so #167 stays partial after common guide delivery. Findings are not proof of engine availability or public package compatibility.
 
+## ElastNetMT follow-up on 27 December 2026
+
+The [DepDigest source comparison](depdigest_source_compatibility.md#checks-against-the-two-source-tags)
+reproduced the three ElastNetMT findings on both source tags. The
+[updated owner proposal](https://git.uibcdf.org/MolI/elastnetmt/pulls/19#issuecomment-20031)
+uses UIBCDF Conda hints for PyUnitWizard, MolSysMT and Lindelint and
+disables their PyPI suggestions. Its five tests passed on both tags.
+Keep [the owner decision](https://git.uibcdf.org/MolI/elastnetmt/issues/18)
+open until integration is verified. The other five historical owner
+routes require separate review.
+
 ## How
 
 Use immutable owning sources and the existing registered synchronizer. The

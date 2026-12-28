@@ -106,7 +106,7 @@ default channel.
 
 | Owner finding | Proposed correction |
 | --- | --- |
-| [ElastNetMT #18](https://git.uibcdf.org/MolI/elastnetmt/issues/18) | [PR #19](https://git.uibcdf.org/MolI/elastnetmt/pulls/19) restores UIBCDF for Ackredit and Bioconda for Cooler. |
+| [ElastNetMT #18](https://git.uibcdf.org/MolI/elastnetmt/issues/18) | [PR #19](https://git.uibcdf.org/MolI/elastnetmt/pulls/19) restores UIBCDF for Ackredit and Bioconda for Cooler. A second commit corrects three more entries. |
 | [LandscapeMT #5](https://git.uibcdf.org/MolI/landscapemt/issues/5) | [PR #6](https://git.uibcdf.org/MolI/landscapemt/pulls/6) restores six UIBCDF routes. |
 | [Metabasis #3](https://git.uibcdf.org/MolI/metabasis/issues/3) | [PR #4](https://git.uibcdf.org/MolI/metabasis/pulls/4) restores five UIBCDF routes and sets `pypi` to `None` for those imports. |
 
@@ -115,8 +115,8 @@ All nine runs against the corrected mappings passed across the three
 sources. The six format and availability combinations agreed after each
 fix. No suggested install command ran. For the Python checks only, the
 unbuilt LandscapeMT extension exposed an empty integrator tuple and the
-Metabasis stub rejected any `CountGraph` construction. The committed tests
-use the normal package APIs. Repeat them with native builds before acceptance.
+Metabasis stub rejected any `CountGraph` construction. The later source-tag
+checks below repeat the regressions with both compiled extensions.
 
 ## Client isolation and registry behavior
 
@@ -144,7 +144,73 @@ loaded once and subsequent lookup reused it. A weak reference to the first
 caller's local marker survived garbage collection only on 0.15.2. Both
 development sources detached the traceback and retained a location note.
 [MolSysSuite #12](https://git.uibcdf.org/MolI/MolSysSuite/issues/12) tracks
-real conversions separately.
+the remaining conversion and owner acceptance criteria separately.
+
+## Checks against the two source tags
+
+On 27 December, we compared DepDigest 0.15.2 and 0.16.0 using the
+[recorded sources, selectors and hashes](../rollouts/depdigest_receiving_152_20261227.json).
+The [earlier channel review](receive_current_public_channel_guidance.md)
+identified three more ElastNetMT entries. At `990397f` PyUnitWizard,
+MolSysMT and Lindelint still suggested pip and conda-forge. The new tests
+failed for precisely those names on both tags. [a5ff55c](https://git.uibcdf.org/MolI/elastnetmt/commit/a5ff55c43048efef42cf4886a7be424974e3809d)
+uses the routes from `python -B devtools/scripts/package_channels.py MEMBER`
+and preserves each dependency type. MembraneMT's two routes stay disabled.
+
+| Proposal and evidence | Entries compared | Conda commands corrected | Tests passed per tag |
+| --- | ---: | ---: | ---: |
+| [ElastNetMT #19](https://git.uibcdf.org/MolI/elastnetmt/pulls/19#issuecomment-20031) | 17 | 5 | 5 |
+| [LandscapeMT #6](https://git.uibcdf.org/MolI/landscapemt/pulls/6#issuecomment-20034) | 10 | 6 | 6 |
+| [Metabasis #4](https://git.uibcdf.org/MolI/metabasis/pulls/4#issuecomment-20037) | 9 | 5 | 3 |
+
+The original 13 channel corrections and the three additional ones change
+16 Conda commands. The proposals remove eight pip suggestions on 0.15.2
+and three on 0.16.0. The latter already omits the five inferred Metabasis
+names. The 36 corrected entries agree across tags and all three formats.
+No install command was executed.
+
+We built each Rust extension once with its locked sources during the
+[reserved turn](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1#issuecomment-19929).
+Both proposals preserve their base Rust trees. The same binary per owner
+reproduced the wrong channel on each base and passed the proposed tests.
+The [five systemd units](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1#issuecomment-19985)
+exited successfully. The highest reported memory peak was 338.6 MiB.
+The remaining focused checks ran serially outside that turn.
+
+Use fresh processes with the consumer and selected providers first on
+`PYTHONPATH`. Check their imported paths. Shared distribution metadata
+reported `0.15.2+7.g60179c1` for both DepDigest source trees.
+The tests used Python 3.14.10 in `MolI_dev@3.14` on Ixtlilton, Linux x86-64.
+
+### Application policy and guarded calls
+
+- For each proposal and tag, configure SMonitor with a memory handler
+  before importing the client. Run once with `capture_logging` and
+  `capture_warnings` both enabled and once with both disabled. In all 12
+  processes, root handlers, log level and `warnings.showwarning` survived
+  import and dependency queries. Calling `check_dependency` with an absent
+  name emitted one `DEP-ERR-MISS-001` with the supplied caller. With CuPy
+  absent, ElastNetMT's `diagonalize_gpu` raised ImportError and identified
+  itself in the event. No GPU operation ran.
+- PyUnitWizard's five dependency tests passed per tag. In a fresh process,
+  `get_info("pyunitwizard", format="dict")` found `openmm.unit` on both.
+  Only 0.15.2 imported OpenMM during that query. Loading Pint and OpenMM
+  explicitly checked both backends. Converting one meter to centimeters
+  through OpenMM returned 100 on each tag.
+- Three MolSysMT registry tests passed per tag. They cover replacement,
+  failure with the original cause followed by explicit retry and successful
+  conversion, and four concurrent reads of the same gzip fixture. Mutating
+  one result left the others independent. The 26 selected DepDigest 0.16.0
+  cases also passed, including concurrent first reads and capture policy.
+
+The static review selected 6,785 Python paths in 18 consumer revisions.
+We inspected syntax matching registry names, capture settings and thread
+operations. The only direct registry call or base using the provider class
+names was MolSysMT's `DeclaredRegistry` subclass. Four logging helpers
+called `logging.captureWarnings`. No direct thread or executor construction
+was found under `molsysmt/form`. This search cannot exclude aliases,
+indirect waits or application-specific configuration. The owner reviews
+remain open for those cases.
 
 ## Provenance and remaining work
 
@@ -159,13 +225,17 @@ Quantities were missing. Adding eight wheels on a temporary import path
 gave 12 passes on each of the three sources. The shared environment stayed
 unchanged.
 
-Checks ran serially with native thread limits. Peak demand was unmeasured.
-No systemd containment or full-suite turn was claimed. These results cover
-source behavior only. Full suites require a confirmed [site turn](https://git.uibcdf.org/MolI/MolI-Infraestructura/src/commit/1abd05f015bb1a6be9a2b837041c2fa8d69b84e8/operations/ixtlilton-local-ci.md#interim-manual-work-on-ixtlilton).
+The original three-source comparison ran serially with native thread
+limits and no measured peak or systemd containment. The later controlled
+builds cover only the two named extensions. These results establish source
+behavior. Full suites require a confirmed [site turn](https://git.uibcdf.org/MolI/MolI-Infraestructura/src/commit/61bdb94c086f46812f9ffe0a0efd64fee3059f27/operations/ixtlilton-local-ci.md#interim-manual-work-on-ixtlilton).
 
 - [x] Compare the three sources and notify all 18 candidates using the
   [cross-component protocol](../cross_component_feedback.md).
-- [ ] Record the three owner decisions and native checks where applicable.
+- [x] Repeat the three regressions against both tags, verify the two
+  native extensions and return results to the three owner PRs.
+- [ ] Record each owner's decision and verify the accepted changes on
+  their respective main branches. All three proposals were open at 23:51 CDMX.
 - [ ] Obtain owner results or explicit deferrals for application capture,
   guarded engine paths and initializer dependencies across threads.
   Reconcile those results with the candidate identity before closing
