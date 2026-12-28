@@ -5,6 +5,9 @@ Each record links the implementation issues and identifies the evidence for
 its reporting period. Use the [tracker map](../ISSUE_TRACKING.md) to follow
 historical issues into Forgejo.
 
+- [December 2026 policy review](policy_review_17_20261227.md) — owner PRs,
+  outstanding checks and [27 Forgejo source revisions](policy_review_17_20261227.json)
+  for [MolSysSuite #17](https://git.uibcdf.org/MolI/MolSysSuite/issues/17).
 - [December 2026 admissions](component_admissions_20261227.md) — four
   component decisions, owner pull requests and the
   [Forgejo source inventory](adoption_sources_20261227.json).

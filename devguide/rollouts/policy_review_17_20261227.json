@@ -1,0 +1,651 @@
+{
+  "issue": "https://git.uibcdf.org/MolI/MolSysSuite/issues/17",
+  "date": "2026-12-27",
+  "observed_at_utc": "2026-12-28T02:01:29.176848+00:00",
+  "target": {
+    "release": "policy-v1.6.0",
+    "tag_sha": "4d20cfc2e6d2aff783561410f23f69d660bca92e",
+    "commit": "698fbdfd4b0a53b6b7cc49815e1102cd9c117749"
+  },
+  "main": {
+    "policy": {
+      "compatible": 9,
+      "current": 13,
+      "missing": 5
+    },
+    "guide": {
+      "current": 109,
+      "missing": 8
+    }
+  },
+  "with_eight_caller_prs_and_topomt_patch": {
+    "policy": {
+      "current": 22,
+      "missing": 5
+    },
+    "guide": {
+      "current": 109,
+      "missing": 8
+    }
+  },
+  "scope": "Committed Forgejo sources. The comparison replaces only the nine older policy workflows. The BindingMT README proposal and disposable starter trials are separate checks. No acceptances or hosted runs are inferred.",
+  "members_and_central": [
+    {
+      "repository": "MolI/ackredit",
+      "owner_issue": "https://git.uibcdf.org/MolI/ackredit/issues/2",
+      "main_commit": "a95a95beece69748e1d5c5d936a7d4e58a1e786a",
+      "policy": "compatible",
+      "observed": "policy-v1.5.6",
+      "guides_current": 5,
+      "guides_required": 5,
+      "instructions_sha256": "7f177788b9004335718334d306784da4b2356848a9299ea390e42410bb2eb742",
+      "pyproject_sha256": "088e5162b23df24e48f744175e87325458b167805584bc4fa9647ab79f33a913",
+      "policy_job_file_sha256": {
+        "molsyssuite-policy.yml#policy": "4e378ccca06312cd6c0256e01773f515ea0446c4fcfa83be18c2b52fd0135a9d"
+      },
+      "other_suite_jobs": {
+        "build_and_upload_conda_packages.yaml#stage": "publish-noarch-conda.yaml@95f693be10c9205ab9b912cb53453710a207bf45",
+        "conda-publication-policy.yml#publication": "check-conda-publication.yaml@2a2a459cc3795bb92766fffa0fe28f4d80f01ad4",
+        "promote_conda_package.yaml#promote": "promote-noarch-conda.yaml@95f693be10c9205ab9b912cb53453710a207bf45",
+        "test_staged_conda_package.yaml#installed": "test-installed-noarch-conda.yaml@c3e2b9b3dabf3d1c65349c389a23048957bea21a"
+      },
+      "proposal": {
+        "pull_request": "https://git.uibcdf.org/MolI/ackredit/pulls/109",
+        "head": "3059c9ca3702f34b217846aaf7e68ba32d5a406c",
+        "reporting_tests": 1,
+        "workflow_sha256": "7000a5b495c77a7dbceedfd4f1089df6919ab576169747bfe9047e3acc103da9",
+        "frozen_and_live_checks": "pass",
+        "reviewed_routes_sha256": "bd8703d866300e35d32e920e6f6de40e62a1f345c1e43f90a63df1d582a8ed07"
+      }
+    },
+    {
+      "repository": "MolI/allomt",
+      "owner_issue": "https://git.uibcdf.org/MolI/allomt/issues/1",
+      "main_commit": "c228af264986ea609f061139462eb411cf082d1f",
+      "policy": "current",
+      "observed": "policy-v1.6.0",
+      "guides_current": 8,
+      "guides_required": 8,
+      "instructions_sha256": "83b4dce382a2c86fefc7799123c8c8eaa00c73d128b11cb31dca55573cfd8461",
+      "pyproject_sha256": "5effd9bfd3fb149841a217fdbe6d638c867815079bcfab7e0767905437daeafb",
+      "policy_job_file_sha256": {
+        "molsyssuite-policy.yml#policy": "a4b0263dd8cb7b1e4ea947cec4209ceed44abbf0a45b0cbe1c9c5c22098a0112"
+      },
+      "published_source_check": "pass"
+    },
+    {
+      "repository": "MolI/argdigest",
+      "owner_issue": "https://git.uibcdf.org/MolI/argdigest/issues/2",
+      "main_commit": "81f1c55e59a00f5afa3d5469b43cb23fc53833fe",
+      "policy": "current",
+      "observed": "policy-v1.6.0",
+      "guides_current": 5,
+      "guides_required": 5,
+      "instructions_sha256": "e758870d93a329e9963de666647575144325d153b73e24de1f89b4ba7942705e",
+      "pyproject_sha256": "6db3cc91ea13a2a06dd24da4d35e1092c44890ecbd6ce1944be2e8bc313e32f6",
+      "policy_job_file_sha256": {
+        "molsyssuite-policy.yml#policy": "7000a5b495c77a7dbceedfd4f1089df6919ab576169747bfe9047e3acc103da9"
+      },
+      "other_suite_jobs": {
+        "build_and_upload_conda_packages.yaml#publish": "publish-noarch-conda.yaml@95f693be10c9205ab9b912cb53453710a207bf45",
+        "conda-publication-policy.yml#publication": "check-conda-publication.yaml@5090a656cd8223826947575f329ee52aa664c725",
+        "promote_conda_package.yaml#promote": "promote-noarch-conda.yaml@95f693be10c9205ab9b912cb53453710a207bf45",
+        "test_staged_conda_package.yaml#installed": "test-installed-noarch-conda.yaml@13a661e348275496a677a1bfe9650d68a03713a3",
+        "verify_zenodo_releases.yaml#archival": "verify-zenodo-releases.yaml@5090a656cd8223826947575f329ee52aa664c725"
+      },
+      "published_source_check": "pass"
+    },
+    {
+      "repository": "MolI/bindingmt",
+      "owner_issue": "https://git.uibcdf.org/MolI/bindingmt/issues/39",
+      "main_commit": "b8eb9fe551b651f70da1383e8ed44fc726e6bb1f",
+      "policy": "current",
+      "observed": "policy-v1.6.0",
+      "guides_current": 7,
+      "guides_required": 7,
+      "instructions_sha256": "2f95f2e49987155a17fb55894299c503a1f450f442e01b79d9a6ada98e67cc4a",
+      "pyproject_sha256": "b8bbfc4c4a1854c217cef6963f5fc34450d91889911aa4ac743a764b12067617",
+      "policy_job_file_sha256": {
+        "molsyssuite-policy.yml#policy": "a4b0263dd8cb7b1e4ea947cec4209ceed44abbf0a45b0cbe1c9c5c22098a0112",
+        "qualify-current-0.1.0.yml#policy": "c92c97cf6842aedac290d9ff3a01d318a80f4175a12cdc404fdfaa298d27620d"
+      },
+      "other_suite_jobs": {
+        "build_and_upload_conda_packages.yaml#publish": "publish-noarch-conda.yaml@95f693be10c9205ab9b912cb53453710a207bf45",
+        "conda_publication_governance.yaml#publication": "check-conda-publication.yaml@95f693be10c9205ab9b912cb53453710a207bf45",
+        "promote_conda_package.yaml#promote": "promote-noarch-conda.yaml@95f693be10c9205ab9b912cb53453710a207bf45",
+        "test_installed_conda_package.yaml#installed": "test-installed-noarch-conda.yaml@95f693be10c9205ab9b912cb53453710a207bf45"
+      },
+      "published_source_check": [
+        "PYTHON_BADGE"
+      ],
+      "readme_only": {
+        "pull_request": "https://git.uibcdf.org/MolI/bindingmt/pulls/121",
+        "head": "617e3f840fd841fec9e5eac481eed0eef6afad09",
+        "frozen_and_live_checks": "pass",
+        "reporting_tests": 2,
+        "fresh_archive_repeat": "pass"
+      }
+    },
+    {
+      "repository": "MolI/depdigest",
+      "owner_issue": "https://git.uibcdf.org/MolI/depdigest/issues/2",
+      "main_commit": "bff7a016b72f1838517370e60d9a54219fe6147d",
+      "policy": "current",
+      "observed": "policy-v1.6.0",
+      "guides_current": 4,
+      "guides_required": 4,
+      "instructions_sha256": "cd7bc58192a998ea0e6b2203b5fd47b20311ba3ecd354fdb3cb6ceeb89d5936a",
+      "pyproject_sha256": "39d7c1fc7d223f74897f55949dbe9ae0d509f5796121baee50a944c7312fe942",
+      "policy_job_file_sha256": {
+        "molsyssuite-policy.yml#policy": "7000a5b495c77a7dbceedfd4f1089df6919ab576169747bfe9047e3acc103da9"
+      },
+      "other_suite_jobs": {
+        "check-conda-publication.yml#publication": "check-conda-publication.yaml@2a63a15d67d2e72724b6349e89f9f026b25e860f",
+        "verify-zenodo-releases.yaml#verify": "verify-zenodo-releases.yaml@ed0d5a9f1a9d5334bb354ca1acc33ae0ec465e77"
+      },
+      "published_source_check": "pass",
+      "reporting_tests": 6,
+      "previous_main": "5ef6b22c8dc1ddec99cf33f030d9ec70d693bc4b",
+      "previous_policy": "policy-v1.5.4",
+      "reviewed_routes_sha256": "a83f70375146c9b92ca534f60434b0b4805b27c9367d0b5906b7109a53e0ada9"
+    },
+    {
+      "repository": "MolI/elastnetmt",
+      "owner_issue": "https://git.uibcdf.org/MolI/elastnetmt/issues/6",
+      "main_commit": "ef376ef07f1d6bdc6edf22191d323d86a8744622",
+      "policy": "compatible",
+      "observed": "policy-v1.5.4",
+      "guides_current": 7,
+      "guides_required": 7,
+      "instructions_sha256": "61375162ff150f35a9f7c693de6151bed8c4865810f3ffc177b95957b30748be",
+      "pyproject_sha256": "d3cce0a31beb4689e6682cf567fe578e93ce1512813ae4538dff9dc5b81f86a0",
+      "policy_job_file_sha256": {
+        "molsyssuite-policy.yml#policy": "6cc62208156f765ca0456e3bc5f398934263e03afc7063c69afa692c5dafdffd"
+      },
+      "other_suite_jobs": {
+        "build_and_upload_conda_packages.yaml#publish": "publish-noarch-conda.yaml@2d32048457c6d37093ae509f5626d00a5cda121b",
+        "conda_publication_governance.yaml#publication": "check-conda-publication.yaml@c866f0aa85f5fa0aec91973421eb23080daefdcc",
+        "promote_conda_package.yaml#promote": "promote-noarch-conda.yaml@2d32048457c6d37093ae509f5626d00a5cda121b",
+        "test_installed_conda_package.yaml#installed": "test-installed-noarch-conda.yaml@2d32048457c6d37093ae509f5626d00a5cda121b"
+      },
+      "proposal": {
+        "pull_request": "https://git.uibcdf.org/MolI/elastnetmt/pulls/16",
+        "head": "71102a28ee5a6185381954c646295ac243045b2f",
+        "reporting_tests": 3,
+        "workflow_sha256": "7000a5b495c77a7dbceedfd4f1089df6919ab576169747bfe9047e3acc103da9",
+        "frozen_and_live_checks": "pass",
+        "reviewed_routes_sha256": "449c1d2d1a9843c894f25b30a0956f0a5e0e9b2d48d3612771f136caa6235287"
+      }
+    },
+    {
+      "repository": "MolI/gh-run-receptor",
+      "owner_issue": "https://git.uibcdf.org/MolI/gh-run-receptor/issues/2",
+      "main_commit": "65805e2e1fe4364e493001abccefa7d5f715d6c6",
+      "policy": "compatible",
+      "observed": "policy-v1.5.4",
+      "guides_current": 2,
+      "guides_required": 2,
+      "instructions_sha256": "1ad0041f9bdd700fa71db8f6d553e0fa4857f660dcfaec0c078f3a7d12eb16ba",
+      "pyproject_sha256": "ce170ab6061681b0ab860b694f4861b1cc5af8bef10e1b94404e2560a0a9ffa0",
+      "policy_job_file_sha256": {
+        "molsyssuite-policy.yml#policy": "6cc62208156f765ca0456e3bc5f398934263e03afc7063c69afa692c5dafdffd"
+      },
+      "other_suite_jobs": {
+        "conda-policy.yml#policy": "check-conda-publication.yaml@95f693be10c9205ab9b912cb53453710a207bf45",
+        "promote-conda.yml#promote": "promote-noarch-conda.yaml@95f693be10c9205ab9b912cb53453710a207bf45",
+        "stage-conda.yml#stage": "publish-noarch-conda.yaml@95f693be10c9205ab9b912cb53453710a207bf45",
+        "zenodo-recovery.yml#verify": "verify-zenodo-releases.yaml@6d6172d6cd00c5ac2d4ebadb71df554ec5b7fa26"
+      },
+      "proposal": {
+        "pull_request": "https://git.uibcdf.org/MolI/gh-run-receptor/pulls/67",
+        "head": "1040356aea250e907d311cbd4752c19de7f48b8b",
+        "packaging_tests": 2,
+        "workflow_sha256": "7000a5b495c77a7dbceedfd4f1089df6919ab576169747bfe9047e3acc103da9",
+        "frozen_and_live_checks": "pass",
+        "reviewed_routes_sha256": "bce05069cde04cba688bcec4a904a9fa4bdf367ba35ad6a647bbf95229ff9e10"
+      }
+    },
+    {
+      "repository": "MolI/landscapemt",
+      "owner_issue": "https://git.uibcdf.org/MolI/landscapemt/issues/2",
+      "main_commit": "3807806f00b53fb2769acdbf1f404b8888c08d15",
+      "policy": "missing",
+      "observed": "<missing>",
+      "guides_current": 1,
+      "guides_required": 1,
+      "instructions_sha256": "a3a5e76133d62003674afb608b85c1e2702e2ef6449b074a25eece9fa7ba9b13",
+      "pyproject_sha256": "235d907ab073dd90188784db382e703cd7928fd88fb74765f145c084c5dfc43f",
+      "local_trial": {
+        "source": "main",
+        "commit": "3807806f00b53fb2769acdbf1f404b8888c08d15",
+        "admission_sha": "ecb060dbf8bab087165dcea5561a13cf11defbcd",
+        "starter_workflow_sha256": "25bc7984ac4f346babaca2c241a31501ed4abff2873b4e45d05f6a0700e5b973",
+        "removed": [
+          "LATEST_POLICY",
+          "RELEASE_POLICY_GATE",
+          "RUFF_CI"
+        ],
+        "remaining": [
+          "IDENTITY_BADGE",
+          "POLICY_BADGE",
+          "PYTHON_BADGE",
+          "LICENSE_BADGE",
+          "SIBLING_CI_ROUTE",
+          "PYTHON_CI"
+        ]
+      }
+    },
+    {
+      "repository": "MolI/lindelint",
+      "owner_issue": "https://git.uibcdf.org/MolI/lindelint/issues/2",
+      "main_commit": "150b2a4010bbed6918be96f209c4d90c9dddd1a0",
+      "policy": "compatible",
+      "observed": "policy-v1.5.4",
+      "guides_current": 6,
+      "guides_required": 6,
+      "instructions_sha256": "4d050c910112e651935448c33c684fb0359bf9475073a154b88ba691acb5838d",
+      "pyproject_sha256": "f16f78cdd004f5a9da50b3f9823ff378eb468bde06ba980ae63eed6a2bc6469f",
+      "policy_job_file_sha256": {
+        "molsyssuite-policy.yml#policy": "6cc62208156f765ca0456e3bc5f398934263e03afc7063c69afa692c5dafdffd"
+      },
+      "other_suite_jobs": {
+        "build_and_upload_conda_packages.yaml#publish": "publish-noarch-conda.yaml@38db709ecc07451ff36ea84573d585f9af6b4df7",
+        "conda_publication_governance.yaml#publication": "check-conda-publication.yaml@38db709ecc07451ff36ea84573d585f9af6b4df7",
+        "promote_conda_package.yaml#promote": "promote-noarch-conda.yaml@38db709ecc07451ff36ea84573d585f9af6b4df7",
+        "test_installed_conda_package.yaml#installed": "test-installed-noarch-conda.yaml@38db709ecc07451ff36ea84573d585f9af6b4df7"
+      },
+      "proposal": {
+        "pull_request": "https://git.uibcdf.org/MolI/lindelint/pulls/8",
+        "head": "d7b7357aa6076cb214ba09016f2a2b3bceb818f8",
+        "reporting_tests": 4,
+        "workflow_sha256": "7000a5b495c77a7dbceedfd4f1089df6919ab576169747bfe9047e3acc103da9",
+        "frozen_and_live_checks": "pass",
+        "reviewed_routes_sha256": "f8d0459dbfa85487315cffbd39a1ef89d48e37a4cdd072638caf77092a0e2c74"
+      }
+    },
+    {
+      "repository": "MolI/membranemt",
+      "owner_issue": "https://git.uibcdf.org/MolI/membranemt/issues/1",
+      "main_commit": "605a7d57c21c101d6b75cb7a422958968699b1ef",
+      "policy": "current",
+      "observed": "policy-v1.6.0",
+      "guides_current": 1,
+      "guides_required": 1,
+      "instructions_sha256": "8ae231392f23e5616cffa66eca9d86b0bded7ae0185ca88fe37860f3ebd23131",
+      "pyproject_sha256": "299dc2ca0f1125a55a7bc126ce1ad802836f56c068924e5011e6d01ebe7a41a6",
+      "admission_sha": "e0685579f48ba90cfea17d23f1df297fd62957cc",
+      "policy_job_file_sha256": {
+        "molsyssuite-policy.yml#policy": "8d62913bcb526158211194f50b088859afdb29114ab7206a5bc7eb18700a7a06"
+      },
+      "published_source_check": [
+        "POLICY_BADGE",
+        "PYTHON_BADGE",
+        "LICENSE_BADGE"
+      ]
+    },
+    {
+      "repository": "MolI/metabasis",
+      "owner_issue": "https://git.uibcdf.org/MolI/metabasis/issues/1",
+      "main_commit": "887cfe53baa06b8d127bdf4a4bbaeb79837ad20b",
+      "policy": "missing",
+      "observed": "<missing>",
+      "guides_current": 0,
+      "guides_required": 6,
+      "instructions_sha256": "5987f21edf36599a171ebf32756cb613664881d79ed99aea77c36f4fa1469097",
+      "pyproject_sha256": "78e988d34a8b870aa305c285fcf43d2112955381765b13ab3cfdd674c016ecb2",
+      "local_trial": {
+        "source": "https://git.uibcdf.org/MolI/metabasis/pulls/2",
+        "commit": "38a34d46d9fb81f71736cf0a2d14bb0985fb2e26",
+        "admission_sha": "20166aa343637df56fb214ebada4d941edb8f626",
+        "starter_workflow_sha256": "2ddb4e6f07a67f5c87c44827e43a86ba0fdd867d842e6e870da283ec87f581c8",
+        "removed": [
+          "LATEST_POLICY",
+          "RELEASE_POLICY_GATE",
+          "RUFF_CI"
+        ],
+        "remaining": [
+          "POLICY_BADGE",
+          "PYTHON_BADGE",
+          "LICENSE_BADGE",
+          "PYTHON_RANGE",
+          "SIBLING_CI_ROUTE",
+          "RELEASE_VERSION",
+          "PYTHON_CI",
+          "RUFF_CONFIG"
+        ]
+      }
+    },
+    {
+      "repository": "MolI/modelmt",
+      "owner_issue": "https://git.uibcdf.org/MolI/modelmt/issues/1",
+      "main_commit": "015ea4a9242e400b73d633b535f29cb1e19b6dde",
+      "policy": "missing",
+      "observed": "<missing>",
+      "guides_current": 1,
+      "guides_required": 1,
+      "instructions_sha256": "928391998d79a545552549d273bc4ce39c2647c82f1863dc43e1c59cc9268a1a",
+      "local_trial": {
+        "source": "https://git.uibcdf.org/MolI/modelmt/pulls/3",
+        "commit": "a5701a3f666179a845e4e76e9d487f60cfbff80b",
+        "admission_sha": "20166aa343637df56fb214ebada4d941edb8f626",
+        "starter_workflow_sha256": "2ddb4e6f07a67f5c87c44827e43a86ba0fdd867d842e6e870da283ec87f581c8",
+        "removed": [
+          "LATEST_POLICY"
+        ],
+        "remaining": [
+          "IDENTITY_BADGE",
+          "POLICY_BADGE",
+          "PYTHON_BADGE",
+          "LICENSE_BADGE",
+          "PYPROJECT"
+        ]
+      }
+    },
+    {
+      "repository": "MolI/molsys-ai",
+      "owner_issue": "https://git.uibcdf.org/MolI/molsys-ai/issues/1",
+      "main_commit": "b41e20837c822879d6f549032dac4d59b2315224",
+      "policy": "compatible",
+      "observed": "policy-v1.5.9",
+      "guides_current": 1,
+      "guides_required": 1,
+      "instructions_sha256": "cca6d997e35773e395befd50d488e50bc1396e2c6d90246e7c0f3c1973f180e5",
+      "pyproject_sha256": "69f92d036989674bed4d2ab69ea97267066315cce5c6a9eac3caccfa31b71f7b",
+      "policy_job_file_sha256": {
+        "molsyssuite-policy.yml#policy": "91cc476fbbc8f904aba0acd5aa3a9c12d2091fad1cd3beedff9c9551a35717d2"
+      },
+      "proposal": {
+        "pull_request": "https://git.uibcdf.org/MolI/molsys-ai/pulls/2",
+        "head": "251768fad8dcad3c7342e48b590b7d12c0b9af9d",
+        "reporting_tests": 3,
+        "workflow_sha256": "5ac30c32491a5c818d32662e823e26fe7724657b171fd56629f50e7a9bb3acf7",
+        "frozen_and_live_checks": "pass"
+      }
+    },
+    {
+      "repository": "MolI/molsysmt",
+      "owner_issue": "https://git.uibcdf.org/MolI/molsysmt/issues/624",
+      "main_commit": "aceaaaf7260a71414a1dbd285a1a61935e79c2c7",
+      "policy": "current",
+      "observed": "policy-v1.6.0",
+      "guides_current": 8,
+      "guides_required": 8,
+      "instructions_sha256": "a2970d4ec5502f6b168c7e02b89173c16a65e6a7c381b143b6073678b3287576",
+      "pyproject_sha256": "ddfd45149b57e5efc1e9c6e4976621d17688dab3bb1d0b660de477716537dea2",
+      "policy_job_file_sha256": {
+        "molsyssuite-policy.yml#policy": "a4b0263dd8cb7b1e4ea947cec4209ceed44abbf0a45b0cbe1c9c5c22098a0112"
+      },
+      "other_suite_jobs": {
+        "check-conda-publication.yml#publication": "check-conda-publication.yaml@2a63a15d67d2e72724b6349e89f9f026b25e860f",
+        "verify-zenodo-release.yaml#verify": "verify-zenodo-releases.yaml@2cc2d9bfe80f14a981d40bc109ecdf2af39b693b"
+      },
+      "published_source_check": "pass"
+    },
+    {
+      "repository": "MolI/molsyssketcher",
+      "owner_issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/1",
+      "main_commit": "f7cea6143303a02f59ca7b21e05728871251206b",
+      "policy": "current",
+      "observed": "policy-v1.6.0",
+      "guides_current": 8,
+      "guides_required": 8,
+      "instructions_sha256": "f0eff3648249d7e5b3fdbc3a2e6f8914b879ecf38ceb44e2b82391dfd8fe9a77",
+      "policy_job_file_sha256": {
+        "molsyssuite-policy.yml#policy": "a94a785a10ffbd83673d73a15f11a834cc0dce4b155ec6a7584a08b6369a77c5"
+      },
+      "published_source_check": "pass"
+    },
+    {
+      "repository": "MolI/MolSysSuite",
+      "owner_issue": "https://git.uibcdf.org/MolI/MolSysSuite/issues/17",
+      "main_commit": "77f67433c066895cfd35003777624856ca6762e4",
+      "policy": "current",
+      "observed": "policy-v1.6.0",
+      "guides_current": 0,
+      "guides_required": 0,
+      "suite_toml_sha256": "b1e3cbd73756d301ceaece092edba4ff29d2e23874ddcccbadfff2bc4b765ab8"
+    },
+    {
+      "repository": "MolI/molsysviewer",
+      "owner_issue": "https://git.uibcdf.org/MolI/molsysviewer/issues/41",
+      "main_commit": "76c92fbb304b1050635b308f8c2b1856a2428828",
+      "policy": "current",
+      "observed": "policy-v1.6.0",
+      "guides_current": 8,
+      "guides_required": 8,
+      "instructions_sha256": "735da44ccbebadecdf67d6d797eb02600ec18c70c7df3724402d1848d8fb4dc8",
+      "pyproject_sha256": "7da1116f1fc4168153846223d46cf2f8570b6fd28dc1006087f9b548be8ff35f",
+      "policy_job_file_sha256": {
+        "molsyssuite-policy.yml#policy": "33cc8247a9e6d778e7637591ad8768e1df5db319b20aff9240f701620f3c090c"
+      },
+      "other_suite_jobs": {
+        "check-conda-publication.yml#publication": "check-conda-publication.yaml@2a63a15d67d2e72724b6349e89f9f026b25e860f",
+        "verify-zenodo-release.yaml#verify": "verify-zenodo-releases.yaml@2cc2d9bfe80f14a981d40bc109ecdf2af39b693b"
+      },
+      "published_source_check": "pass"
+    },
+    {
+      "repository": "MolI/opencastp",
+      "owner_issue": "https://git.uibcdf.org/MolI/opencastp/issues/20",
+      "main_commit": "078140c192286741a81726db97151a5cad779c09",
+      "policy": "current",
+      "observed": "policy-v1.6.0",
+      "guides_current": 4,
+      "guides_required": 4,
+      "instructions_sha256": "d94d98f9601c6f10984a1ae3a599271fe8504a4b1b96f82c82e4319704664da7",
+      "pyproject_sha256": "7e1891a78cefb2c64c434cf9d317689f159ac6a307b2e59dae9440369f53c79c",
+      "policy_job_file_sha256": {
+        "molsyssuite-policy.yml#policy": "7000a5b495c77a7dbceedfd4f1089df6919ab576169747bfe9047e3acc103da9"
+      },
+      "published_source_check": "pass"
+    },
+    {
+      "repository": "MolI/peptidemt",
+      "owner_issue": "https://git.uibcdf.org/MolI/peptidemt/issues/4",
+      "main_commit": "f2a0d160b8c7d7b42e03df7ce2535a23f46eab28",
+      "policy": "compatible",
+      "observed": "policy-v1.5.10",
+      "guides_current": 6,
+      "guides_required": 6,
+      "instructions_sha256": "61c86536ec33a4caa7ec51ac9bd84a999c6efae44ee5ad45f5c94fe772a71ed0",
+      "pyproject_sha256": "bc208819950a55a8c37191860682016f4fd713f12a344ada048459cdc4580f7f",
+      "admission_sha": "8a94e16f1ba26122304df264e89c4eca15afaf5a",
+      "policy_job_file_sha256": {
+        "molsyssuite-policy.yml#policy": "f9f96583a976949a710d11fb5661d84dc02801dd2a352f754ba36b13dc952dd4"
+      },
+      "proposal": {
+        "pull_request": "https://git.uibcdf.org/MolI/peptidemt/pulls/21",
+        "head": "8596723f10cbca2eb3742030693d07541300178e",
+        "reporting_tests": 1,
+        "workflow_sha256": "a4b0263dd8cb7b1e4ea947cec4209ceed44abbf0a45b0cbe1c9c5c22098a0112",
+        "frozen_and_live_checks": "pass"
+      }
+    },
+    {
+      "repository": "MolI/pharmacophoremt",
+      "owner_issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/4",
+      "main_commit": "992fc65fbc768c1c61092d5fd78fdec305d19468",
+      "policy": "compatible",
+      "observed": "policy-v1.5.4",
+      "guides_current": 7,
+      "guides_required": 7,
+      "instructions_sha256": "458b59000b0b791f882cfb8a1236b2648cea6118ab346ce00768342edf8b695f",
+      "pyproject_sha256": "90bb756e7044ab5130ccff4b1ff8bdae10a3ae335f2c3ec87cfce36a2aa792f6",
+      "policy_job_file_sha256": {
+        "molsyssuite-policy.yml#policy": "6cc62208156f765ca0456e3bc5f398934263e03afc7063c69afa692c5dafdffd"
+      },
+      "other_suite_jobs": {
+        "build_and_upload_conda_packages.yaml#publish": "publish-noarch-conda.yaml@1c248b67d1daea256ed7c7f6172c6addb3f0b08f",
+        "conda_publication_governance.yaml#publication": "check-conda-publication.yaml@1c248b67d1daea256ed7c7f6172c6addb3f0b08f",
+        "promote_conda_package.yaml#promote": "promote-noarch-conda.yaml@1c248b67d1daea256ed7c7f6172c6addb3f0b08f",
+        "test_installed_conda_package.yaml#installed": "test-installed-noarch-conda.yaml@1c248b67d1daea256ed7c7f6172c6addb3f0b08f"
+      },
+      "proposal": {
+        "pull_request": "https://git.uibcdf.org/MolI/pharmacophoremt/pulls/200",
+        "head": "294a87a8340e91a55795b6bbc52137b7dc5f0515",
+        "reporting_tests": 6,
+        "workflow_sha256": "7000a5b495c77a7dbceedfd4f1089df6919ab576169747bfe9047e3acc103da9",
+        "frozen_and_live_checks": "pass",
+        "reviewed_routes_sha256": "eee75f126f0355eb87fcfb48627bda2d3e51be0c8b4c09398a4d2b559a07f819"
+      }
+    },
+    {
+      "repository": "MolI/proteinmt",
+      "owner_issue": "https://git.uibcdf.org/MolI/proteinmt/issues/1",
+      "main_commit": "0b56c8602e88171e16e6b5d0641393984a907cf4",
+      "policy": "missing",
+      "observed": "<missing>",
+      "guides_current": 1,
+      "guides_required": 1,
+      "instructions_sha256": "2616815e618cc21857629b8f582ce2b20ee18536e33ca1851a8fff5c6d4b568e",
+      "local_trial": {
+        "source": "https://git.uibcdf.org/MolI/proteinmt/pulls/2",
+        "commit": "3ffb779dcc21c379947aafec270c94490086dfdf",
+        "admission_sha": "20166aa343637df56fb214ebada4d941edb8f626",
+        "starter_workflow_sha256": "2ddb4e6f07a67f5c87c44827e43a86ba0fdd867d842e6e870da283ec87f581c8",
+        "removed": [
+          "LATEST_POLICY"
+        ],
+        "remaining": [
+          "POLICY_BADGE",
+          "PYTHON_BADGE",
+          "LICENSE_BADGE",
+          "PYPROJECT"
+        ]
+      }
+    },
+    {
+      "repository": "MolI/pytest-receptor",
+      "owner_issue": "https://git.uibcdf.org/MolI/pytest-receptor/issues/2",
+      "main_commit": "894c3b65df7f4c9afcc1c720994c5e848da01c3c",
+      "policy": "compatible",
+      "observed": "policy-v1.5.4",
+      "guides_current": 2,
+      "guides_required": 2,
+      "instructions_sha256": "6cbc3f4358db4769b9a9efe6aaf063202e1191bbd896ab5fc7f881bce26f7798",
+      "pyproject_sha256": "7340ddb511b3b7d7ef2bc0ef023da7ab4a5048e0fdba5e4103b575d8dcb9b33f",
+      "policy_job_file_sha256": {
+        "molsyssuite-policy.yml#policy": "6cc62208156f765ca0456e3bc5f398934263e03afc7063c69afa692c5dafdffd"
+      },
+      "other_suite_jobs": {
+        "build_and_upload_conda_packages.yaml#publish": "publish-noarch-conda.yaml@95f693be10c9205ab9b912cb53453710a207bf45",
+        "conda-publication-governance.yaml#publication": "check-conda-publication.yaml@5a90853d4ac147f7b831cfc37f9f5defd87c190a",
+        "promote_conda_package.yaml#promote": "promote-noarch-conda.yaml@95f693be10c9205ab9b912cb53453710a207bf45"
+      },
+      "proposal": {
+        "pull_request": "https://git.uibcdf.org/MolI/pytest-receptor/pulls/34",
+        "head": "9f4402e0b4bfec820fe46fd97010cdf92f07c8aa",
+        "reporting_tests": 5,
+        "workflow_sha256": "7000a5b495c77a7dbceedfd4f1089df6919ab576169747bfe9047e3acc103da9",
+        "frozen_and_live_checks": "pass",
+        "reviewed_routes_sha256": "7c4c736224f0d6b6c08165af06a14988f3b759e982e9991be6f766213cca5502"
+      }
+    },
+    {
+      "repository": "MolI/pyunitwizard",
+      "owner_issue": "https://git.uibcdf.org/MolI/pyunitwizard/issues/5",
+      "main_commit": "e26492d6eace02d64307b99e214d533be41fffe6",
+      "policy": "current",
+      "observed": "policy-v1.6.0",
+      "guides_current": 6,
+      "guides_required": 6,
+      "instructions_sha256": "f3e21c352b28801a0efbf23c7c500e9e56e56fdd548207cbbc00e231d61880e2",
+      "pyproject_sha256": "428129231e6607a3c28659a22600aea5387d2ab1d69907dd6c8f07db9703dc31",
+      "policy_job_file_sha256": {
+        "molsyssuite-policy.yml#policy": "7000a5b495c77a7dbceedfd4f1089df6919ab576169747bfe9047e3acc103da9"
+      },
+      "other_suite_jobs": {
+        "zenodo_archival.yaml#verify": "verify-zenodo-releases.yaml@20628bd5dba6d759669b0d444fe657eb1edad33f"
+      },
+      "published_source_check": "pass"
+    },
+    {
+      "repository": "MolI/smonitor",
+      "owner_issue": "https://git.uibcdf.org/MolI/smonitor/issues/1",
+      "main_commit": "dd332330035600f9b8d050a2966bf4ba52dc4d5f",
+      "policy": "current",
+      "observed": "policy-v1.6.0",
+      "guides_current": 3,
+      "guides_required": 3,
+      "instructions_sha256": "3d3c3ad44d6d482d411a97a25eeb46b8db066a4001406b204244389ff98e8c43",
+      "pyproject_sha256": "2a68e0784bba62a89a4702ece2ee2152d07b84050a8d7d542f8920e0758e885e",
+      "policy_job_file_sha256": {
+        "molsyssuite-policy.yml#policy": "7000a5b495c77a7dbceedfd4f1089df6919ab576169747bfe9047e3acc103da9"
+      },
+      "other_suite_jobs": {
+        "test_staged_conda_package.yaml#installed": "test-installed-noarch-conda.yaml@25363f2a2c902c04b2cdc8b301a3e1c1ff0c0918"
+      },
+      "published_source_check": "pass"
+    },
+    {
+      "repository": "MolI/topomt",
+      "owner_issue": "https://git.uibcdf.org/MolI/topomt/issues/51",
+      "main_commit": "ed962f7558373981444bb0642867e292d5dd87b9",
+      "policy": "compatible",
+      "observed": "policy-v1.5.4",
+      "guides_current": 7,
+      "guides_required": 7,
+      "instructions_sha256": "6b3121355a139a4838def2c0386b5ce65666568a29a4922a6f3244d4bb86c7b7",
+      "pyproject_sha256": "84f655c1eef473f98b30e1a17e90ee1fe57e676b27119924b1a9b786db18c9b3",
+      "policy_job_file_sha256": {
+        "molsyssuite-policy.yml#policy": "6cc62208156f765ca0456e3bc5f398934263e03afc7063c69afa692c5dafdffd"
+      },
+      "other_suite_jobs": {
+        "build_and_upload_conda_packages.yaml#publish": "publish-noarch-conda.yaml@2d32048457c6d37093ae509f5626d00a5cda121b",
+        "conda_publication_governance.yaml#publication": "check-conda-publication.yaml@2d32048457c6d37093ae509f5626d00a5cda121b",
+        "promote_conda_package.yaml#promote": "promote-noarch-conda.yaml@2d32048457c6d37093ae509f5626d00a5cda121b",
+        "test_installed_conda_package.yaml#installed": "test-installed-noarch-conda.yaml@2d32048457c6d37093ae509f5626d00a5cda121b"
+      },
+      "proposal": {
+        "patch_sha256": "9527da41c5db014e79577aabab8563659679710b4cec8efad642ee84ed054236",
+        "pending": "Full owner tests before opening a pull request",
+        "workflow_sha256": "7000a5b495c77a7dbceedfd4f1089df6919ab576169747bfe9047e3acc103da9",
+        "frozen_and_live_checks": "pass",
+        "reviewed_routes_sha256": "65bbf346f9e1c6d6fd4f4c40ad49c802919039ceaf4b0b5db8f2cea55664dd17"
+      }
+    },
+    {
+      "repository": "MolI/truxy",
+      "owner_issue": "https://git.uibcdf.org/MolI/truxy/issues/17",
+      "main_commit": "e10fc89b18635f81235de04196469681db85ae2a",
+      "policy": "missing",
+      "observed": "<missing>",
+      "guides_current": 0,
+      "guides_required": 2,
+      "pyproject_sha256": "a1950d66eb23d178ba6dd4be9db4f45fcb11fed48a761fc02a632877ef95ed15",
+      "local_trial": {
+        "source": "https://git.uibcdf.org/MolI/truxy/pulls/18",
+        "commit": "13a992d9ccf85b37b9a9c72013cd99944be3b3ae",
+        "admission_sha": "20166aa343637df56fb214ebada4d941edb8f626",
+        "starter_workflow_sha256": "2ddb4e6f07a67f5c87c44827e43a86ba0fdd867d842e6e870da283ec87f581c8",
+        "removed": [
+          "LATEST_POLICY",
+          "RELEASE_POLICY_GATE",
+          "RUFF_CI"
+        ],
+        "remaining": [
+          "POLICY_BADGE",
+          "PYTHON_BADGE",
+          "LICENSE_BADGE",
+          "PYTHON_CI"
+        ]
+      }
+    },
+    {
+      "repository": "MolI/viablemt",
+      "owner_issue": "https://git.uibcdf.org/MolI/viablemt/issues/1",
+      "main_commit": "2138441eac76d0208d05c05ae90b7e551b7af562",
+      "policy": "current",
+      "observed": "policy-v1.6.0",
+      "guides_current": 1,
+      "guides_required": 1,
+      "instructions_sha256": "9637d16726d7752d248f5cf7dd79c94baefd6fe6dc76741597a216982efa2bfc",
+      "pyproject_sha256": "3e13998074c7a2cb39eafe6c362627d5eec5cffb1555b2db12dc884b39cc4501",
+      "admission_sha": "ecb060dbf8bab087165dcea5561a13cf11defbcd",
+      "policy_job_file_sha256": {
+        "molsyssuite-policy.yml#policy": "25bc7984ac4f346babaca2c241a31501ed4abff2873b4e45d05f6a0700e5b973"
+      },
+      "published_source_check": "pass"
+    }
+  ]
+}

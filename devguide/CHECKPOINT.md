@@ -51,11 +51,13 @@ manifests land or by 2027-01-31. The Python transition roster is unchanged.
   in effect. The [production recipe](production_environment_profiles.md) is a candidate.
 - [Policy adoption](https://git.uibcdf.org/MolI/MolSysSuite/issues/17) tracks
   each owner's caller and validation separately from guide delivery. The
-  [inventory](adoption_lifecycle.md#live-inventory) now recognizes
-  `MolSysSuite/` on Linux. The [December review](rollouts/component_admissions_20261227.md#owner-pull-requests)
-  found 109 of 117 guide copies current on Forgejo `main`. Two of the four
-  open component PRs supply the eight missing copies. Ten member callers
-  still use older compatible releases and five members lack a caller.
+  [27 December review](rollouts/policy_review_17_20261227.md) found 13 of 27
+  repositories current on Forgejo `main`, including DepDigest. Eight caller
+  PRs await review. TopoMT has a patch pending its full pre-PR tests.
+  Five members lack callers. BindingMT and MembraneMT have current callers
+  with badge findings. Of 117 guide copies, 109 match on `main`. The
+  [admission PRs](rollouts/component_admissions_20261227.md#owner-pull-requests)
+  for T-Ruxy and Metabasis supply the eight missing copies.
 - The [generated dependency view](component_dependencies.md) includes the
   [manifest corrections](dependency_graph_policy.md#maintenance-and-conformance)
   for OpenCASTp, AlloMT, LandscapeMT, ViableMT and MembraneMT. Repeat the

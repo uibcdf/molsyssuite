@@ -305,3 +305,13 @@ TopoMT #202 and #203 track these failures. The source inventory mismatch and
 both test files are already present on the PR base. TopoMT #200 continues caller
 adoption. Central #201 stays partial while member default branches and
 separately applicable checks await receiving.
+
+## Forgejo review on 27 December 2026
+
+[MolSysSuite #17](https://git.uibcdf.org/MolI/MolSysSuite/issues/17) continues
+the original #201. The [review](../rollouts/policy_review_17_20261227.md)
+links the 26 member owners, the central check, eight caller PRs, a separate
+README correction and TopoMT's patch. DepDigest published its own change.
+The strict policy check still fails for nine older callers and five missing
+callers. No policy exception applies. Recheck the published branches and
+their required owner gates before counting further adoption.
