@@ -12,7 +12,7 @@ tooling or coordination. Each entry has one central issue.
 - [`migrate_remaining_python_components_to_3_14.md`](migrate_remaining_python_components_to_3_14.md) — [#51](https://github.com/uibcdf/molsyssuite/issues/51) — Migrate the six remaining Python components to 3.14 *(inspected)*
 - [`observe_official_pyside6_qt_migration_before_retiring_uibcdf_forks.md`](observe_official_pyside6_qt_migration_before_retiring_uibcdf_forks.md) — [#57](https://github.com/uibcdf/molsyssuite/issues/57) — Observe official PySide6/Qt adoption before considering retirement of the UIBCDF forks. *(measured)*
 
-### Partially resolved (26)
+### Partially resolved (27)
 
 - [`admit_membranemt_forgejo.md`](admit_membranemt_forgejo.md) — [#135](https://git.uibcdf.org/MolI/MolSysSuite/issues/135) — Qualify the Forgejo admission check for MembraneMT and account for pending hosted badges. *(measured)*
 - [`admit_molsyssketcher_typescript.md`](admit_molsyssketcher_typescript.md) — [#199](https://github.com/uibcdf/molsyssuite/issues/199) — Admit MolSysSketcher with a consumed TypeScript profile and generic resource contract. *(measured)*
@@ -29,7 +29,8 @@ tooling or coordination. Each entry has one central issue.
 - [`coordinate_native_interface_characterization.md`](coordinate_native_interface_characterization.md) — [#195](https://github.com/uibcdf/molsyssuite/issues/195) — Coordinate finite native interface profiles and owner receiving. *(inspected)*
 - [`coordinate_scoped_diagnostics_receiving.md`](coordinate_scoped_diagnostics_receiving.md) — [#106](https://github.com/uibcdf/molsyssuite/issues/106) — Coordinate opt-in scoped diagnostic capabilities and separate guide delivery from consumer qualification. *(measured)*
 - [`default_python_314_editable_workspace.md`](default_python_314_editable_workspace.md) — [#82](https://github.com/uibcdf/molsyssuite/issues/82) — Consolidate the named Python 3.14 editable development workspace and honest integration scope. *(measured)*
-- [`depdigest_tracing_guide.md`](depdigest_tracing_guide.md) — [#150](https://git.uibcdf.org/MolI/MolSysSuite/issues/150) — Verify reception of the DepDigest tracing and migration guide on 15 member branches. *(measured)*
+- [`depdigest_source_compatibility.md`](depdigest_source_compatibility.md) — [#152](https://git.uibcdf.org/MolI/MolSysSuite/issues/152) — Check DepDigest audit, installation hints and client isolation across 18 candidate consumers. *(measured)*
+- [`depdigest_tracing_guide.md`](depdigest_tracing_guide.md) — [#150](https://git.uibcdf.org/MolI/MolSysSuite/issues/150) — Verify reception of the DepDigest tracing, migration and client isolation guide on 15 member branches. *(measured)*
 - [`develop_structured_workflow_timeout_evidence_after_gh_run_receptor_1_0.md`](develop_structured_workflow_timeout_evidence_after_gh_run_receptor_1_0.md) — [#25](https://github.com/uibcdf/molsyssuite/issues/25) — Evaluate additional timeout evidence after GH Run Receptor assesses existing diagnosis. *(measured)*
 - [`evidence_based_dependency_bounds.md`](evidence_based_dependency_bounds.md) — [#137](https://github.com/uibcdf/molsyssuite/issues/137) — Prefer justified dependency bounds with separate reproducible and latest-public evidence. *(inspected)*
 - [`qualify_and_simplify_shared_release_pipeline.md`](qualify_and_simplify_shared_release_pipeline.md) — [#92](https://github.com/uibcdf/molsyssuite/issues/92) — Qualify shared release tools independently and reduce manual evidence reconciliation. *(measured)*

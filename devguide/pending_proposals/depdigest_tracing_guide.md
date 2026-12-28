@@ -1,5 +1,5 @@
 ---
-summary: Verify reception of the DepDigest tracing and migration guide on 15 member branches.
+summary: Verify reception of the DepDigest tracing, migration and client isolation guide on 15 member branches.
 issue: https://git.uibcdf.org/MolI/MolSysSuite/issues/150
 status: partial
 opened: 2026-12-27
@@ -14,6 +14,42 @@ supersedes: []
 
 # DepDigest tracing and migration guide
 
+## Client isolation update at 21:19 Mexico City time
+
+The [provider handoff](https://git.uibcdf.org/MolI/MolSysSuite/issues/150#issuecomment-18829)
+replaced `4536f5b` with [321022d](https://git.uibcdf.org/MolI/depdigest/src/commit/321022d8a4cda58418f8c25c03f70e03c34ea14d/standards/DEPDIGEST_GUIDE.md).
+The guide identifies runtime `b27966a` and retains 0.15.2 as the published
+baseline. It explains application control of logging and warnings, deferred
+annotations, passive metadata lookup, diagnostic capture and first reads.
+The [consumer comparison](depdigest_source_compatibility.md) covers runtime
+effects separately.
+
+At 21:19 on 27 December, all 15 [published review commits](../rollouts/depdigest_isolation_150_20261227.json)
+matched the canonical bytes. Ten open PRs and both pre-PR branches received
+one more guide-only commit. Three owners had integrated the previous guide.
+Their follow-ups are [MolSysMT #801](https://git.uibcdf.org/MolI/molsysmt/pulls/801),
+[MolSysViewer #418](https://git.uibcdf.org/MolI/molsysviewer/pulls/418)
+and [BindingMT #125](https://git.uibcdf.org/MolI/bindingmt/pulls/125).
+All 13 PRs remained open. On main, three copies matched `4536f5b`, ten
+matched the earlier `fa2d1af5` digest and two were missing. The
+[0.16.0 advance notice](https://git.uibcdf.org/MolI/MolSysSuite/issues/150#issuecomment-18937)
+requests a pause on further distribution until the provider confirms
+the source and digest.
+
+The same two commands below ran on isolated review checkouts against
+the registry at `3f69f216` and provider at `321022d`. Check mode first
+found 15 differences. After synchronization it passed and all 15 adoption
+rows were current. Each published head and guide digest was verified on
+Forgejo. Instructions and indexes passed at all 15 owners. The reporting
+selection passed 500 tests across 13 members. MolSysMT passed its developer
+guide validator. MolSysSketcher used the index check. Seven temporary
+merge trees passed their index checks, with 18 more reporting tests across
+five trees. BindingMT's example recipe and resource checks passed on the
+checkout and a fresh Git archive. Existing conformance findings stayed
+unchanged. The same host, interpreter and administrative limits below apply.
+
+## Earlier delivery at 20:49 Mexico City time
+
 At 20:49 Mexico City time on 27 December 2026, all 15 proposed copies
 matched the [published guide](https://git.uibcdf.org/MolI/depdigest/src/commit/4536f5b21a1862e5b00db995c06e451c74c2c5d4/standards/DEPDIGEST_GUIDE.md).
 [MolSysMT](https://git.uibcdf.org/MolI/molsysmt/commit/d39313d8516e41d2e7f5225c633f82bd8fab49e1)
@@ -21,7 +57,7 @@ and [MolSysViewer](https://git.uibcdf.org/MolI/molsysviewer/issues/41#issuecomme
 had integrated that revision. The [source inventory](../rollouts/depdigest_tracing_150_20261227.json)
 records each notice, review, proposed commit and observed main commit.
 
-## What changed and why
+### What changed and why
 
 [DepDigest #25](https://git.uibcdf.org/MolI/depdigest/issues/25) corrected
 an expectation that could mislead developers investigating missing dependencies.
@@ -40,7 +76,7 @@ source `69511a4`. Keep the existing package requirements. [MolSysSuite #152](htt
 tracks audit behavior, registry reads and defaults separately. This delivery
 does not qualify those changes for installed consumers or change 0.15.2.
 
-## Owner reviews
+### Owner reviews at 20:49
 
 | Owner issue | Review | File on main at the recorded revision |
 | --- | --- | --- |
@@ -67,7 +103,7 @@ Their follow-ups start from those owners' main branches. The two existing
 onboarding PRs retain their other changes. Every guide update in this
 round touches only `DEPDIGEST_GUIDE.md`.
 
-## Reproduction and evidence
+### Reproduction and evidence
 
 Use isolated sibling checkouts at the [recorded revisions](../rollouts/depdigest_tracing_150_20261227.json)
 and the central registry at `df34b21`. Run the following twice, first with
@@ -101,8 +137,8 @@ containment was claimed. Full suites require an operator-confirmed
 
 ## Acceptance and follow-up
 
-- [x] Notify every registered owner and verify the published revision
-  against all proposed copies.
+- [x] Notify every registered owner and verify all proposed copies through
+  `321022d`. Preserve separate receipts for each delivery.
 - [ ] PyUnitWizard and TopoMT owners should recheck the base and record
   `pytest tests/` in the linked threads before opening PRs.
 - [ ] Record each owner's integration commit and recheck fresh main

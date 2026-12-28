@@ -65,12 +65,17 @@ is unchanged.
   [ModelMT #4](https://git.uibcdf.org/MolI/modelmt/pulls/4),
   [Metabasis #2](https://git.uibcdf.org/MolI/metabasis/pulls/2) and
   [T-Ruxy #18](https://git.uibcdf.org/MolI/truxy/pulls/18) supply the missing
-  files. The [later DepDigest review](pending_proposals/depdigest_tracing_guide.md)
-  verified all 15 proposals against `4536f5b`. At 20:49 CDMX, MolSysMT and
-  MolSysViewer had integrated that revision. Eleven PRs awaited review
-  and two branches awaited full pre-PR tests. Track integrations in
-  [#150](https://git.uibcdf.org/MolI/MolSysSuite/issues/150) and unreleased
-  runtime compatibility in [#152](https://git.uibcdf.org/MolI/MolSysSuite/issues/152).
+  files. The [DepDigest review](pending_proposals/depdigest_tracing_guide.md)
+  verified [15 proposed copies](rollouts/depdigest_isolation_150_20261227.json)
+  against `321022d` at 21:19 CDMX. Thirteen PRs awaited review. PyUnitWizard
+  and TopoMT awaited full pre-PR tests. Only MolSysMT, MolSysViewer and
+  BindingMT had integrated the preceding revision `4536f5b`. Track receiving
+  and the provider's next source identity in
+  [#150](https://git.uibcdf.org/MolI/MolSysSuite/issues/150).
+- The [DepDigest compatibility review](pending_proposals/depdigest_source_compatibility.md)
+  covers 18 candidates. Three owner PRs correct 13 installation suggestions.
+  Keep the 0.15.2 baseline while [#152](https://git.uibcdf.org/MolI/MolSysSuite/issues/152)
+  tracks owner checks on the development source.
 - The [generated dependency view](component_dependencies.md) includes the
   [manifest corrections](dependency_graph_policy.md#maintenance-and-conformance)
   for OpenCASTp, AlloMT, LandscapeMT, ViableMT and MembraneMT. Repeat the

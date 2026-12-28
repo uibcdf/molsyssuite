@@ -1,0 +1,170 @@
+---
+summary: Check DepDigest audit, installation hints and client isolation across 18 candidate consumers.
+issue: https://git.uibcdf.org/MolI/MolSysSuite/issues/152
+status: partial
+opened: 2026-12-27
+closed:
+verification: measured
+area: [governance, compatibility, dependencies]
+guard:
+normative: devguide/cross_component_feedback.md
+blocked_by: [https://git.uibcdf.org/MolI/elastnetmt/issues/18, https://git.uibcdf.org/MolI/landscapemt/issues/5, https://git.uibcdf.org/MolI/metabasis/issues/3]
+supersedes: []
+---
+
+# DepDigest compatibility at consumer boundaries
+
+On 27 December 2026 the [first](https://git.uibcdf.org/MolI/MolSysSuite/issues/152#issuecomment-18352)
+and [second](https://git.uibcdf.org/MolI/MolSysSuite/issues/152#issuecomment-18825)
+provider handoffs prompted a source comparison against tag 0.15.2. Keep
+the published baseline and current requirements while the three installation
+fixes and owner checks below remain open. [DepDigest #43](https://git.uibcdf.org/MolI/depdigest/issues/43)
+tracks the proposed 0.16.0 source identity separately.
+
+## Which consumers need review
+
+The [source inventory](../rollouts/depdigest_compatibility_152_20261227.json)
+pins the provider and 25 other members. The [dependency graph](../component_dependencies.md)
+names 16 runtime consumers. Thirteen also belong to the 15 registered
+[guide routes](../rollouts/depdigest_isolation_150_20261227.json).
+
+- [LandscapeMT](https://git.uibcdf.org/MolI/landscapemt/issues/5#issuecomment-18897),
+  [MembraneMT](https://git.uibcdf.org/MolI/membranemt/issues/1#issuecomment-18893)
+  and [ViableMT](https://git.uibcdf.org/MolI/viablemt/issues/1#issuecomment-18895)
+  received runtime notices outside the guide distribution. MembraneMT
+  probes `ackredit` directly. ViableMT's seven entries agreed across sources.
+- AlloMT and MolSysSketcher receive the guide without a declared Python
+  runtime edge. We found three desktop and adapter inventories in
+  MolSysSketcher and no direct DepDigest import in AlloMT.
+
+The search covered Python imports, registry constructors and bases, and
+literal `dep_digest` conditions outside tests, docs, examples, benchmarks
+and devguide. None of the 35 MolSysMT or seven TopoMT conditional functions
+had positional-only parameters. Only MolSysMT directly subclassed
+`DeclaredRegistry`. No direct `LazyRegistry` call or base was found.
+Aliases, generated callers and external scripts can escape these checks.
+
+## What changed in the audit
+
+From each recorded repository root, use the directory containing each
+`_depdigest.py` as `root` and join its sorted soft Python import names
+with commas as `names`. The inventory records all 104 selectors in 17
+scopes, including repeated names. Use the matching source on `PYTHONPATH`.
+
+```bash
+python -B -m depdigest audit --src-root "$root" --soft-deps "$names" --json
+```
+
+The comparison called `depdigest.cli.main` with these arguments. Completed
+scans retained the four JSON fields and exit 0 or 1. An absent root returned
+an empty success on 0.15.2 and exit 2 with no JSON on both development
+sources, even with `--allow-violations`. Handle incomplete scans before
+parsing output. A search for the audit command, `--soft-deps`, CLI and AST
+imports in Python, shell, build, configuration and JS/TS files found only
+a [historical BindingMT control](https://git.uibcdf.org/MolI/bindingmt/src/commit/de4d6cd751b24158930fdc6e73f2ca3a523bb98a/devguide/validation/data/depdigest47_receiving_2026-11-04/control.py).
+
+| Audit | 0.15.2 | 4536f5b | 321022d |
+| --- | ---: | ---: | ---: |
+| PyUnitWizard, 14 literal names | 9 | 11 | 11 |
+| PyUnitWizard, six documented roots | 11 | 11 | 11 |
+| Either selection with the six owner exceptions | 0 | 0 | 0 |
+| MolSysMT, raw / scoped | 5 / 0 | 5 / 0 | 5 / 0 |
+| BindingMT viewer add-on, raw / scoped | 1 / 0 | 1 / 0 | 1 / 0 |
+
+Only PyUnitWizard gained raw findings. The imports at
+`forms/api_openmm_unit.py:7` and `forms/api_astropy_unit.py:12` are already
+inside the [six exact file exceptions](https://git.uibcdf.org/MolI/pyunitwizard/src/commit/e26492d6eace02d64307b99e214d533be41fffe6/docs/content/developer/implementation-patterns.md#optional-import-audit-boundary)
+reviewed in [PyUnitWizard #34](https://git.uibcdf.org/MolI/pyunitwizard/issues/34).
+Expanding every dotted key to its import root also gave zero scoped
+findings. Keep the existing exceptions. For MolSysMT the comparison used
+`--exempt-file molsysmt/_depdigest.py` and separate `--exempt-dir` values
+under `molsysmt` for `data/_make`, `docs/generate_static_views`, `attic` and
+`tests`. Its own `python -B devtools/scripts/validate_dependencies.py`
+passed. The add-on check used only `molsysviewer_bindingmt/panels/_base.py`
+as a file exception. Other raw counts stayed unchanged and remain visible
+in the inventory. These comparisons grant no new exemptions.
+
+## Installation advice and owner fixes
+
+For 19 mappings in 16 repositories, compare `get_info` in dictionary, JSON
+and table formats with all probes present and all absent. Read literal
+`LIBRARIES` assignments with `ast.literal_eval`. For Metabasis evaluate the
+reviewed standalone mapping comprehension with `runpy.run_path`. Register
+each mapping with `temporary_package_config("fixture", DepConfig(libraries=mapping))`.
+Patch `depdigest.core.checker._is_available` on the first two sources and
+`_is_discoverable` on 321022d. Check every installed flag and JSON round trip.
+
+Of 184 entries, only five Metabasis entries changed their output. Omitting
+`pypi` inferred a pip name on 0.15.2 and suppressed that route on the later
+sources. A separate defect affected **13 Conda commands on all three
+sources**. The mappings used the function argument `conda_channel` where
+`LIBRARIES` expects `channel`. Four other entries happened to match the
+default channel.
+
+| Owner finding | Proposed correction |
+| --- | --- |
+| [ElastNetMT #18](https://git.uibcdf.org/MolI/elastnetmt/issues/18) | [PR #19](https://git.uibcdf.org/MolI/elastnetmt/pulls/19) restores UIBCDF for Ackredit and Bioconda for Cooler. |
+| [LandscapeMT #5](https://git.uibcdf.org/MolI/landscapemt/issues/5) | [PR #6](https://git.uibcdf.org/MolI/landscapemt/pulls/6) restores six UIBCDF routes. |
+| [Metabasis #3](https://git.uibcdf.org/MolI/metabasis/issues/3) | [PR #4](https://git.uibcdf.org/MolI/metabasis/pulls/4) restores five UIBCDF routes and sets `pypi` to `None` for those imports. |
+
+Each regression failed on the original mapping with 0.15.2 and 4536f5b.
+All nine runs against the corrected mappings passed across the three
+sources. The six format and availability combinations agreed after each
+fix. No suggested install command ran. For the Python checks only, the
+unbuilt LandscapeMT extension exposed an empty integrator tuple and the
+Metabasis stub rejected any `CountGraph` construction. The committed tests
+use the normal package APIs. Repeat them with native builds before acceptance.
+
+## Client isolation and registry behavior
+
+In fresh Python 3.14 processes, compare root log handlers and
+`warnings.showwarning` across import. Wrap a function with a side effect
+in a deferred annotation and a nonmatching `when` condition. Both earlier
+sources changed the hooks and evaluated the annotation once. At 321022d
+the hooks stayed intact and the annotation remained deferred.
+
+For the seven dotted declarations in MolSysMT and PyUnitWizard, put
+temporary packages first on the import path with a marker in each parent
+initializer and empty child modules. Without mocked availability, all
+seven entries were visible. On the earlier sources `get_info` initialized
+all four parents. On 321022d it initialized none. Following with explicit
+`check_dependency` calls initialized all four. Dynamic search paths and
+real engine execution still need owner checks.
+
+For MolSysMT at `0df47e27`, use its form manifests and force
+`depdigest.core.registry.import_module` to raise the same controlled
+`ImportError` for `molsysmt.form.file_pdb_gz`. Two calls to
+`catalogue.module_of("file:pdb.gz")` made one load attempt. Each preserved
+`MolecularSystemVerificationError → KeyError → ImportError` and the original
+cause object. An absent name returned `None`. A retry with a stand-in module
+loaded once and subsequent lookup reused it. A weak reference to the first
+caller's local marker survived garbage collection only on 0.15.2. Both
+development sources detached the traceback and retained a location note.
+[MolSysSuite #12](https://git.uibcdf.org/MolI/MolSysSuite/issues/12) tracks
+real conversions separately.
+
+## Provenance and remaining work
+
+Ixtlilton, Linux x86-64, `MolI_dev@3.14`, Python 3.14.10. Use fresh
+interpreters with the pinned provider and SMonitor `dd332330` ahead of
+installed packages. The [inventory](../rollouts/depdigest_compatibility_152_20261227.json)
+lists commands, dependency versions, revisions and test selectors.
+The 321022d provider selection passed 129 tests, including capture policy
+and concurrent reads. In PyUnitWizard, four backend tests initially
+failed on each of the first two sources because unyt, Astropy, Physipy and
+Quantities were missing. Adding eight wheels on a temporary import path
+gave 12 passes on each of the three sources. The shared environment stayed
+unchanged.
+
+Checks ran serially with native thread limits. Peak demand was unmeasured.
+No systemd containment or full-suite turn was claimed. These results cover
+source behavior only. Full suites require a confirmed [site turn](https://git.uibcdf.org/MolI/MolI-Infraestructura/src/commit/1abd05f015bb1a6be9a2b837041c2fa8d69b84e8/operations/ixtlilton-local-ci.md#interim-manual-work-on-ixtlilton).
+
+- [x] Compare the three sources and notify all 18 candidates using the
+  [cross-component protocol](../cross_component_feedback.md).
+- [ ] Record the three owner decisions and native checks where applicable.
+- [ ] Obtain owner results or explicit deferrals for application capture,
+  guarded engine paths and initializer dependencies across threads.
+  Reconcile those results with the candidate identity before closing
+  [#152](https://git.uibcdf.org/MolI/MolSysSuite/issues/152). Guide reception,
+  installed packages and scientific acceptance have separate owners.

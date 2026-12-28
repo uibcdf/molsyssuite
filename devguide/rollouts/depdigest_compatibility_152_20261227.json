@@ -1,0 +1,820 @@
+{
+  "issue": "https://git.uibcdf.org/MolI/MolSysSuite/issues/152",
+  "checked_on": "2026-12-27",
+  "registry_commit": "3f69f216266ded79372a3f42edf3a49d40f6a62f",
+  "guide_delivery": "depdigest_isolation_150_20261227.json",
+  "provider_sources": [
+    {
+      "version": "0.15.2",
+      "tag_object": "af50c9ab32ec81c4df45cc33ac3aa23aef645826",
+      "commit": "028f8dd8fdcdbaae4d52897deabb690383379195"
+    },
+    {
+      "commit": "4536f5b21a1862e5b00db995c06e451c74c2c5d4",
+      "runtime": "69511a4826f538361eb61f30e5fd752e6c1b27e1",
+      "notice": "https://git.uibcdf.org/MolI/MolSysSuite/issues/152#issuecomment-18352"
+    },
+    {
+      "commit": "321022d8a4cda58418f8c25c03f70e03c34ea14d",
+      "runtime": "b27966a1eca6476d8b84d750f5dc0dac1eccf625",
+      "notice": "https://git.uibcdf.org/MolI/MolSysSuite/issues/152#issuecomment-18825"
+    }
+  ],
+  "comparison_order": [
+    "0.15.2",
+    "4536f5b",
+    "321022d"
+  ],
+  "method": "All consumer revisions are fixed for the source comparison. Guide delivery uses newer main and review revisions. Raw audit counts and other ordered results follow comparison_order.",
+  "environment": {
+    "os": "Linux x86_64",
+    "python": "3.14.10",
+    "environment": "MolI_dev@3.14",
+    "numpy": "2.5.5",
+    "pint": "0.25.3",
+    "pytest_receptor": "1.2.3+6.g4687c72",
+    "smonitor": "dd332330035600f9b8d050a2966bf4ba52dc4d5f",
+    "temporary_python_packages": [
+      "astropy-8.0.3",
+      "astropy-iers-data-0.2026.12.28.0.32.20",
+      "mpmath-1.4.1",
+      "physipy-0.2.8",
+      "pyerfa-2.0.1.5",
+      "quantities-0.17.0",
+      "sympy-1.14.0",
+      "unyt-3.2.0"
+    ]
+  },
+  "consumers": [
+    {
+      "repository": "MolI/smonitor",
+      "commit": "dd332330035600f9b8d050a2966bf4ba52dc4d5f",
+      "runtime": false,
+      "guide": false,
+      "python_files": 164,
+      "direct_import_files": 0
+    },
+    {
+      "repository": "MolI/argdigest",
+      "commit": "7704029e03c4fd4ac46c22164f6b6ea6f35b0314",
+      "runtime": true,
+      "guide": true,
+      "python_files": 153,
+      "direct_import_files": 3
+    },
+    {
+      "repository": "MolI/pyunitwizard",
+      "commit": "e26492d6eace02d64307b99e214d533be41fffe6",
+      "runtime": true,
+      "guide": true,
+      "python_files": 248,
+      "direct_import_files": 10
+    },
+    {
+      "repository": "MolI/molsysmt",
+      "commit": "0df47e2737bf778c60e4269ef03778f889e8fa05",
+      "runtime": true,
+      "guide": true,
+      "python_files": 5230,
+      "direct_import_files": 308,
+      "conditional_decorators": 35,
+      "registries": [
+        "molsysmt/form/_registry.py:8"
+      ]
+    },
+    {
+      "repository": "MolI/molsysviewer",
+      "commit": "e4f2e0e888736ab35b3cf26a2bd6de2821831cf1",
+      "runtime": true,
+      "guide": true,
+      "python_files": 1527,
+      "direct_import_files": 15
+    },
+    {
+      "repository": "MolI/pytest-receptor",
+      "commit": "894c3b65df7f4c9afcc1c720994c5e848da01c3c",
+      "runtime": false,
+      "guide": false,
+      "python_files": 32,
+      "direct_import_files": 0
+    },
+    {
+      "repository": "MolI/gh-run-receptor",
+      "commit": "65805e2e1fe4364e493001abccefa7d5f715d6c6",
+      "runtime": false,
+      "guide": false,
+      "python_files": 115,
+      "direct_import_files": 0
+    },
+    {
+      "repository": "MolI/topomt",
+      "commit": "05884718bf50638c9b7beec072436d599d8e2a48",
+      "runtime": true,
+      "guide": true,
+      "python_files": 1556,
+      "direct_import_files": 13,
+      "conditional_decorators": 7
+    },
+    {
+      "repository": "MolI/pharmacophoremt",
+      "commit": "03e10a923e12e7ea2176bdbfbf4a68f6509700f0",
+      "runtime": true,
+      "guide": true,
+      "python_files": 643,
+      "direct_import_files": 7
+    },
+    {
+      "repository": "MolI/elastnetmt",
+      "commit": "ef376ef07f1d6bdc6edf22191d323d86a8744622",
+      "runtime": true,
+      "guide": true,
+      "python_files": 163,
+      "direct_import_files": 15
+    },
+    {
+      "repository": "MolI/bindingmt",
+      "commit": "de4d6cd751b24158930fdc6e73f2ca3a523bb98a",
+      "runtime": true,
+      "guide": true,
+      "python_files": 502,
+      "direct_import_files": 10,
+      "launchers": [
+        "devguide/validation/data/depdigest47_receiving_2026-11-04/control.py"
+      ]
+    },
+    {
+      "repository": "MolI/ackredit",
+      "commit": "a95a95beece69748e1d5c5d936a7d4e58a1e786a",
+      "runtime": true,
+      "guide": true,
+      "python_files": 203,
+      "direct_import_files": 2
+    },
+    {
+      "repository": "MolI/lindelint",
+      "commit": "150b2a4010bbed6918be96f209c4d90c9dddd1a0",
+      "runtime": true,
+      "guide": true,
+      "python_files": 45,
+      "direct_import_files": 2
+    },
+    {
+      "repository": "MolI/molsys-ai",
+      "commit": "b41e20837c822879d6f549032dac4d59b2315224",
+      "runtime": false,
+      "guide": false,
+      "python_files": 4,
+      "direct_import_files": 0
+    },
+    {
+      "repository": "MolI/opencastp",
+      "commit": "078140c192286741a81726db97151a5cad779c09",
+      "runtime": false,
+      "guide": false,
+      "python_files": 457,
+      "direct_import_files": 0
+    },
+    {
+      "repository": "MolI/peptidemt",
+      "commit": "f2a0d160b8c7d7b42e03df7ce2535a23f46eab28",
+      "runtime": true,
+      "guide": true,
+      "python_files": 130,
+      "direct_import_files": 8
+    },
+    {
+      "repository": "MolI/allomt",
+      "commit": "fc6d661bbab4da1b0466d2355b2226345deab67b",
+      "runtime": false,
+      "guide": true,
+      "python_files": 201,
+      "direct_import_files": 0
+    },
+    {
+      "repository": "MolI/molsyssketcher",
+      "commit": "59e3f5433a06712f20ca1dd7f502da9463807afc",
+      "runtime": false,
+      "guide": true,
+      "python_files": 114,
+      "direct_import_files": 8
+    },
+    {
+      "repository": "MolI/landscapemt",
+      "commit": "3807806f00b53fb2769acdbf1f404b8888c08d15",
+      "runtime": true,
+      "guide": false,
+      "python_files": 24,
+      "direct_import_files": 3,
+      "notice": "https://git.uibcdf.org/MolI/landscapemt/issues/5#issuecomment-18897"
+    },
+    {
+      "repository": "MolI/viablemt",
+      "commit": "2138441eac76d0208d05c05ae90b7e551b7af562",
+      "runtime": true,
+      "guide": false,
+      "python_files": 58,
+      "direct_import_files": 5,
+      "notice": "https://git.uibcdf.org/MolI/viablemt/issues/1#issuecomment-18895"
+    },
+    {
+      "repository": "MolI/membranemt",
+      "commit": "605a7d57c21c101d6b75cb7a422958968699b1ef",
+      "runtime": true,
+      "guide": false,
+      "python_files": 10,
+      "direct_import_files": 1,
+      "notice": "https://git.uibcdf.org/MolI/membranemt/issues/1#issuecomment-18893"
+    },
+    {
+      "repository": "MolI/truxy",
+      "commit": "e10fc89b18635f81235de04196469681db85ae2a",
+      "runtime": false,
+      "guide": false,
+      "python_files": 211,
+      "direct_import_files": 0
+    },
+    {
+      "repository": "MolI/modelmt",
+      "commit": "fba5d9f9b7fffaa0104dc84ae46c681dfdb96f04",
+      "runtime": true,
+      "guide": true,
+      "python_files": 26,
+      "direct_import_files": 2
+    },
+    {
+      "repository": "MolI/metabasis",
+      "commit": "887cfe53baa06b8d127bdf4a4bbaeb79837ad20b",
+      "runtime": true,
+      "guide": true,
+      "python_files": 38,
+      "direct_import_files": 3
+    },
+    {
+      "repository": "MolI/proteinmt",
+      "commit": "0b56c8602e88171e16e6b5d0641393984a907cf4",
+      "runtime": false,
+      "guide": false,
+      "python_files": 2,
+      "direct_import_files": 0
+    }
+  ],
+  "inventories": [
+    {
+      "mapping": "ackredit/ackredit/_depdigest.py",
+      "entries": 1,
+      "formats_match": true,
+      "soft_python_imports": [
+        "duecredit"
+      ],
+      "raw_findings": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mapping": "argdigest/argdigest/_depdigest.py",
+      "entries": 3,
+      "formats_match": true,
+      "soft_python_imports": [
+        "beartype",
+        "pydantic",
+        "pyunitwizard"
+      ],
+      "raw_findings": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mapping": "bindingmt/bindingmt/_depdigest.py",
+      "entries": 14,
+      "formats_match": true,
+      "soft_python_imports": [
+        "ackredit",
+        "molsysviewer",
+        "pandas",
+        "pharmacophoremt",
+        "topomt",
+        "vina"
+      ],
+      "raw_findings": [
+        0,
+        0,
+        0
+      ],
+      "addon_findings": [
+        1,
+        1,
+        1
+      ],
+      "addon_scoped_findings": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mapping": "elastnetmt/elastnetmt/_depdigest.py",
+      "entries": 17,
+      "formats_match": true,
+      "soft_python_imports": [
+        "ackredit",
+        "cooler",
+        "cupy",
+        "lindelint",
+        "membranemt",
+        "mrcfile",
+        "nglview",
+        "numba",
+        "openmm",
+        "pdbfixer",
+        "sklearn"
+      ],
+      "raw_findings": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "mapping": "landscapemt/landscapemt/_depdigest.py",
+      "entries": 10,
+      "formats_match": true,
+      "soft_python_imports": [
+        "ackredit",
+        "molsysmt",
+        "openmm",
+        "pymbar"
+      ],
+      "raw_findings": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mapping": "lindelint/lindelint/_depdigest.py",
+      "entries": 4,
+      "formats_match": true,
+      "soft_python_imports": [
+        "cupy",
+        "numba"
+      ],
+      "raw_findings": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "mapping": "metabasis/metabasis/_depdigest.py",
+      "entries": 9,
+      "formats_match": false,
+      "inferred_pip_suggestions_removed": [
+        "argdigest",
+        "depdigest",
+        "pyunitwizard",
+        "smonitor",
+        "ackredit"
+      ],
+      "soft_python_imports": [
+        "ackredit",
+        "h5py",
+        "hdf5plugin",
+        "networkx"
+      ],
+      "raw_findings": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mapping": "modelmt/modelmt/_depdigest.py",
+      "entries": 1,
+      "formats_match": true,
+      "soft_python_imports": [
+        "molsysmt"
+      ],
+      "raw_findings": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mapping": "molsysmt/molsysmt/_depdigest.py",
+      "entries": 24,
+      "formats_match": true,
+      "soft_python_imports": [
+        "Bio",
+        "MDAnalysis",
+        "ackredit",
+        "boltz.patchr_cli",
+        "cupy",
+        "mdtraj",
+        "openff.interchange",
+        "openff.toolkit",
+        "openff.units",
+        "openmm",
+        "ost",
+        "parmed",
+        "pdbfixer",
+        "promod3",
+        "pytraj",
+        "rdkit",
+        "recorda",
+        "yaml"
+      ],
+      "raw_findings": [
+        5,
+        5,
+        5
+      ],
+      "scoped_findings": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mapping": "molsyssketcher/desktop/molsyssketcher_desktop/_depdigest.py",
+      "entries": 1,
+      "formats_match": true
+    },
+    {
+      "mapping": "molsyssketcher/devtools/molsysmt_adapter/_depdigest.py",
+      "entries": 6,
+      "formats_match": true,
+      "soft_python_imports": [
+        "molsysmt",
+        "molsysviewer"
+      ],
+      "raw_findings": [
+        6,
+        6,
+        6
+      ]
+    },
+    {
+      "mapping": "molsyssketcher/devtools/rdkit_adapter/_depdigest.py",
+      "entries": 4,
+      "formats_match": true,
+      "soft_python_imports": [
+        "rdkit"
+      ],
+      "raw_findings": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "mapping": "molsysviewer/molsysviewer/_depdigest.py",
+      "entries": 12,
+      "formats_match": true,
+      "soft_python_imports": [
+        "PIL",
+        "imageio",
+        "imageio_ffmpeg"
+      ],
+      "raw_findings": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "mapping": "peptidemt/src/peptidemt/_depdigest.py",
+      "entries": 12,
+      "formats_match": true,
+      "soft_python_imports": [
+        "Bio",
+        "ackredit",
+        "gensim",
+        "hydramp_torch",
+        "lightgbm",
+        "macrel",
+        "molsysmt",
+        "numpy",
+        "pandas",
+        "peptides",
+        "scipy",
+        "sklearn"
+      ],
+      "raw_findings": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mapping": "pharmacophoremt/pharmacophoremt/_depdigest.py",
+      "entries": 15,
+      "formats_match": true,
+      "soft_python_imports": [
+        "ackredit",
+        "bindingmt",
+        "molsysviewer"
+      ],
+      "raw_findings": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mapping": "pharmacophoremt/pharmacophoremt_features/_depdigest.py",
+      "entries": 1,
+      "formats_match": true
+    },
+    {
+      "mapping": "pyunitwizard/pyunitwizard/_depdigest.py",
+      "entries": 17,
+      "formats_match": true,
+      "soft_python_imports": [
+        "ackredit",
+        "asdf",
+        "asdf_astropy",
+        "astropy.units",
+        "cf_units",
+        "h5py",
+        "openff.units",
+        "openmm.unit",
+        "physipy",
+        "pyarrow",
+        "quantities",
+        "ucumvert",
+        "unyt",
+        "zarr"
+      ],
+      "raw_findings": [
+        9,
+        11,
+        11
+      ],
+      "additional_findings": [
+        {
+          "file": "pyunitwizard/forms/api_astropy_unit.py",
+          "line": 12,
+          "module": "astropy.units"
+        },
+        {
+          "file": "pyunitwizard/forms/api_openmm_unit.py",
+          "line": 7,
+          "module": "openmm.unit"
+        }
+      ],
+      "documented_findings": [
+        11,
+        11,
+        11
+      ],
+      "documented_scoped_findings": [
+        0,
+        0,
+        0
+      ],
+      "declared_scoped_findings": [
+        0,
+        0,
+        0
+      ],
+      "expanded_scoped_findings": [
+        0,
+        0,
+        0
+      ],
+      "missing_root_exit": [
+        0,
+        2,
+        2
+      ],
+      "missing_allow_exit": [
+        0,
+        2,
+        2
+      ]
+    },
+    {
+      "mapping": "topomt/topomt/_depdigest.py",
+      "entries": 26,
+      "formats_match": true,
+      "soft_python_imports": [
+        "ackredit",
+        "alphaspace2",
+        "biotite",
+        "mdtraj",
+        "networkx",
+        "pocketeer",
+        "povme",
+        "pyKVFinder",
+        "pycasta",
+        "skimage",
+        "sklearn",
+        "trux"
+      ],
+      "raw_findings": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mapping": "viablemt/src/viablemt/_depdigest.py",
+      "entries": 7,
+      "formats_match": true,
+      "soft_python_imports": [
+        "admet_ai",
+        "molsysmt",
+        "packaging",
+        "rdkit",
+        "scipy",
+        "sklearn",
+        "threadpoolctl"
+      ],
+      "raw_findings": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "controlled_registry": {
+    "0.15.2": {
+      "first_caller_retained": true,
+      "load_note": false,
+      "cause_preserved": true,
+      "failed_imports": 1,
+      "retry_imports": 1,
+      "missing_is_none": true
+    },
+    "4536f5b": {
+      "first_caller_retained": false,
+      "load_note": true,
+      "cause_preserved": true,
+      "failed_imports": 1,
+      "retry_imports": 1,
+      "missing_is_none": true
+    },
+    "321022d": {
+      "first_caller_retained": false,
+      "load_note": true,
+      "cause_preserved": true,
+      "failed_imports": 1,
+      "retry_imports": 1,
+      "missing_is_none": true
+    }
+  },
+  "isolated_imports": {
+    "0.15.2": {
+      "root_handlers_changed": true,
+      "warnings_hook_changed": true,
+      "deferred_evaluations": 1,
+      "metadata_parent_imports": [
+        "astropy",
+        "boltz",
+        "openff",
+        "openmm"
+      ],
+      "cumulative_parent_imports_after_guards": [
+        "astropy",
+        "boltz",
+        "openff",
+        "openmm"
+      ]
+    },
+    "4536f5b": {
+      "root_handlers_changed": true,
+      "warnings_hook_changed": true,
+      "deferred_evaluations": 1,
+      "metadata_parent_imports": [
+        "astropy",
+        "boltz",
+        "openff",
+        "openmm"
+      ],
+      "cumulative_parent_imports_after_guards": [
+        "astropy",
+        "boltz",
+        "openff",
+        "openmm"
+      ]
+    },
+    "321022d": {
+      "root_handlers_changed": false,
+      "warnings_hook_changed": false,
+      "deferred_evaluations": 0,
+      "metadata_parent_imports": [],
+      "cumulative_parent_imports_after_guards": [
+        "astropy",
+        "boltz",
+        "openff",
+        "openmm"
+      ]
+    }
+  },
+  "pyunitwizard": {
+    "command": "python -B -m pytest --receptor=llm -p no:cacheprovider -q tests/test_depdigest_contract.py tests/test_lazy_backend_loading.py",
+    "without_optional_wheels": {
+      "0.15.2": {
+        "passed": 8,
+        "failed": 4
+      },
+      "4536f5b": {
+        "passed": 8,
+        "failed": 4
+      }
+    },
+    "with_temporary_wheels": [
+      12,
+      12,
+      12
+    ]
+  },
+  "provider_selection": {
+    "commit": "321022d8a4cda58418f8c25c03f70e03c34ea14d",
+    "passed": 129,
+    "command": "python -B -m pytest --receptor=llm -p no:cacheprovider -q tests/test_smonitor_guide.py tests/test_import_cost.py tests/test_decorator_cache_contract.py tests/test_optional_engines.py tests/test_declared_registry.py tests/test_concurrent_first_load.py"
+  },
+  "owner_reviews": [
+    {
+      "issue": "https://git.uibcdf.org/MolI/elastnetmt/issues/18",
+      "review": "https://git.uibcdf.org/MolI/elastnetmt/pulls/19",
+      "proposed_commit": "990397fd80e5c2d201198ec010d35a8c8176024d",
+      "regression": "tests/test_dependency_hints.py",
+      "base": "ef376ef07f1d6bdc6edf22191d323d86a8744622",
+      "corrected_channels": {
+        "ackredit": "uibcdf",
+        "cooler": "bioconda"
+      },
+      "regression_before": [
+        "failed",
+        "failed",
+        "unmeasured"
+      ],
+      "regression_after": [
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "corrected_formats_match": true,
+      "native_stub": false
+    },
+    {
+      "issue": "https://git.uibcdf.org/MolI/landscapemt/issues/5",
+      "review": "https://git.uibcdf.org/MolI/landscapemt/pulls/6",
+      "proposed_commit": "e7139730c03a1c4512e0a432a41434d75bfbd77b",
+      "regression": "tests/test_molsyssuite_integrations.py::test_depdigest_installation_channels",
+      "base": "3807806f00b53fb2769acdbf1f404b8888c08d15",
+      "corrected_channels": {
+        "pyunitwizard": "uibcdf",
+        "argdigest": "uibcdf",
+        "smonitor": "uibcdf",
+        "depdigest": "uibcdf",
+        "ackredit": "uibcdf",
+        "molsysmt": "uibcdf"
+      },
+      "regression_before": [
+        "failed",
+        "failed",
+        "unmeasured"
+      ],
+      "regression_after": [
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "corrected_formats_match": true,
+      "native_stub": true
+    },
+    {
+      "issue": "https://git.uibcdf.org/MolI/metabasis/issues/3",
+      "review": "https://git.uibcdf.org/MolI/metabasis/pulls/4",
+      "proposed_commit": "ff1a15e694dcc131508210e556a6efa462b24bfb",
+      "regression": "tests/test_support.py::test_suite_dependencies_advertise_only_the_uibcdf_channel",
+      "base": "887cfe53baa06b8d127bdf4a4bbaeb79837ad20b",
+      "corrected_channels": {
+        "argdigest": "uibcdf",
+        "depdigest": "uibcdf",
+        "pyunitwizard": "uibcdf",
+        "smonitor": "uibcdf",
+        "ackredit": "uibcdf"
+      },
+      "regression_before": [
+        "failed",
+        "failed",
+        "unmeasured"
+      ],
+      "regression_after": [
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "corrected_formats_match": true,
+      "native_stub": true
+    }
+  ]
+}
