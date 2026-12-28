@@ -27,9 +27,11 @@ the installed import check in both CI jobs. Existing layouts remain supported.
 The [December decisions](rollouts/component_admissions_20261227.md) add
 ProteinMT, ModelMT and Metabasis as primary scientific components and T-Ruxy
 as an auxiliary support library. All four are active and incubating. Of the
-24 Python members, 22 have static manifests. Review [ModelMT](https://git.uibcdf.org/MolI/modelmt/issues/1)
-and [ProteinMT](https://git.uibcdf.org/MolI/proteinmt/issues/1) when their first
-manifests land or by 2027-01-31. The Python transition roster is unchanged.
+24 Python members, 23 have static manifests. The [first ModelMT manifest](rollouts/component_admissions_20261227.md#first-modelmt-manifest)
+adds four required providers, a test dependency and an optional MolSysMT
+integration. Review [ProteinMT](https://git.uibcdf.org/MolI/proteinmt/issues/1)
+when its first manifest lands or by 2027-01-31. The Python transition roster
+is unchanged.
 
 ### Consumer decisions
 
@@ -51,13 +53,18 @@ manifests land or by 2027-01-31. The Python transition roster is unchanged.
   in effect. The [production recipe](production_environment_profiles.md) is a candidate.
 - [Policy adoption](https://git.uibcdf.org/MolI/MolSysSuite/issues/17) tracks
   each owner's caller and validation separately from guide delivery. The
-  [27 December review](rollouts/policy_review_17_20261227.md) found 13 of 27
-  repositories current on Forgejo `main`, including DepDigest. Eight caller
-  PRs await review. TopoMT has a patch pending its full pre-PR tests.
-  Five members lack callers. BindingMT and MembraneMT have current callers
-  with badge findings. Of 117 guide copies, 109 match on `main`. The
-  [admission PRs](rollouts/component_admissions_20261227.md#owner-pull-requests)
-  for T-Ruxy and Metabasis supply the eight missing copies.
+  [review](rollouts/policy_review_17_20261227.md) and [ModelMT update](rollouts/modelmt_manifest_146_20261227.json)
+  put 14 of 27 repositories on the current policy. Eight caller PRs await
+  review. TopoMT has a patch pending its full pre-PR tests. LandscapeMT,
+  Metabasis, ProteinMT and T-Ruxy lack callers. BindingMT, MembraneMT and
+  ModelMT have current callers with badge findings.
+- The guide inventory now has 122 copies. On the recorded main revisions,
+  96 match, 13 lack files and 13 retain the prior DepDigest guide.
+  [ModelMT #4](https://git.uibcdf.org/MolI/modelmt/pulls/4),
+  [Metabasis #2](https://git.uibcdf.org/MolI/metabasis/pulls/2) and
+  [T-Ruxy #18](https://git.uibcdf.org/MolI/truxy/pulls/18) supply the missing
+  files. [MolSysSuite #150](https://git.uibcdf.org/MolI/MolSysSuite/issues/150)
+  tracks distribution of the corrected DepDigest guide.
 - The [generated dependency view](component_dependencies.md) includes the
   [manifest corrections](dependency_graph_policy.md#maintenance-and-conformance)
   for OpenCASTp, AlloMT, LandscapeMT, ViableMT and MembraneMT. Repeat the

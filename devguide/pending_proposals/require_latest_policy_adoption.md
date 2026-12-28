@@ -315,3 +315,8 @@ README correction and TopoMT's patch. DepDigest published its own change.
 The strict policy check still fails for nine older callers and five missing
 callers. No policy exception applies. Recheck the published branches and
 their required owner gates before counting further adoption.
+
+Later that day [ModelMT published its caller](../rollouts/component_admissions_20261227.md#first-modelmt-manifest).
+The updated main inventory has 14 current repositories, nine older releases
+and four missing callers. [MolSysSuite #150](https://git.uibcdf.org/MolI/MolSysSuite/issues/150)
+tracks the concurrent DepDigest guide correction separately.

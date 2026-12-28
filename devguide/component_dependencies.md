@@ -69,6 +69,10 @@ flowchart TD
   n10 --> n4
   n10 --> n21
   n10 --> n22
+  n11 --> n2
+  n11 --> n4
+  n11 --> n21
+  n11 --> n22
   n13 --> n2
   n13 --> n4
   n13 --> n15
@@ -109,11 +113,11 @@ internal topological order. Layers do not authorize releases or replace #27.
 
 | Layer | Components / coordinated units |
 | --- | --- |
-| 1 | allomt; gh-run-receptor; modelmt; molsys-ai; molsyssketcher; proteinmt; pytest-receptor; smonitor; truxy |
+| 1 | allomt; gh-run-receptor; molsys-ai; molsyssketcher; proteinmt; pytest-receptor; smonitor; truxy |
 | 2 | depdigest |
 | 3 | argdigest; peptidemt |
 | 4 | ackredit; pyunitwizard |
-| 5 | landscapemt; lindelint; metabasis; [molsysmt, molsysviewer]; opencastp; viablemt |
+| 5 | landscapemt; lindelint; metabasis; modelmt; [molsysmt, molsysviewer]; opencastp; viablemt |
 | 6 | bindingmt; elastnetmt; membranemt; pharmacophoremt; topomt |
 
 Runtime cycles: molsysmt, molsysviewer.
@@ -153,6 +157,9 @@ Runtime cycles: molsysmt, molsysviewer.
 | membranemt | runtime | argdigest, depdigest, molsysmt, smonitor |
 | membranemt | test-tooling | pytest-receptor (extras: test) |
 | metabasis | runtime | ackredit (optional: attribution), argdigest, depdigest, pyunitwizard, smonitor |
+| modelmt | runtime | argdigest, depdigest, pyunitwizard, smonitor |
+| modelmt | runtime-integration | molsysmt (optional source route) |
+| modelmt | test-tooling | pytest-receptor (extras: test) |
 | molsysmt | ci-tooling | gh-run-receptor |
 | molsysmt | documentation-tooling | argdigest, depdigest, pyunitwizard, smonitor |
 | molsysmt | runtime | argdigest, depdigest, molsysviewer, pyunitwizard, smonitor |
@@ -192,7 +199,6 @@ Runtime cycles: molsysmt, molsysviewer.
 
 Review these members before using graph layers for installations.
 
-- `uibcdf/modelmt` (missing manifest only) through 2027-01-31. ModelMT maintainers track removal in https://git.uibcdf.org/MolI/modelmt/issues/1.
 - `uibcdf/proteinmt` (missing manifest only) through 2027-01-31. ProteinMT maintainers track removal in https://git.uibcdf.org/MolI/proteinmt/issues/1.
 
 Only observed direct relationships are recorded. A runtime integration records

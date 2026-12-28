@@ -576,6 +576,7 @@ consumers = [
   "uibcdf/allomt",
   "uibcdf/molsyssketcher",
   "uibcdf/metabasis",
+  "uibcdf/modelmt",
 ]
 
 [[guides]]
@@ -597,6 +598,7 @@ consumers = [
   "uibcdf/allomt",
   "uibcdf/molsyssketcher",
   "uibcdf/metabasis",
+  "uibcdf/modelmt",
 ]
 
 [[guides]]
@@ -614,6 +616,7 @@ consumers = [
   "uibcdf/allomt",
   "uibcdf/molsyssketcher",
   "uibcdf/metabasis",
+  "uibcdf/modelmt",
 ]
 
 [[guides]]
@@ -632,6 +635,7 @@ consumers = [
   "uibcdf/allomt",
   "uibcdf/molsyssketcher",
   "uibcdf/metabasis",
+  "uibcdf/modelmt",
 ]
 
 [[guides]]
@@ -694,6 +698,7 @@ consumers = [
   "uibcdf/allomt",
   "uibcdf/molsyssketcher",
   "uibcdf/truxy",
+  "uibcdf/modelmt",
 ]
 
 [[members]]
@@ -1405,6 +1410,12 @@ edges = [
   { consumer = "membranemt", provider = "pytest-receptor", kind = "test-tooling", optional = true, evidence = ["uibcdf/membranemt@605a7d57c21c101d6b75cb7a422958968699b1ef:pyproject.toml"], extras = ["test"] },
   { consumer = "topomt", provider = "truxy", kind = "runtime-integration", optional = true, evidence = ["uibcdf/topomt@ab842a542b22ce30c2c5b5aa31b9092a81818179:topomt/_depdigest.py", "uibcdf/topomt@ab842a542b22ce30c2c5b5aa31b9092a81818179:topomt/dfnd/config.py", "uibcdf/topomt@ab842a542b22ce30c2c5b5aa31b9092a81818179:topomt/dfnd/graph.py", "uibcdf/topomt@ab842a542b22ce30c2c5b5aa31b9092a81818179:topomt/dfnd/_trux.py", "uibcdf/truxy@e10fc89b18635f81235de04196469681db85ae2a:python/truxy/__init__.py"] },
   { consumer = "truxy", provider = "pytest-receptor", kind = "test-tooling", optional = true, evidence = ["uibcdf/truxy@e10fc89b18635f81235de04196469681db85ae2a:pyproject.toml"], extras = ["test"] },
+  { consumer = "modelmt", provider = "argdigest", kind = "runtime", optional = false, evidence = ["uibcdf/modelmt@c36182dd374ee4353d26036626a65c54f2190d43:pyproject.toml"] },
+  { consumer = "modelmt", provider = "depdigest", kind = "runtime", optional = false, evidence = ["uibcdf/modelmt@c36182dd374ee4353d26036626a65c54f2190d43:pyproject.toml"] },
+  { consumer = "modelmt", provider = "pyunitwizard", kind = "runtime", optional = false, evidence = ["uibcdf/modelmt@c36182dd374ee4353d26036626a65c54f2190d43:pyproject.toml"] },
+  { consumer = "modelmt", provider = "smonitor", kind = "runtime", optional = false, evidence = ["uibcdf/modelmt@c36182dd374ee4353d26036626a65c54f2190d43:pyproject.toml"] },
+  { consumer = "modelmt", provider = "pytest-receptor", kind = "test-tooling", optional = true, evidence = ["uibcdf/modelmt@c36182dd374ee4353d26036626a65c54f2190d43:pyproject.toml", "uibcdf/modelmt@c36182dd374ee4353d26036626a65c54f2190d43:devtools/conda-envs/test_env.yaml"], extras = ["test"] },
+  { consumer = "modelmt", provider = "molsysmt", kind = "runtime-integration", optional = true, evidence = ["uibcdf/modelmt@c36182dd374ee4353d26036626a65c54f2190d43:modelmt/_depdigest.py", "uibcdf/modelmt@c36182dd374ee4353d26036626a65c54f2190d43:modelmt/experimental/prediction.py", "uibcdf/modelmt@c36182dd374ee4353d26036626a65c54f2190d43:modelmt/experimental/assessment.py", "uibcdf/molsysmt@942c8483cfcd63ad5dc864c6caf76323359f27c1:molsysmt/build/load_structure_prediction.py", "uibcdf/molsysmt@942c8483cfcd63ad5dc864c6caf76323359f27c1:molsysmt/structure/get_distances.py"] },
   { consumer = "metabasis", provider = "ackredit", kind = "runtime", optional = true, evidence = ["uibcdf/metabasis@887cfe53baa06b8d127bdf4a4bbaeb79837ad20b:pyproject.toml"], extras = ["attribution"] },
   { consumer = "metabasis", provider = "argdigest", kind = "runtime", optional = false, evidence = ["uibcdf/metabasis@887cfe53baa06b8d127bdf4a4bbaeb79837ad20b:pyproject.toml"] },
   { consumer = "metabasis", provider = "depdigest", kind = "runtime", optional = false, evidence = ["uibcdf/metabasis@887cfe53baa06b8d127bdf4a4bbaeb79837ad20b:pyproject.toml"] },
@@ -1710,7 +1721,7 @@ routine-test-level = "unreviewed"
 platform-claims-reviewed = false
 platform-claims = []
 review-issue = "https://git.uibcdf.org/MolI/modelmt/issues/1"
-evidence = "Documentation and offline examples at 015ea4a9242e400b73d633b535f29cb1e19b6dde. Installed-package and compatibility gates remain pending."
+evidence = "The owner reports source and wheel tests on Linux Python 3.14.10 at c36182dd374ee4353d26036626a65c54f2190d43. Independent dependency resolution and the full Python matrix remain pending."
 
 [[python-distribution-reviews]]
 repository = "uibcdf/modelmt"
@@ -1718,16 +1729,7 @@ state = "pending"
 ci-recipe = "pending"
 publication-access = "unknown"
 review-issue = "https://git.uibcdf.org/MolI/modelmt/issues/1"
-evidence = "Documentation and offline examples at 015ea4a9242e400b73d633b535f29cb1e19b6dde. Package foundation and distribution review are pending."
-
-[[dependency-manifest-exceptions]]
-repository = "uibcdf/modelmt"
-issue = "https://git.uibcdf.org/MolI/modelmt/issues/1"
-owner = "ModelMT maintainers"
-reason = "Documentation and offline evidence at 015ea4a9242e400b73d633b535f29cb1e19b6dde precede the first package manifest."
-missing-only = true
-removal-condition = "Review the first root pyproject.toml, record its direct relationships and remove this exception."
-expires-on = 2027-01-31
+evidence = "The first package manifest is present at c36182dd374ee4353d26036626a65c54f2190d43. Distribution and public availability remain unverified."
 
 # Metabasis admission at https://git.uibcdf.org/MolI/MolSysSuite/issues/148
 

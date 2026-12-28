@@ -151,6 +151,8 @@ class GovernanceTests(unittest.TestCase):
                     )
         for tool in ("ARGDIGEST", "DEPDIGEST", "SMONITOR", "PYUNITWIZARD", "ACKREDIT"):
             self.assertIn("uibcdf/metabasis", guides[f"{tool}_GUIDE.md"])
+        for tool in ("ARGDIGEST", "DEPDIGEST", "SMONITOR", "PYUNITWIZARD"):
+            self.assertIn("uibcdf/modelmt", guides[f"{tool}_GUIDE.md"])
 
     def test_platform_architecture_is_owned_by_moli_not_suite_registry(self):
         data = tomllib.loads((ROOT / "suite.toml").read_text(encoding="utf-8"))
@@ -421,6 +423,7 @@ class GovernanceTests(unittest.TestCase):
                     "uibcdf/allomt",
                     "uibcdf/molsyssketcher",
                     "uibcdf/truxy",
+                    "uibcdf/modelmt",
                 ],
             },
         )

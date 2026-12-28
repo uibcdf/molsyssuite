@@ -262,3 +262,51 @@ table lists further findings from `--published-policy` with admission
 For the two documentation projects, the Python package checks stop at the
 missing manifest. Recheck their remaining requirements when the manifests
 arrive. No requested owner review has been treated as a merge.
+
+## First ModelMT manifest
+
+Later on 27 December, [ModelMT main](https://git.uibcdf.org/MolI/modelmt/src/commit/c36182dd374ee4353d26036626a65c54f2190d43)
+included the reporting commit from PR #3 and the first package manifest.
+Its [source receipt](modelmt_manifest_146_20261227.json) matches the SHA-256
+reported in [MolSysSuite #146](https://git.uibcdf.org/MolI/MolSysSuite/issues/146).
+The manifest first appeared at [`b20bb9f`](https://git.uibcdf.org/MolI/modelmt/src/commit/b20bb9f58626cc5c07db5c20d422f6611d266acb/pyproject.toml).
+The [same file on main](https://git.uibcdf.org/MolI/modelmt/src/commit/c36182dd374ee4353d26036626a65c54f2190d43/pyproject.toml)
+requires ArgDigest, DepDigest, PyUnitWizard and SMonitor. NumPy is external.
+Pytest Receptor is in the test extra and test environment.
+
+ModelMT declares MolSysMT as a [soft dependency](https://git.uibcdf.org/MolI/modelmt/src/commit/c36182dd374ee4353d26036626a65c54f2190d43/modelmt/_depdigest.py).
+Its [reader](https://git.uibcdf.org/MolI/modelmt/src/commit/c36182dd374ee4353d26036626a65c54f2190d43/modelmt/experimental/prediction.py)
+and [assessment](https://git.uibcdf.org/MolI/modelmt/src/commit/c36182dd374ee4353d26036626a65c54f2190d43/modelmt/experimental/assessment.py)
+select public MolSysMT operations on demand. The graph records an optional
+source integration without a package extra. The suite reviewed the declarations
+and call sites. The [owner's Linux checks](https://git.uibcdf.org/MolI/modelmt/issues/1#issuecomment-17949)
+on Python 3.14.10 used a temporary wheel with inherited development
+dependencies. [ModelMT #1](https://git.uibcdf.org/MolI/modelmt/issues/1)
+also records a separate source consumer check. Independent dependency
+resolution, the full Python matrix and installed consumer checks remain open.
+
+The old registry rejected this revision for the missing-only exception,
+four absent runtime edges and the test extra. After the update the member
+audit and the full manifest comparison passed. The 24 Python members have
+23 manifests and one missing-only exception for ProteinMT. The 68 required
+edges retain just the MolSysMT and MolSysViewer cycle.
+
+```bash
+python -B devtools/scripts/dependency_graph.py --check --workspace "$exports" --manifest-member modelmt
+python -B devtools/scripts/dependency_graph.py --check --workspace "$exports"
+python -B devtools/scripts/dependency_graph.py --consumer modelmt --kind all --include-optional --json
+```
+
+ModelMT's policy caller selects `policy-v1.6.0` and admission `20166aa`.
+The published registry check on main and [ModelMT PR #4](https://git.uibcdf.org/MolI/modelmt/pulls/4)
+retains three public evidence findings, `POLICY_BADGE`, `PYTHON_BADGE`
+and `LICENSE_BADGE`. The owner reported [CI waiting](https://git.uibcdf.org/MolI/modelmt/actions/runs/1)
+and a [policy run failure](https://git.uibcdf.org/MolI/modelmt/actions/runs/2)
+without a task diagnostic. The local findings do not establish the hosted
+failure's cause. The PR adds five registered guides and their exact
+Ruff exclusions. All six copies match. The official synchronizer also
+refreshed the [DepDigest correction](https://git.uibcdf.org/MolI/MolSysSuite/issues/150)
+in [Metabasis PR #2](https://git.uibcdf.org/MolI/metabasis/pulls/2). Both
+proposals passed the instruction, manifest, guide, index and reporting
+checks. Ruff passed across ModelMT and on the Metabasis index and reporting
+test. The new PR commits remain subject to owner review.

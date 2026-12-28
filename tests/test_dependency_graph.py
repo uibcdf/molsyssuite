@@ -307,6 +307,34 @@ class DependencyGraphTests(unittest.TestCase):
             entry["missing-only"] = "true"
             self.assertTrue(dependency_graph.validate(self.policy))
 
+    def test_modelmt_separates_runtime_source_and_test_dependencies(self):
+        policy = tomllib.loads((ROOT / "suite.toml").read_text())
+        required = dependency_graph.query(policy, consumers=["modelmt"])
+        self.assertEqual(
+            {e["provider"] for e in required["edges"] if e["consumer"] == "modelmt"},
+            {"argdigest", "depdigest", "pyunitwizard", "smonitor"},
+        )
+        self.assertNotIn("molsysmt", required["members"])
+        self.assertNotIn("pytest-receptor", required["members"])
+        optional = dependency_graph.query(
+            policy, kinds={"runtime-integration", "test-tooling"}, include_optional=True
+        )
+        routes = {
+            (e["kind"], e["provider"]): e
+            for e in optional["edges"]
+            if e["consumer"] == "modelmt"
+        }
+        reader = routes["runtime-integration", "molsysmt"]
+        self.assertTrue(reader["optional"])
+        self.assertNotIn("extras", reader)
+        tests = routes["test-tooling", "pytest-receptor"]
+        self.assertTrue(tests["optional"])
+        self.assertEqual(tests["extras"], ["test"])
+        self.assertNotIn(
+            "uibcdf/modelmt",
+            {e["repository"] for e in policy.get("dependency-manifest-exceptions", [])},
+        )
+
     def test_truxy_is_opt_in_and_metabasis_attribution_remains_optional(self):
         policy = tomllib.loads((ROOT / "suite.toml").read_text())
         required = dependency_graph.query(policy, consumers=["topomt", "metabasis"])

@@ -1,0 +1,117 @@
+{
+  "issue": "https://git.uibcdf.org/MolI/MolSysSuite/issues/146",
+  "date": "2026-12-27",
+  "scope": "Published member branches compared with the registry change in this revision. Only changed main commits are repeated from the previous inventory. Guide proposals are separate from main.",
+  "base_inventory": "policy_review_17_20261227.json",
+  "changed_main_commits": {
+    "MolI/MolSysSuite": "afaa7d540abc26ed132ffc94569cf057ba17be5d",
+    "MolI/depdigest": "1387ecbd1394bcb044cb997e4215786ce79799e2",
+    "MolI/modelmt": "c36182dd374ee4353d26036626a65c54f2190d43",
+    "MolI/molsysmt": "27427fe1f65321e17298e529636a8f025ae2efd1",
+    "MolI/molsyssketcher": "9937c15378b85f1d1d4a55e45758a618a2a66018",
+    "MolI/molsysviewer": "b408d15bab7a367fbffb2184386ff077d1987dd7",
+    "MolI/pharmacophoremt": "1180312fe5ea74f0167e8e070ac6214d61a21eeb"
+  },
+  "modelmt": {
+    "manifest_sha256": "342e9ba0e8a9178b6e9f170eb276b1d4e5f6d79472c9d75708659b211b11c75d",
+    "admission": "20166aa343637df56fb214ebada4d941edb8f626",
+    "policy": "policy-v1.6.0",
+    "workflow_sha256": "2ddb4e6f07a67f5c87c44827e43a86ba0fdd867d842e6e870da283ec87f581c8",
+    "main_and_pr_findings": [
+      "POLICY_BADGE",
+      "PYTHON_BADGE",
+      "LICENSE_BADGE"
+    ]
+  },
+  "manifest_check": {
+    "python_members": 24,
+    "manifests": 23,
+    "missing_only": [
+      "proteinmt"
+    ],
+    "required_edges": 68,
+    "required_cycles": [
+      [
+        "molsysmt",
+        "molsysviewer"
+      ]
+    ]
+  },
+  "main": {
+    "policy": {
+      "compatible": 9,
+      "current": 14,
+      "missing": 4
+    },
+    "guide": {
+      "current": 96,
+      "missing": 13,
+      "stale": 13
+    }
+  },
+  "missing_callers": [
+    "landscapemt",
+    "metabasis",
+    "proteinmt",
+    "truxy"
+  ],
+  "previous_depdigest_copies": [
+    "ackredit",
+    "allomt",
+    "argdigest",
+    "bindingmt",
+    "elastnetmt",
+    "lindelint",
+    "molsysmt",
+    "molsyssketcher",
+    "molsysviewer",
+    "peptidemt",
+    "pharmacophoremt",
+    "pyunitwizard",
+    "topomt"
+  ],
+  "guide_sources": {
+    "MOLSYSSUITE_GUIDE.md": {
+      "owner": "MolI/MolSysSuite",
+      "main_commit": "afaa7d540abc26ed132ffc94569cf057ba17be5d",
+      "sha256": "999e527f1e2014ec74491e3ca4d4ff994ddc0465f93390bfd9e4b3c80efd9abb"
+    },
+    "SMONITOR_GUIDE.md": {
+      "owner": "MolI/smonitor",
+      "main_commit": "dd332330035600f9b8d050a2966bf4ba52dc4d5f",
+      "sha256": "f7e94a70c4f4344f018925587a4dc5f481822ce312c791300927e62dd794576b"
+    },
+    "DEPDIGEST_GUIDE.md": {
+      "owner": "MolI/depdigest",
+      "main_commit": "1387ecbd1394bcb044cb997e4215786ce79799e2",
+      "sha256": "deb65a7d8c2f0e4715f92deebe60ac16e36d322dff51a793e746fca0b2480a2e"
+    },
+    "ARGDIGEST_GUIDE.md": {
+      "owner": "MolI/argdigest",
+      "main_commit": "81f1c55e59a00f5afa3d5469b43cb23fc53833fe",
+      "sha256": "1bb69c596cabd5d504416534ea952bea5fc7f23e74dea118cee47a4d196b965c"
+    },
+    "PYUNITWIZARD_GUIDE.md": {
+      "owner": "MolI/pyunitwizard",
+      "main_commit": "e26492d6eace02d64307b99e214d533be41fffe6",
+      "sha256": "2bebdab26b9f5ac70bafd35bc48522e1a07535953e2a1b8939e0a3feb6d5b860"
+    },
+    "PYTEST_RECEPTOR_GUIDE.md": {
+      "owner": "MolI/pytest-receptor",
+      "main_commit": "894c3b65df7f4c9afcc1c720994c5e848da01c3c",
+      "sha256": "0ef80eac29d785d7431cac942d44eeadc81bf85ce2d9cfe89021c8970e2242f2"
+    }
+  },
+  "guide_proposals": {
+    "metabasis": {
+      "url": "https://git.uibcdf.org/MolI/metabasis/pulls/2",
+      "head": "07ab296083c312e2e7db8f351910f8def66a6873",
+      "matching_copies": 6
+    },
+    "modelmt": {
+      "url": "https://git.uibcdf.org/MolI/modelmt/pulls/4",
+      "head": "46530db1ede8012d8bfe69461495549cd0b9cc21",
+      "matching_copies": 6
+    }
+  }
+}

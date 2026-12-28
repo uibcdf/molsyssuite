@@ -1,5 +1,11 @@
 # Policy adoption on Forgejo, 27 December 2026
 
+The [later ModelMT review](component_admissions_20261227.md#first-modelmt-manifest)
+brings the total to 14 current repositories and four missing callers.
+The [updated inventory](modelmt_manifest_146_20261227.json) also captures
+the new DepDigest source and ModelMT guide registrations. The figures below
+describe the earlier comparison.
+
 [MolSysSuite #17](https://git.uibcdf.org/MolI/MolSysSuite/issues/17) remains
 partial. On the [27 recorded main revisions](policy_review_17_20261227.json),
 central governance and 12 members select `policy-v1.6.0`. Nine members
