@@ -86,10 +86,10 @@ is unchanged.
   DepDigest and SMonitor conditionally. Select `--kind runtime-integration`
   with `--include-optional` to see these providers. AlloMT still declares
   no runtime package dependencies.
-- The [generated dependency view](component_dependencies.md) includes the
-  [manifest corrections](dependency_graph_policy.md#maintenance-and-conformance)
-  for OpenCASTp, AlloMT, LandscapeMT, ViableMT and MembraneMT. Repeat the
-  workspace audit on admission and at the weekly review. The [headless installation
+- The [manifest audit](archive/dependency_manifest_drift.md) verified the
+  [generated dependency view](component_dependencies.md) against 23 manifests
+  after admission. Repeat the [workspace check](dependency_graph_policy.md#maintenance-and-conformance)
+  on admission and at the weekly review. The [headless installation
   review](https://git.uibcdf.org/MolI/MolSysSuite/issues/142) leaves the
   MolSysMT–MolSysViewer dependency cycle in place.
 
