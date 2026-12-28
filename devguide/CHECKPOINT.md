@@ -1,6 +1,6 @@
 # Coordination checkpoint
 
-## 2026-12-27 — Forgejo coordination
+## 2026-12-28 — Forgejo coordination
 
 Use [MolI/MolSysSuite](https://git.uibcdf.org/MolI/MolSysSuite/issues) for
 internal work. The [tracker map](ISSUE_TRACKING.md) connects the original
@@ -35,6 +35,11 @@ is unchanged.
 
 ### Consumer decisions
 
+- [MolSysMT adopted DepDigest's declared registry](archive/coordinate_depdigest_declared_registry_adoption.md#molsysmt-adoption-and-coordination-decision)
+  with a 0.15.1 minimum. Eleven focused cases passed on each of 0.15.1,
+  0.15.2 and the 0.16.0 source tag. This completes [#12](https://git.uibcdf.org/MolI/MolSysSuite/issues/12).
+  [MolSysMT #49](https://git.uibcdf.org/MolI/molsysmt/issues/49) retains
+  release qualification.
 - [BindingInterface](native_interface_characterization.md#peptidemt-exchanges)
   accepts both P1 cases, P2 correspondence and P3 saved-result views at the
   tested revisions. BindingSite K/N and T1 remain separate.
@@ -2049,7 +2054,7 @@ queued in [pending_bugs](pending_bugs/README.md).
 | uibcdf/molsyssuite#51 | Remaining owner Python 3.14 migration/admission scopes, preserving early-development status. [Record](pending_proposals/migrate_remaining_python_components_to_3_14.md). |
 | uibcdf/molsyssuite#29 | Umbrella Python transition: reconcile remaining registry admissions without reopening completed member evidence. [Record](pending_proposals/expand_python_support_progressively_to_3_14.md). |
 | uibcdf/molsyssuite#98 | Remaining consumer dispositions for ArgDigest contracts; newer provider publication does not certify receivers. [Record](pending_proposals/coordinate_argdigest_014_consumer_adoption.md). |
-| uibcdf/molsyssuite#115 | DepDigest DeclaredRegistry contract is available; remaining adoption, including MolSysMT runtime/performance, stays owner-scoped. [Record](pending_proposals/coordinate_depdigest_declared_registry_adoption.md). |
+| uibcdf/molsyssuite#115 | The central review of MolSysMT adoption was pending at this checkpoint. See the [28 December decision](archive/coordinate_depdigest_declared_registry_adoption.md#molsysmt-adoption-and-coordination-decision). |
 | uibcdf/molsyssuite#69 | Coverage producer/badge work remains for early TopoMT and owner-scoped OpenCASTp. Preserve approved maturity deferral. [Record](pending_proposals/restore_live_coverage_percentage_badges.md). |
 | uibcdf/molsyssuite#18 | Unit-policy direction accepted; remaining API-output and installed/import-order evidence belongs to consumers. [Record](pending_proposals/unit_configuration_authority.md). |
 | uibcdf/molsyssuite#46 | Public 0.28.1 and completed HDF5/CF provider scope reconciled on 2026-10-22; actual member schema/receiving adoption and stable promotion remain owner-scoped. [Record](pending_proposals/quantity_interchange_adoption.md). |

@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-28",
+  "issue": "https://git.uibcdf.org/MolI/MolSysSuite/issues/12",
+  "historical_issue": "uibcdf/molsyssuite#115",
+  "owner_record": {
+    "issue": "uibcdf/molsysmt#382",
+    "source_adoption": "5f2355dd7339777f943c412a211a548fe68976f0",
+    "receipt": "devtools/data/form_registry_adoption_20261013.json",
+    "receipt_sha256": "5d56d1fbc5035bfa846dd1fc890d3869fdac365c889fd16572e2e049f3486376",
+    "guide_sync": "909b671b2951ae42a83bbf5b2b7f2dd9eda0c914",
+    "adapter_error_translation": "7117178284cc750636a27fdea40de2408ec34969",
+    "release_follow_up": "https://git.uibcdf.org/MolI/molsysmt/issues/49"
+  },
+  "source_commits": {
+    "molsysmt": "8b6531586c21930ea2541f1d2eb44917bf0c82d8",
+    "smonitor": "dd332330035600f9b8d050a2966bf4ba52dc4d5f",
+    "argdigest": "6401c8dbf25f93af38cbf04cf4c528d3d7b97e8a",
+    "ackredit": "a95a95beece69748e1d5c5d936a7d4e58a1e786a",
+    "pyunitwizard": "e26492d6eace02d64307b99e214d533be41fffe6"
+  },
+  "molsysmt_inputs_sha256": {
+    "tests/form/test_declared_registry_integration.py": "27c2f5100f5ca7ba7bbef7c08ddcc0a087f09d7d04327c05a1178f701590d5a1",
+    "tests/test_form_inspection_visibility.py": "8f0cc0c8735598729a94329ed14203ee2a64235304121c54934dd2780b63696a",
+    "tests/test_dependencies_architecture.py": "f66ae39aa76e99152f8cd8b4a454c0565738be15d42b568083021041a77595f2",
+    "molsysmt/data/pdb/181l.pdb": "77018feaaa65bb22dea47c784e8c059b0ccc09cd6dc7442b79cce83f3170985f",
+    "tests/form/file_pdb_gz/data/3PTB.pdb.gz": "75b1b8e73b4c197b7dcb217fbcfdd39c451860c0fd5a86cdef587c4dbd9972be",
+    "molsysmt/_rust.abi3.so": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce"
+  },
+  "environment": {
+    "site": "Ixtlilton",
+    "platform": "Linux x86_64",
+    "profile": "MolI_dev@3.14",
+    "python": "3.14.10",
+    "installed_metadata": {
+      "pytest": "9.2.0",
+      "pytest-receptor": "1.2.3+6.g4687c72",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "depdigest": "0.15.2+7.g60179c1"
+    },
+    "native_origin": "Private copy of the existing MolSysMT development extension. Its build revision is unverified.",
+    "imports": "Git exports on PYTHONPATH. A temporary sitecustomize removed the six editable finders in the test processes. Checked the registry module paths in all eleven cases per tag. Installed version metadata does not identify these sources.",
+    "site_policy": "https://git.uibcdf.org/MolI/MolI-Infraestructura/src/commit/61bdb94c086f46812f9ffe0a0efd64fee3059f27/operations/ixtlilton-local-ci.md",
+    "execution": "Serial on logical CPU 6 with native thread settings of one and no GPU. The concurrency case uses four Python threads. Direct focused checks without a reserved turn, systemd containment or measured peak memory."
+  },
+  "commands_from_molsysmt": {
+    "registry": "nice -n 15 taskset -c 6 timeout --kill-after=6s 150s python -B -m pytest --receptor=llm --noconftest -p no:cacheprovider -q tests/form/test_declared_registry_integration.py",
+    "visibility_and_config": "nice -n 19 taskset -c 6 timeout --kill-after=6s 85s python -B -m pytest --receptor=llm --noconftest -p no:cacheprovider -q tests/test_form_inspection_visibility.py tests/test_dependencies_architecture.py::test_dependencies_architecture"
+  },
+  "setup_observations": [
+    "The initial origin check found generated _version files outside the exports. Removing the editable finders stopped that fallback.",
+    "The first isolated 0.15.1 run failed all eight integration cases with the native extension missing. Repeating with the same hashed development extension on all three tags produced the results below."
+  ],
+  "depdigest_source_results": {
+    "0.15.1": {
+      "commit": "13cc73780a7cb645546ae3f396177f98b86a8792",
+      "registry_sha256": "a96fb542fbcc618795f6e8733009df1d3c3250b75fe59f6ab7875998aa87e504",
+      "registry": {
+        "passed": 8,
+        "exit": 0,
+        "seconds": 41.88
+      },
+      "visibility_and_config": {
+        "passed": 3,
+        "exit": 0,
+        "seconds": 19.64
+      }
+    },
+    "0.15.2": {
+      "commit": "028f8dd8fdcdbaae4d52897deabb690383379195",
+      "registry_sha256": "a96fb542fbcc618795f6e8733009df1d3c3250b75fe59f6ab7875998aa87e504",
+      "registry": {
+        "passed": 8,
+        "exit": 0,
+        "seconds": 44.74
+      },
+      "visibility_and_config": {
+        "passed": 3,
+        "exit": 0,
+        "seconds": 20.01
+      }
+    },
+    "0.16.0": {
+      "commit": "3bb2364aac8fb3eae7cd369cd7b32d8042925a7f",
+      "registry_sha256": "a2d57616d72876f6fe533ffaabb9c741a927eb5609b3649fc5d18b714f04eba9",
+      "registry": {
+        "passed": 8,
+        "exit": 0,
+        "seconds": 62.21
+      },
+      "visibility_and_config": {
+        "passed": 3,
+        "exit": 0,
+        "seconds": 20.35
+      }
+    }
+  }
+}

@@ -1,24 +1,24 @@
 ---
 summary: Coordinate optional DeclaredRegistry admission, guide delivery and MolSysMT receiving.
 issue: uibcdf/molsyssuite#115
-status: partial
+status: resolved
 opened: 2026-10-10
-closed:
+closed: 2026-12-28
 verification: measured
 area: [governance, compatibility, distribution]
 guard:
 normative: devguide/cross_component_feedback.md
-blocked_by: [uibcdf/molsysmt#382]
+blocked_by: []
 supersedes: []
 ---
 
 # DepDigest declaration-based registry receiving
 
 **Reported:** 2026-10-10 by DepDigest, following ElastNetMT's first-use evidence.
-**Status:** Partial: public 0.14.0 registry, 0.15.0 adapter-inspection and 0.15.1
-bounded concurrent-reader identities verified. Current guide deliveries pass
-exact-source manual governance; hosted step evidence is tracked in #118.
-MolSysMT receiving remains owner-scoped and pending.
+**Status:** Resolved for [MolSysSuite #12](https://git.uibcdf.org/MolI/MolSysSuite/issues/12).
+MolSysMT adopted selective loading with DepDigest >=0.15.1. The
+[owner decision and December checks](#molsysmt-adoption-and-coordination-decision)
+complete the coordination work. MolSysMT retains release qualification.
 
 ## What
 
@@ -104,19 +104,22 @@ their existing scope.
    source/installed/public evidence: verified.
 2. Deliver the canonical versioned guide through the registered synchronizer
    and record actionable notices and exact delivery/check commits: complete.
-3. Record MolSysMT's explicit owner receiving/adoption outcome under
-   uibcdf/molsysmt#382;
-   leave its scientific parity and performance interpretation with its team:
-   pending. Other guide recipients remain optional candidate users.
+3. Record MolSysMT's explicit adoption outcome under uibcdf/molsysmt#382
+   and leave scientific parity and performance interpretation with its team.
+   The [owner report](https://git.uibcdf.org/MolI/molsysmt/src/commit/5f2355dd7339777f943c412a211a548fe68976f0/devguide/pending_proposals/first_conversion_triggers_full_form_registry_loading.md#L18-L22)
+   confirms adoption and local validation. Other guide recipients retain
+   their own choice.
 
-The existing shared-provider notice contract is the durable normative guard.
-Keep #115 partial until the declared coordination conditions are met.
+The [shared-provider notice rule](../cross_component_feedback.md#shared-provider-changes-and-consumer-impact)
+requires separate evidence for notice, guide delivery, source adoption and
+tested artifacts. It governs this decision. MolSysMT owns the runtime tests.
 
 ## Local implementation issues
 
 - uibcdf/depdigest#34: declaration-based registry source implementation, closed.
 - uibcdf/depdigest#35: original public 0.14.0 delivery, closed.
-- uibcdf/molsysmt#382: concrete consumer receiving, open.
+- uibcdf/molsysmt#382 records source adoption. Its remaining qualification
+  work stays with [MolSysMT #49](https://git.uibcdf.org/MolI/molsysmt/issues/49).
 - uibcdf/elastnetmt#26: motivating first-use evidence and owned native integration.
 - uibcdf/depdigest#36: optional adapter-inspection implementation, closed.
 - uibcdf/depdigest#37: public 0.15.0 delivery, closed.
@@ -125,11 +128,10 @@ Keep #115 partial until the declared coordination conditions are met.
 
 ## Dependencies and risks
 
-MolSysMT receiving remains a tracked dependency. Dynamic overrides, visibility,
-failures/retries, metadata freshness and explicit undeclared discovery follow
-the published provider contract; enumeration and materialization differ.
-Synchronous loading supplies no new concurrency guarantee. A source or guide
-copy does not qualify later candidate artifacts or a default runtime migration.
+The provider controls visibility, overrides, failure caching, retries and
+discovery. Listing known names leaves the adapters unloaded. DepDigest
+0.15.1 serializes overlapping lookups per registry. Callers must coordinate
+changes to configuration and registrations, discovery, retry and refresh.
 
 ## Provenance
 
@@ -325,11 +327,76 @@ partial for MolSysMT #382. [Recovery receipt](../rollouts/native_evidence_recove
 
 ## MolSysMT source comparison on 27 December 2026
 
-The [DepDigest review](depdigest_source_compatibility.md#application-policy-and-guarded-calls)
+The [DepDigest review](../pending_proposals/depdigest_source_compatibility.md#application-policy-and-guarded-calls)
 ran three [owner tests](https://git.uibcdf.org/MolI/molsysmt/src/commit/560fdfd94ab4ef46edf6097b9054fc0ade60c028/tests/form/test_declared_registry_integration.py)
 on each of the 0.15.2 and 0.16.0 sources. Replacement, explicit retry with
 a real conversion and four concurrent gzip readers passed. The
 [recorded selection](../rollouts/depdigest_receiving_152_20261227.json)
-excludes five other cases from that module. Keep the broader MolSysMT
-acceptance decision with its owner under
-[Forgejo #12](https://git.uibcdf.org/MolI/MolSysSuite/issues/12).
+excludes five other cases from that module. At this point
+[Forgejo #12](https://git.uibcdf.org/MolI/MolSysSuite/issues/12) still
+needed the owner's adoption decision.
+
+## MolSysMT adoption and coordination decision
+
+On 28 December 2026 we reconciled the earlier pending entries with the
+[adoption commit](https://git.uibcdf.org/MolI/molsysmt/commit/5f2355dd7339777f943c412a211a548fe68976f0)
+of 13 October. MolSysMT explicitly selected `load_policy="adapter"` and
+raised its minimum to DepDigest 0.15.1 for concurrent readers. The
+[tracker map](https://git.uibcdf.org/MolI/molsysmt/src/commit/8b6531586c21930ea2541f1d2eb44917bf0c82d8/devguide/ISSUE_TRACKING.md#L679)
+lists the historical uibcdf/molsysmt#382 as awaiting recovery. Its
+[versioned report](https://git.uibcdf.org/MolI/molsysmt/src/commit/5f2355dd7339777f943c412a211a548fe68976f0/devguide/pending_proposals/first_conversion_triggers_full_form_registry_loading.md#L384-L429)
+and [measurements](https://git.uibcdf.org/MolI/molsysmt/src/commit/5f2355dd7339777f943c412a211a548fe68976f0/devtools/data/form_registry_adoption_20261013.json)
+identify the decision and its limits. Both files remain unchanged at the
+tested revision.
+
+The provider commit and public archive digest in the owner measurements
+match the [0.15.1 receipt](../rollouts/providers_public_guides_106_115_20261013.json).
+All ten DepDigest guide recipients match the [recovered checks](../rollouts/native_evidence_recovery_118_20261014.json)
+by repository and delivery commit. In MolSysMT the
+[guide synchronization](https://git.uibcdf.org/MolI/molsysmt/commit/909b671b2951ae42a83bbf5b2b7f2dd9eda0c914)
+followed adoption. The [November change](https://git.uibcdf.org/MolI/molsysmt/commit/7117178284cc750636a27fdea40de2408ec34969)
+preserves the original import failure through a host exception. The
+[form contract](https://git.uibcdf.org/MolI/molsysmt/src/commit/8b6531586c21930ea2541f1d2eb44917bf0c82d8/devguide/forms_and_conversions.md#L349-L374),
+Python manifest, Conda recipe and three environment files retain the 0.15.1 minimum.
+
+The owner's three trials per loader used the same 181L file and benchmark
+on Python 3.14.7. Recomputing medians from the recorded samples gives the
+following results. The first use of a prepared object incurred deferred
+initialization. Host load was uncontrolled and root import times also differed.
+
+| Owner observation | Previous loader | Declared loader |
+| --- | ---: | ---: |
+| First PDB conversion | 5.052 s | 0.896 s |
+| Repeat PDB conversion | 0.366 s | 0.281 s |
+| First prepared-object conversion | 0.0418 s | 0.329 s |
+| Form module entries added on first conversion | 1,170 | 38 |
+
+### Independent source checks on 28 December 2026
+
+On Ixtlilton, Linux x86-64, Python 3.14.10 in `MolI_dev@3.14`, we ran
+the [complete registry test module](https://git.uibcdf.org/MolI/molsysmt/src/commit/8b6531586c21930ea2541f1d2eb44917bf0c82d8/tests/form/test_declared_registry_integration.py)
+and three visibility and configuration cases. Each DepDigest source tag
+passed all eleven cases. The [receipt](../rollouts/molsysmt_registry_12_20261228.json)
+records inputs, commands, setup failures and results for 0.15.1, 0.15.2
+and the internal 0.16.0 tag.
+
+- The registry listed 99 names with zero adapters loaded. Three target
+  spellings converted the bundled PDB without requesting any of four
+  unrelated adapters. The tests reject even a suppressed import attempt.
+- The declared and legacy loaders agreed on the thirteen requested
+  attributes for all atoms and for the selection `[10, 1, 3]`. The comparison
+  permits matching missing values. It covers one file and two selections.
+- Replacements, removals and manual registrations reached host dispatch.
+  A failed import retained its cause until explicit retry. Four concurrent
+  gzip reads returned independent results and preserved the input bytes.
+- With RDKit reported absent, restricted inspection hid its adapter and
+  all-capability inspection exposed it. Conversion still raised
+  `LibraryNotFoundError`. Refresh excluded a simulated missing MDTraj
+  while retaining the native form.
+
+The checks used one existing development extension with a recorded digest
+and unverified build revision. MolSysMT retains the [remaining qualification](https://git.uibcdf.org/MolI/molsysmt/src/commit/5f2355dd7339777f943c412a211a548fe68976f0/devguide/pending_proposals/first_conversion_triggers_full_form_registry_loading.md#L479)
+for scientific consumers, supported platforms and interpreters, and the
+installed MolSysMT and MolSysViewer pair under [MolSysMT #49](https://git.uibcdf.org/MolI/molsysmt/issues/49).
+This completes the third central criterion. The public baseline stays at
+0.15.2 during the [separate 0.16.0 review](https://git.uibcdf.org/MolI/MolSysSuite/issues/152).

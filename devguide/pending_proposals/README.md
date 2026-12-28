@@ -12,7 +12,7 @@ tooling or coordination. Each entry has one central issue.
 - [`migrate_remaining_python_components_to_3_14.md`](migrate_remaining_python_components_to_3_14.md) — [#51](https://github.com/uibcdf/molsyssuite/issues/51) — Migrate the six remaining Python components to 3.14 *(inspected)*
 - [`observe_official_pyside6_qt_migration_before_retiring_uibcdf_forks.md`](observe_official_pyside6_qt_migration_before_retiring_uibcdf_forks.md) — [#57](https://github.com/uibcdf/molsyssuite/issues/57) — Observe official PySide6/Qt adoption before considering retirement of the UIBCDF forks. *(measured)*
 
-### Partially resolved (28)
+### Partially resolved (27)
 
 - [`admit_membranemt_forgejo.md`](admit_membranemt_forgejo.md) — [#135](https://git.uibcdf.org/MolI/MolSysSuite/issues/135) — Qualify the Forgejo admission check for MembraneMT and account for pending hosted badges. *(measured)*
 - [`admit_molsyssketcher_typescript.md`](admit_molsyssketcher_typescript.md) — [#199](https://github.com/uibcdf/molsyssuite/issues/199) — Admit MolSysSketcher with a consumed TypeScript profile and generic resource contract. *(measured)*
@@ -24,7 +24,6 @@ tooling or coordination. Each entry has one central issue.
 - [`complete_python_distribution_adoption.md`](complete_python_distribution_adoption.md) — [#45](https://github.com/uibcdf/molsyssuite/issues/45) — Complete evidence-backed member adoption of the suite distribution policy. *(inspected)*
 - [`coordinate_argdigest_014_consumer_adoption.md`](coordinate_argdigest_014_consumer_adoption.md) — [#98](https://github.com/uibcdf/molsyssuite/issues/98) — Coordinate ArgDigest 0.14.0 dependency and digestion changes with registered consumers. *(measured)*
 - [`coordinate_chemical_domain_receiving.md`](coordinate_chemical_domain_receiving.md) — [#155](https://github.com/uibcdf/molsyssuite/issues/155) — Coordinate owner receiving of the independent ChemicalStates source model. *(measured)*
-- [`coordinate_depdigest_declared_registry_adoption.md`](coordinate_depdigest_declared_registry_adoption.md) — [#115](https://github.com/uibcdf/molsyssuite/issues/115) — Coordinate optional DeclaredRegistry admission, guide delivery and MolSysMT receiving. *(measured)*
 - [`coordinate_license_metadata.md`](coordinate_license_metadata.md) — [#162](https://github.com/uibcdf/molsyssuite/issues/162) — Align Python license metadata, build-tool capabilities and owner distribution evidence. *(reproduced)*
 - [`coordinate_native_copy_ownership.md`](coordinate_native_copy_ownership.md) — [#122](https://github.com/uibcdf/molsyssuite/issues/122) — Receive native molecular copy ownership with five explicit client scopes. *(inspected)*
 - [`coordinate_native_interface_characterization.md`](coordinate_native_interface_characterization.md) — [#195](https://github.com/uibcdf/molsyssuite/issues/195) — Coordinate finite native interface profiles and owner receiving. *(inspected)*

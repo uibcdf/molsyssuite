@@ -202,6 +202,11 @@ The tests used Python 3.14.10 in `MolI_dev@3.14` on Ixtlilton, Linux x86-64.
   conversion, and four concurrent reads of the same gzip fixture. Mutating
   one result left the others independent. The 26 selected DepDigest 0.16.0
   cases also passed, including concurrent first reads and capture policy.
+  The [28 December MolSysMT follow-up](../archive/coordinate_depdigest_declared_registry_adoption.md#independent-source-checks-on-28-december-2026)
+  expanded the selection from three to eleven cases and included the
+  0.15.1 minimum. It adds selective loading, comparison with the legacy
+  loader and refusal to run an unavailable engine. Application capture and
+  initialization across threads still need owner review.
 
 The static review selected 6,785 Python paths in 18 consumer revisions.
 We inspected syntax matching registry names, capture settings and thread
