@@ -103,13 +103,10 @@ def bootstrap(
     offline: bool = False,
 ) -> Path:
     live = suite_policy.load_effective_registry()
-    if (
-        not offline
-        and suite_policy.published_policy_target()["release"]
-        != live["governance"]["policy-release"]
-    ):
-        raise ValueError("starter target differs from latest published policy")
-    policy = bootstrap_component.published_policy(live["governance"]["policy-release"])
+    published = None if offline else suite_policy.published_policy_target()
+    policy = bootstrap_component.published_policy(
+        live["governance"]["policy-release"], published=published
+    )
     if admission_sha:
         policy = suite_policy.apply_admission(
             policy, suite_policy.admission_at_commit(ROOT, admission_sha), repository

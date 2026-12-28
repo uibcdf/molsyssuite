@@ -188,6 +188,27 @@ class LatestPolicyAdoptionTests(unittest.TestCase):
             frozen["policies"].pop("adoption-lifecycle")
             self.assertEqual(self.cli(root, frozen), 0)
 
+    def test_each_policy_job_must_receive_the_audited_admission(self):
+        sha = "a" * 40
+        call = self.caller("policy-v9.1.0")
+        valid = call + f"    with:\n      admission_sha: {sha}\n"
+        extra = (
+            "jobs:\n  other:\n    uses: example/another/.github/workflows/a.yml@main\n"
+        )
+        self.assertEqual(
+            suite_policy.policy_caller_releases([extra, valid], admission_sha=sha),
+            ["policy-v9.1.0"],
+        )
+        for invalid in (
+            call + f"    # admission_sha: {sha}\n",
+            call + f"    with: {sha}\n",
+            valid.replace(sha, "b" * 40),
+            valid.replace(sha, "${{ inputs.admission_sha }}"),
+            valid + f"      admission_sha: {sha}\n",
+        ):
+            with self.subTest(document=invalid), self.assertRaises(ValueError):
+                suite_policy.policy_caller_releases([valid, invalid], admission_sha=sha)
+
     def test_comment_latest_and_mixed_calls_cannot_manufacture_current_adoption(self):
         policy = self.policy()
         old = self.caller("policy-v9.0.0")

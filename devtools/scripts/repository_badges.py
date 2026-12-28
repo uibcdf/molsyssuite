@@ -143,12 +143,14 @@ def canonical_badges(data: dict[str, object], repository: str) -> list[Badge]:
     return badges
 
 
-def render_snippet(data: dict[str, object], repository: str) -> str:
-    """Render the canonical baseline as one compact README row."""
-
-    return (
-        "\n".join(badge.markdown for badge in canonical_badges(data, repository)) + "\n"
-    )
+def render_snippet(
+    data: dict[str, object], repository: str, *, identity_only: bool = False
+) -> str:
+    """Render the full baseline or just the role established at admission."""
+    badges = canonical_badges(data, repository)
+    if identity_only:
+        badges = [badge for badge in badges if badge.key == "identity"]
+    return "\n".join(badge.markdown for badge in badges) + "\n"
 
 
 def coverage_badge(repository: str, branch: str) -> str:
@@ -296,6 +298,11 @@ def main() -> int:
 
     snippet = subparsers.add_parser("snippet", help="render one canonical badge row")
     snippet.add_argument("--repository", required=True)
+    snippet.add_argument(
+        "--identity-only",
+        action="store_true",
+        help="show only the registered role while public evidence is pending",
+    )
 
     check = subparsers.add_parser("check", help="validate a local README")
     check.add_argument("target", type=Path)
@@ -305,7 +312,12 @@ def main() -> int:
     arguments = parser.parse_args()
     data = load_registry()
     if arguments.command == "snippet":
-        print(render_snippet(data, arguments.repository), end="")
+        print(
+            render_snippet(
+                data, arguments.repository, identity_only=arguments.identity_only
+            ),
+            end="",
+        )
         return 0
 
     findings = validate_readme(arguments.target.resolve(), arguments.repository, data)

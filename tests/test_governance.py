@@ -1647,6 +1647,38 @@ class RepositoryBadgeTests(unittest.TestCase):
         self.assertIn("Python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14", snippet)
         self.assertIn("img.shields.io/github/license/uibcdf/pyunitwizard", snippet)
 
+    def test_identity_snippet_does_not_waive_remaining_badge_checks(self):
+        data = repository_badges.load_registry()
+        for repository in ("uibcdf/truxy", "uibcdf/membranemt"):
+            with (
+                self.subTest(repository=repository),
+                tempfile.TemporaryDirectory() as temp,
+            ):
+                args = [
+                    "repository_badges",
+                    "snippet",
+                    "--identity-only",
+                    "--repository",
+                    repository,
+                ]
+                stdout = io.StringIO()
+                with mock.patch.object(sys, "argv", args), redirect_stdout(stdout):
+                    self.assertEqual(repository_badges.main(), 0)
+                identity = stdout.getvalue()
+                baseline = repository_badges.render_snippet(data, repository)
+                self.assertEqual(identity, baseline.splitlines()[0] + "\n")
+                root = Path(temp)
+                (root / "README.md").write_text(identity, encoding="utf-8")
+                self.assertEqual(
+                    {
+                        f.code
+                        for f in repository_badges.validate_readme(
+                            root, repository, data
+                        )
+                    },
+                    {"POLICY_BADGE", "PYTHON_BADGE", "LICENSE_BADGE"},
+                )
+
     def test_python_badge_claims_transition_only_after_admission(self):
         data = copy.deepcopy(repository_badges.load_registry())
         transition = data["policies"]["python"]["transition"]

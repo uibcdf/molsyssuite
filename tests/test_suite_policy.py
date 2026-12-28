@@ -3,14 +3,23 @@
 from __future__ import annotations
 
 import copy
+import io
+import json
 import subprocess
+import sys
 import tempfile
 import tomllib
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest import mock
 
-from devtools.scripts import bootstrap_component, check_repository, suite_policy
+from devtools.scripts import (
+    bootstrap_component,
+    bootstrap_typescript,
+    check_repository,
+    suite_policy,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -76,6 +85,117 @@ class SuitePolicyTests(unittest.TestCase):
         delegated["policies"]["python-quality"]["inheritance"] = "moli-baseline"
         with self.assertRaisesRegex(ValueError, "still delegates"):
             suite_policy.effective_registry(delegated)
+
+
+class PublishedRegistryTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.enterContext(mock.patch.object(suite_policy, "ROOT", self.root))
+        self.git("init", "-q")
+        registry = self.root / "suite.toml"
+        registry.write_bytes((ROOT / "suite.toml").read_bytes())
+        self.release = suite_policy.load_effective_registry()["governance"][
+            "policy-release"
+        ]
+        self.git("add", "suite.toml")
+        self.git("commit", "-qm", "Central snapshot")
+        self.git("tag", "-a", self.release, "-m", "Policy fixture")
+        self.target = {
+            "release": self.release,
+            "tag_sha": self.git("rev-parse", f"refs/tags/{self.release}"),
+            "commit": self.git("rev-parse", "HEAD"),
+        }
+
+    def git(self, *args):
+        return subprocess.check_output(
+            [
+                "git",
+                "-C",
+                str(self.root),
+                "-c",
+                "user.name=Fixture",
+                "-c",
+                "user.email=fixture@example.test",
+                "-c",
+                "commit.gpgSign=false",
+                "-c",
+                "tag.gpgSign=false",
+                *args,
+            ],
+            text=True,
+            timeout=30,
+        ).strip()
+
+    def test_tagged_data_ignores_uncommitted_registry_and_checks_both_refs(self):
+        expected = suite_policy.load_effective_registry()
+        (self.root / "suite.toml").write_text("unrelated = true\n")
+        self.assertNotEqual(self.target["tag_sha"], self.target["commit"])
+        self.assertEqual(
+            suite_policy.registry_at_policy_tag(self.release, published=self.target),
+            expected,
+        )
+        for field in ("tag_sha", "commit", "release"):
+            with (
+                self.subTest(field=field),
+                self.assertRaisesRegex(ValueError, "published"),
+            ):
+                suite_policy.registry_at_policy_tag(
+                    self.release, published={**self.target, field: "0" * 40}
+                )
+
+    def test_checker_and_both_starters_reject_retagged_snapshot_before_writes(self):
+        # A different annotated object can point at the very same source commit.
+        other = {**self.target, "tag_sha": "0" * 40}
+        destination = self.root / "output"
+        with mock.patch.object(
+            suite_policy, "published_policy_target", return_value=other
+        ):
+            for module, name in (
+                (bootstrap_component, "opencastp"),
+                (bootstrap_typescript, "molsyssketcher"),
+            ):
+                args = [
+                    module.__name__,
+                    str(destination),
+                    "--repository",
+                    f"uibcdf/{name}",
+                    "--description",
+                    "Probe",
+                ]
+                stderr = io.StringIO()
+                with (
+                    self.subTest(name=name),
+                    mock.patch.object(sys, "argv", args),
+                    redirect_stderr(stderr),
+                ):
+                    self.assertEqual(module.main(), 2)
+                    self.assertIn("local tag or commit differs", stderr.getvalue())
+                    self.assertFalse(destination.exists())
+            self.assert_target_unavailable()
+
+    def assert_target_unavailable(self):
+        args = [
+            "check_repository",
+            str(self.root),
+            "--repository",
+            "uibcdf/opencastp",
+            "--published-policy",
+            "--json",
+        ]
+        stdout = io.StringIO()
+        with mock.patch.object(sys, "argv", args), redirect_stdout(stdout):
+            self.assertEqual(check_repository.main(), 2)
+        self.assertEqual(
+            [f["code"] for f in json.loads(stdout.getvalue())], ["POLICY_TARGET"]
+        )
+
+    def test_unavailable_remote_cannot_fall_back_to_live_or_cached_data(self):
+        with mock.patch.object(
+            suite_policy, "published_policy_target", side_effect=OSError("offline")
+        ):
+            self.assert_target_unavailable()
 
 
 class ImmutableAdmissionTests(unittest.TestCase):
@@ -268,6 +388,54 @@ class ImmutableAdmissionTests(unittest.TestCase):
                     target, "uibcdf/opencastp", "Admission qualification"
                 )
             self.assertFalse(target.exists())
+
+    def test_published_check_isolates_admission_and_keeps_badge_findings(self):
+        sha = "a" * 40
+        repository = "uibcdf/opencastp"
+        target = {"release": self.current["governance"]["policy-release"]}
+        with (
+            tempfile.TemporaryDirectory() as temporary,
+            mock.patch.object(
+                suite_policy, "registry_at_policy_tag", return_value=self.frozen
+            ),
+            mock.patch.object(
+                suite_policy, "admission_at_commit", return_value=self.current
+            ),
+        ):
+            root = Path(temporary) / "fixture"
+            bootstrap_component.bootstrap(
+                root, repository, "Admission fixture", admission_sha=sha
+            )
+            # The working registry already lists the member. The tagged one does not.
+            findings = check_repository.check(root, repository, published_target=target)
+            self.assertEqual([f.code for f in findings], ["UNREGISTERED"])
+
+            def audit():
+                return check_repository.check(
+                    root,
+                    repository,
+                    published_target=target,
+                    admission_root=ROOT,
+                    admission_sha=sha,
+                )
+
+            self.assertEqual(audit(), [])
+            readme = root / "README.md"
+            identity = next(
+                line
+                for line in readme.read_text().splitlines()
+                if line.startswith("[![MolSysSuite:")
+            )
+            readme.write_text(identity + "\n\n[MIT License](LICENSE)\n")
+            self.assertEqual(
+                {f.code for f in audit()},
+                {"LICENSE_BADGE", "POLICY_BADGE", "PYTHON_BADGE"},
+            )
+            workflow = root / ".github/workflows/molsyssuite-policy.yml"
+            workflow.write_text(workflow.read_text().replace(sha, "b" * 40))
+            self.assertTrue(
+                any(f.code == "LATEST_POLICY" and sha in f.message for f in audit())
+            )
 
     def test_generated_admitted_member_passes_frozen_checker_and_retains_sha_in_caller(
         self,

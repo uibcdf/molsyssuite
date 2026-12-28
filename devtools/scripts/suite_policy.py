@@ -56,9 +56,12 @@ def requires_latest_policy(policy: dict) -> bool:
 
 
 def policy_caller_releases(
-    documents: list[str], *, prefixes: tuple[str, ...] | None = None
+    documents: list[str],
+    *,
+    prefixes: tuple[str, ...] | None = None,
+    admission_sha: str | None = None,
 ) -> list[str]:
-    """Read actual root reusable-job calls, excluding comments and step examples."""
+    """Read reusable-job calls and optionally verify each job's admission input."""
     import yaml
 
     class UniqueLoader(yaml.BaseLoader):
@@ -96,10 +99,21 @@ def policy_caller_releases(
             if not isinstance(job, dict):
                 raise TypeError("workflow job must be a mapping")
             uses = job.get("uses", "")
-            if isinstance(uses, str):
-                for prefix in prefixes:
-                    if uses.startswith(prefix):
-                        releases.add(uses.removeprefix(prefix))
+            if not isinstance(uses, str):
+                continue
+            for prefix in prefixes:
+                if not uses.startswith(prefix):
+                    continue
+                inputs = job.get("with")
+                if admission_sha is not None and (
+                    not isinstance(inputs, dict)
+                    or inputs.get("admission_sha") != admission_sha
+                ):
+                    raise ValueError(
+                        f"{uses} has a missing or different with.admission_sha "
+                        f"for the audited commit {admission_sha}"
+                    )
+                releases.add(uses.removeprefix(prefix))
     return sorted(releases)
 
 
@@ -131,12 +145,18 @@ def active_policy_exception(policy: dict, repository: str) -> dict | None:
     return item
 
 
-def latest_policy_mismatch(policy: dict, repository: str, documents: list[str]) -> str:
+def latest_policy_mismatch(
+    policy: dict,
+    repository: str,
+    documents: list[str],
+    *,
+    admission_sha: str | None = None,
+) -> str:
     """Return an adoption failure independently of older capability compatibility."""
     if not requires_latest_policy(policy):
         return ""
     try:
-        releases = policy_caller_releases(documents)
+        releases = policy_caller_releases(documents, admission_sha=admission_sha)
     except (TypeError, ValueError) as error:
         return str(error)
     expected = str(policy["governance"]["policy-release"])
@@ -353,6 +373,37 @@ def registry_at_commit(root: Path, commit: str) -> dict[str, object]:
     if registry.get("governance", {}).get("repository") != "uibcdf/molsyssuite":
         raise ValueError("admission registry must belong to uibcdf/molsyssuite")
     return registry
+
+
+def registry_at_policy_tag(
+    release: str, *, published: dict[str, str] | None = None
+) -> dict:
+    """Read only tagged registry data. Online callers supply the verified remote refs."""
+    if re.fullmatch(r"policy-v[0-9]+\.[0-9]+\.[0-9]+", release) is None:
+        raise ValueError("policy release must be a versioned policy tag")
+    if published is not None and published["release"] != release:
+        raise ValueError("registered target differs from latest published policy")
+    ref = f"refs/tags/{release}"
+    try:
+        tag, commit = subprocess.check_output(
+            ["git", "-C", str(ROOT), "rev-parse", ref, f"{ref}^{{commit}}"],
+            text=True,
+            stderr=subprocess.PIPE,
+            timeout=30,
+        ).splitlines()
+    except subprocess.SubprocessError as error:
+        raise ValueError(
+            f"fetch the missing policy tag {release} before use"
+        ) from error
+    if published is not None and (tag, commit) != (
+        published["tag_sha"],
+        published["commit"],
+    ):
+        raise ValueError(f"local tag or commit differs from published {release}")
+    policy = effective_registry(registry_at_commit(ROOT, commit))
+    if policy["governance"]["policy-release"] != release:
+        raise ValueError("published tag does not declare the requested policy release")
+    return policy
 
 
 def apply_admission(policy: dict, admission: dict, repository: str) -> dict:

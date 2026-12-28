@@ -169,8 +169,9 @@ that workspace. Only owner commits can establish delivery.
 
 ## Owner pull requests
 
-The four proposals below target the owners' `main` branches. Their open PR
-heads matched the tested commits on 27 December. All four include the
+The four proposals below target the owners' `main` branches. This table
+records the initial PR heads on 27 December. The [subsequent source checks](#owner-branch-checks)
+record three README updates. All four proposals include the
 reporting queues, indexer and an offline test from the Python starter.
 
 | Owner review | Tested commit | Additional scope |
@@ -204,3 +205,60 @@ The twelve current records cover MolSysSuite and eleven members. LandscapeMT
 and the four new members lack callers. [MolSysSuite #17](https://git.uibcdf.org/MolI/MolSysSuite/issues/17)
 remains open for policy adoption and execution evidence. Recheck the owners'
 default branches after review before recording guide delivery.
+
+## Published registry checks
+
+The [Forgejo procedure](../new_component_starter_kit.md#check-a-forgejo-admission-against-the-published-registry)
+uses the live checker with the 19-member registry from `policy-v1.6.0`.
+On 27 December, the local and published tag objects matched at
+`4d20cfc2e6d2aff783561410f23f69d660bca92e`. Both resolved to
+`698fbdfd4b0a53b6b7cc49815e1102cd9c117749`. Each separate admission
+contributed only the selected member.
+
+| Published member source | Admission commit | Local source check |
+| --- | --- | --- |
+| [ViableMT](https://git.uibcdf.org/MolI/viablemt/src/commit/2138441eac76d0208d05c05ae90b7e551b7af562) | [ecb060d](https://git.uibcdf.org/MolI/MolSysSuite/commit/ecb060dbf8bab087165dcea5561a13cf11defbcd) | Passed |
+| [MembraneMT](https://git.uibcdf.org/MolI/membranemt/src/commit/605a7d57c21c101d6b75cb7a422958968699b1ef) | [e068557](https://git.uibcdf.org/MolI/MolSysSuite/commit/e0685579f48ba90cfea17d23f1df297fd62957cc) | Three open README findings |
+| [LandscapeMT](https://git.uibcdf.org/MolI/landscapemt/src/commit/3807806f00b53fb2769acdbf1f404b8888c08d15) | [ecb060d](https://git.uibcdf.org/MolI/MolSysSuite/commit/ecb060dbf8bab087165dcea5561a13cf11defbcd) | All four baseline badges, policy caller, sibling acquisition, release gate, Python matrix and Ruff workflow commands pending |
+
+The archived checker rejected the official Forgejo origin for both ViableMT
+and MembraneMT. The live checker with the tagged registry rejected
+MembraneMT without admission and detected the wrong input when given
+`e068557` for ViableMT. Both members passed the policy's Ruff 0.16.5 lint
+and format checks on Linux in `MolI_dev@3.14` with Python 3.14.10.
+
+[MembraneMT's README](https://git.uibcdf.org/MolI/membranemt/src/commit/605a7d57c21c101d6b75cb7a422958968699b1ef/README.md)
+shows its role and links to the local MIT notice. Its workflow declares
+the audited policy and admission. The strict findings remain `POLICY_BADGE`,
+`PYTHON_BADGE` and `LICENSE_BADGE`. The [owner's installed checks](https://git.uibcdf.org/MolI/membranemt/issues/1)
+cover an earlier revision and leave Python 3.13 pending. Keep the
+[hosted review](https://git.uibcdf.org/MolI/MolSysSuite/issues/135) open.
+
+The four Python starters passed the same published registry check with
+`20166aa`, their eight generated tests, indexes and Ruff. The TypeScript
+starter for MolSysSketcher passed without a separate admission. Those five
+checks used disposable projects. They establish template behavior only.
+
+### Owner branch checks
+
+The [role snippet](../repository_badges.md#forgejo-admission-review)
+added two lines to each of three READMEs. Comparing the original and updated
+heads removed only `IDENTITY_BADGE` in those three checks. ModelMT's README
+remains with the owner during its scope review. The ten registered guide
+copies matched their canonical sources. All four passed the instruction
+checks, indexes, reporting test and targeted Ruff checks.
+
+Each PR still lacks the policy caller and the three public badges. The
+table lists further findings from `--published-policy` with admission
+`20166aa`. These source checks used shallow PR clones without release tags.
+
+| PR source | Further owner work |
+| --- | --- |
+| [T-Ruxy 13a992d](https://git.uibcdf.org/MolI/truxy/commit/13a992d9ccf85b37b9a9c72013cd99944be3b3ae) | Release gate, Python matrix and Ruff workflow commands |
+| [Metabasis 38a34d4](https://git.uibcdf.org/MolI/metabasis/commit/38a34d46d9fb81f71736cf0a2d14bb0985fb2e26) | Python range, sibling acquisition, release version and gate, Python matrix, Ruff configuration and workflow commands |
+| [ProteinMT 3ffb779](https://git.uibcdf.org/MolI/proteinmt/commit/3ffb779dcc21c379947aafec270c94490086dfdf) | First real `pyproject.toml` |
+| [ModelMT a5701a3](https://git.uibcdf.org/MolI/modelmt/commit/a5701a3f666179a845e4e76e9d487f60cfbff80b) | Role badge and first real `pyproject.toml` |
+
+For the two documentation projects, the Python package checks stop at the
+missing manifest. Recheck their remaining requirements when the manifests
+arrive. No requested owner review has been treated as a merge.

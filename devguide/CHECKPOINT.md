@@ -17,7 +17,10 @@ MolSysSketcher carries `typescript-package` and MolSys-AI carries
 and [MembraneMT](https://git.uibcdf.org/MolI/MolSysSuite/issues/135) joined
 after the 19-member `policy-v1.6.0` snapshot. Use their
 [separate admission commits](new_component_starter_kit.md#immutable-policy-and-separate-admission)
-with the frozen policy. The [Python starter](new_component_starter_kit.md#generate-the-repository)
+with the [published registry check](new_component_starter_kit.md#check-a-forgejo-admission-against-the-published-registry).
+The [MembraneMT review](pending_proposals/admit_membranemt_forgejo.md)
+distinguishes MembraneMT's three pending badge findings from the archived
+checker's origin limitation. The [Python starter](new_component_starter_kit.md#generate-the-repository)
 now places the package at the checkout root and uses safe-path Python for
 the installed import check in both CI jobs. Existing layouts remain supported.
 

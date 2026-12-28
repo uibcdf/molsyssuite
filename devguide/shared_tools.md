@@ -7,6 +7,7 @@ qualified local implementations or installing unused runtime dependencies.
 
 | Need | Existing owner tool and maintained contract |
 | --- | --- |
+| Check a separate admission from Forgejo | [`check_repository.py --published-policy`](new_component_starter_kit.md#check-a-forgejo-admission-against-the-published-registry) uses the live checker and verifies the tagged registry and member workflow input. |
 | Inspect component clone state | `devtools/scripts/suite_status.py`; [cross-repository working state](../MOLSYSSUITE_GUIDE.md#cross-repository-working-state). |
 | Acquire complete GitHub issue/label scope before absence or deduplication decisions | `github_inventory.acquire_inventory`; [scope, failure and consumer contract](github_inventories.md). Correct qualified owner readers may remain local. |
 | Find dependency impact and provider-first layers | `devtools/scripts/dependency_graph.py`; [typed graph contract](dependency_graph_policy.md). |

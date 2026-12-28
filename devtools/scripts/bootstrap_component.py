@@ -38,27 +38,9 @@ TOKENS = {
 }
 
 
-def published_policy(release: str) -> dict:
+def published_policy(release: str, *, published: dict[str, str] | None = None) -> dict:
     """Require a locally available immutable published policy snapshot."""
-    if re.fullmatch(r"policy-v[0-9]+\.[0-9]+\.[0-9]+", release) is None:
-        raise ValueError("policy release must be a versioned policy tag")
-    try:
-        commit = subprocess.check_output(
-            ["git", "-C", str(ROOT), "rev-parse", f"refs/tags/{release}^{{commit}}"],
-            text=True,
-            stderr=subprocess.PIPE,
-            timeout=30,
-        ).strip()
-    except subprocess.SubprocessError as error:
-        raise ValueError(
-            f"published {release} is unavailable; fetch its tag before generation"
-        ) from error
-    policy = suite_policy.effective_registry(
-        suite_policy.registry_at_commit(ROOT, commit)
-    )
-    if policy["governance"]["policy-release"] != release:
-        raise ValueError("published tag does not declare the requested policy release")
-    return policy
+    return suite_policy.registry_at_policy_tag(release, published=published)
 
 
 def _published_policy(release: str) -> dict:
@@ -111,6 +93,7 @@ def bootstrap(
     package: str | None = None,
     *,
     admission_sha: str | None = None,
+    published_target: dict[str, str] | None = None,
 ) -> Path:
     """Create and return a new component root, refusing ambiguous destinations."""
     member = _registered_member(repository)
@@ -134,7 +117,11 @@ def bootstrap(
 
     local_policy = suite_policy.load_effective_registry()
     release = str(local_policy["governance"]["policy-release"])
-    policy = _published_policy(release)
+    policy = (
+        _published_policy(release)
+        if published_target is None
+        else published_policy(release, published=published_target)
+    )
     if admission_sha is not None:
         if tuple(map(int, release.removeprefix("policy-v").split("."))) < (1, 5, 5):
             raise ValueError(
@@ -223,6 +210,7 @@ def main() -> int:
     arguments = parser.parse_args()
     try:
         live = suite_policy.load_effective_registry()
+        published = None
         if (
             suite_policy.requires_latest_policy(live)
             and not arguments.offline_policy_target
@@ -238,8 +226,9 @@ def main() -> int:
             arguments.description,
             arguments.package,
             admission_sha=arguments.admission_sha,
+            published_target=published,
         )
-    except (FileExistsError, ValueError, subprocess.SubprocessError) as error:
+    except (OSError, ValueError, subprocess.SubprocessError) as error:
         print(error, file=sys.stderr)
         return 2
     print(f"Created {arguments.repository} starter repository at {root}")

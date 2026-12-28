@@ -851,9 +851,17 @@ def check(
     check_guide_content: bool = True,
     admission_root: Path | None = None,
     admission_sha: str | None = None,
+    published_target: dict[str, str] | None = None,
 ) -> list[Finding]:
     """Return every independent policy finding without modifying *root*."""
     policy = _load_policy()
+    if published_target is not None:
+        try:
+            policy = suite_policy.registry_at_policy_tag(
+                policy["governance"]["policy-release"], published=published_target
+            )
+        except (OSError, ValueError, subprocess.SubprocessError) as error:
+            return [Finding("POLICY_TARGET", str(error))]
     if admission_root is not None or admission_sha is not None:
         try:
             if admission_root is None or admission_sha is None:
@@ -899,7 +907,12 @@ def check(
         for path in sorted((root / ".github/workflows").glob("*"))
         if path.is_file() and path.suffix in {".yaml", ".yml"}
     ]
-    latest_mismatch = suite_policy.latest_policy_mismatch(policy, repository, documents)
+    latest_mismatch = suite_policy.latest_policy_mismatch(
+        policy,
+        repository,
+        documents,
+        admission_sha=admission_sha if published_target is not None else None,
+    )
     if latest_mismatch:
         findings.append(Finding("LATEST_POLICY", latest_mismatch))
 
@@ -1000,26 +1013,50 @@ def main() -> int:
     parser.add_argument("--admission-root", type=Path)
     parser.add_argument("--admission-sha")
     parser.add_argument(
+        "--published-policy",
+        action="store_true",
+        help="check against the latest verified origin tag's registry with the live "
+        "checker and verify any supplied admission SHA in the member's policy jobs",
+    )
+    parser.add_argument(
         "--skip-guide-content",
         action="store_true",
         help="delegate byte drift to the live cross-repository guide-sync guard",
     )
     arguments = parser.parse_args()
 
-    findings = check(
-        arguments.target.resolve(),
-        arguments.repository,
-        check_guide_content=not arguments.skip_guide_content,
-        admission_root=arguments.admission_root,
-        admission_sha=arguments.admission_sha,
-    )
+    published = None
+    try:
+        if arguments.published_policy:
+            published = suite_policy.published_policy_target()
+    except (OSError, ValueError, subprocess.SubprocessError) as error:
+        findings = [Finding("POLICY_TARGET", str(error))]
+    else:
+        findings = check(
+            arguments.target.resolve(),
+            arguments.repository,
+            check_guide_content=not arguments.skip_guide_content,
+            admission_root=arguments.admission_root,
+            admission_sha=arguments.admission_sha,
+            published_target=published,
+        )
     if arguments.json:
         print(json.dumps([asdict(finding) for finding in findings], indent=2))
-    elif findings:
-        for finding in findings:
-            print(f"[{finding.code}] {finding.message}")
     else:
-        print(f"{arguments.repository} conforms to MolSysSuite policy 1.0.")
+        if published is not None:
+            print(
+                f"Live checker, published target {published['release']} "
+                f"(tag {published['tag_sha']}, commit {published['commit']})"
+            )
+        if findings:
+            for finding in findings:
+                print(f"[{finding.code}] {finding.message}")
+        elif published is not None:
+            print(f"{arguments.repository} passed the local source check.")
+        else:
+            print(f"{arguments.repository} conforms to MolSysSuite policy 1.0.")
+    if any(finding.code == "POLICY_TARGET" for finding in findings):
+        return 2
     return 1 if findings else 0
 
 

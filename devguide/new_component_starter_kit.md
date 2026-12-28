@@ -19,8 +19,9 @@ acquiring shared conventions later. The executable template lives under
 Under #201, the official CLI resolves the latest published policy before writing
 and requires agreement with the central declared target. For internal work, run
 from the official `MolI/MolSysSuite` Forgejo checkout. The generator reads policy
-tags from that checkout's `origin`. Fetch central `main` and the published policy
-tag before generation. The explicit
+tags from that checkout's `origin`. Both generators compare the local tag object
+and its underlying commit with the published identities before writing. Fetch
+central `main` and the published policy tag before generation. The explicit
 `--offline-policy-target` option is for offline fixtures; it does not establish
 latest-publication evidence. Library-level generation follows its supplied
 registry and retains that narrower scope. Existing immutable snapshots are not
@@ -116,12 +117,41 @@ Byte-identical live guides remain checked by their separate synchronization
 route. The admission input does not add new guide consumers to an old snapshot.
 Register and distribute those relationships centrally at admission as usual.
 
-For Forgejo, the archived `policy-v1.6.0` checker recognizes only the
-historical GitHub origins. [The December review](rollouts/component_admissions_20261227.md#starter-verification)
-reproduces this limitation. Use the live central checker with the same
-admission arguments to inspect a staged tree. Record that result separately
-from the frozen workflow. Keep the authoritative Forgejo origin and immutable
-tag intact. [Follow-up](https://git.uibcdf.org/MolI/MolSysSuite/issues/135)
+### Check a Forgejo admission against the published registry
+
+For [MolSysSuite #135](https://git.uibcdf.org/MolI/MolSysSuite/issues/135),
+run the current checker from the official central checkout. Refresh
+`origin/main` and the published tag first. Use the exact admission commit
+reviewed for this member. For example, to inspect MembraneMT, run
+
+```bash
+python -B devtools/scripts/check_repository.py ../membranemt \
+  --repository uibcdf/membranemt --published-policy --admission-root . \
+  --admission-sha e0685579f48ba90cfea17d23f1df297fd62957cc
+```
+
+The live checker queries the central origin, verifies the release, tag
+object and underlying commit, then loads only the committed registry data
+from the tagged revision. The admission contributes one member as described
+above. Each policy job must pass the supplied commit through
+`with.admission_sha`. A different descendant that also lists the member
+cannot stand in for that input. For members already in the snapshot with
+no separate admission, omit both admission arguments.
+
+The default check uses the working registry, which may already list a
+recent admission. Use `--published-policy` to test the separate admission
+path. Guide contents still use today's canonical source unless delegated
+to the guide guard. Both modes keep the [README checks](repository_badges.md#forgejo-admission-review).
+Exit 0 means the selected source checks passed. Exit 1 reports findings.
+Exit 2 with `POLICY_TARGET` means the published registry could not be
+verified. Check the official origin and tag identities before retrying.
+The `--json` output remains a list of findings.
+
+Record the checker commit, tag and member revisions with the results.
+The [December comparison](rollouts/component_admissions_20261227.md#published-registry-checks)
+shows the distinction from executing the archived `policy-v1.6.0` checker,
+which only recognizes historical GitHub origins. Keep the Forgejo origin,
+the immutable tag and the hosted workflow intact.
 
 ## Generate the repository
 
@@ -238,6 +268,7 @@ Record the manual result and outstanding checks in the owning Forgejo thread.
 2. Run `ruff check .` and `ruff format --check .`.
 3. From MolSysSuite, run `python devtools/scripts/check_repository.py <path>
    --repository uibcdf/<repository>`.
+   For a separate admission also [check the published registry](#check-a-forgejo-admission-against-the-published-registry).
    Repeat this check whenever `project.dependencies` changes.
 4. Replace the generated README description with a concrete purpose and initial public
    boundary; document any intentional policy exception with an issue and expiry.

@@ -173,6 +173,33 @@ Offline Markdown shape cannot prove that a service is live. In particular, it ca
 establish that Codecov contains recent data, Pages serves the intended site, a release is
 published, a package exists, or a Zenodo repository identifier belongs to the component.
 
+### Forgejo admission review
+
+During the [interim manual validation period](https://git.uibcdf.org/MolI/MolI/src/branch/main/devguide/policies/interim_linux_validation_and_conda.md),
+use the [published registry check](new_component_starter_kit.md#check-a-forgejo-admission-against-the-published-registry)
+and retain every badge finding. For a new incubating member, generate just
+the registered role while the owner reviews its public evidence.
+
+```bash
+python -B devtools/scripts/repository_badges.py snippet \
+  --repository uibcdf/membranemt --identity-only
+```
+
+This option affects snippet generation only. Record the evidence for each
+remaining finding separately in the owning thread.
+
+| Finding | Evidence available in the checkout | Evidence to review before adding the badge |
+| --- | --- | --- |
+| `POLICY_BADGE` | The owner workflow and its policy and admission inputs | A working status endpoint for that repository and workflow |
+| `PYTHON_BADGE` | The declared Python range and test matrix | Delivered support for the versions displayed, including any transition decision |
+| `LICENSE_BADGE` | The project's notice and README link to it | The public license image and its destination for that repository |
+
+A static role badge and a direct link to the actual license can remain
+useful while hosted evidence is pending. Template images are examples until
+the owner checks the corresponding surfaces. Leave unsupported claims out
+of the README. The strict check continues to report missing badges. See
+[MembraneMT's review](https://git.uibcdf.org/MolI/MolSysSuite/issues/135).
+
 ## Networked audit
 
 A separate authenticated networked audit will compare conditional badges with their
