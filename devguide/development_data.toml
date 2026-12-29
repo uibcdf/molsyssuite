@@ -135,7 +135,7 @@ record = "https://git.uibcdf.org/MolI/membranemt/src/commit/605a7d57c21c101d6b75
 
 [truxy]
 source = "shared"
-workflow = "OpenCASTp supplies the optional oracle inputs. TopoMT retains the lattice trial under its own root."
+workflow = "OpenCASTp pins the four optional oracle inputs in hidden_sites_2026_12_14.jsonl. TopoMT retains the lattice trial under its own root."
 follow_up = "https://git.uibcdf.org/MolI/truxy/issues/17"
 record = "https://git.uibcdf.org/MolI/truxy/src/commit/e10fc89b18635f81235de04196469681db85ae2a/devguide/evaluation.md"
 

@@ -64,11 +64,29 @@ with each expected digest. Count paths even when content repeats.
 | [AlloMT](https://git.uibcdf.org/MolI/MolI/issues/95) | 193 listed paths | Identify the panel and run its documented check. |
 | [MolSysViewer](https://git.uibcdf.org/MolI/MolI/issues/97) | 189 paths including 175 checksum lists | Check the selected nested payloads and run the consumer. |
 | [PharmacophoreMT](https://git.uibcdf.org/MolI/MolI/issues/90), [BindingMT](https://git.uibcdf.org/MolI/MolI/issues/91), [TopoMT](https://git.uibcdf.org/MolI/MolI/issues/96) | Four migration files with owner digests, respectively one, one and two | Pin and verify a usable input, then exercise the consumer. |
-| [OpenCASTp](https://git.uibcdf.org/MolI/MolI/issues/92) and [T-Ruxy](https://git.uibcdf.org/MolI/truxy/issues/17) | Reviewed the migration and evaluation routes only | Establish an independent supplier pin before replay. Keep the TopoMT trial separate. |
+| [OpenCASTp](https://git.uibcdf.org/MolI/MolI/issues/92) and [T-Ruxy](https://git.uibcdf.org/MolI/truxy/issues/17) | Four supplier inputs and eight prepared packets matched the pinned records below. | Confirm the native consumer result independently. Keep the broader migration and the TopoMT trial separate. |
 
 The first four rows cover 614 listed paths, including 231 checksum lists.
 The 48 selected MolSysMT payloads were checked separately. The four
 migration files are outside both counts.
+
+### T-Ruxy and OpenCASTp
+
+The [T-Ruxy evaluation](https://git.uibcdf.org/MolI/truxy/src/commit/e10fc89b18635f81235de04196469681db85ae2a/devguide/evaluation.md#L114)
+identifies the four cases. OpenCASTp's [screen records](https://git.uibcdf.org/MolI/opencastp/src/commit/078140c192286741a81726db97151a5cad779c09/devguide/artifacts/hidden_sites_2026_12_14.jsonl#L4)
+pin the relative paths and input SHA-256 values independently of the
+migration receipt. Use lines 4, 5, 9 and 10 for 2HGR, 5CNA, IH and QN.
+Verify each original and its private copy before opening the arrays.
+
+In clean checkouts of both revisions, a temporary Python module used
+only `digest` from `benchmarks/topology.py` and lines 117–133 of
+[the replay function](https://git.uibcdf.org/MolI/truxy/src/commit/e10fc89b18635f81235de04196469681db85ae2a/benchmarks/oracles.py#L117).
+With NumPy 2.5.5, call `replay(oracle, case, private_copy)` for each
+case using the [tracked oracle](https://git.uibcdf.org/MolI/opencastp/src/commit/078140c192286741a81726db97151a5cad779c09/devguide/artifacts/powertet_oracle_2026_12_15.jsonl).
+The four files totaled 3,950,704 bytes. The eight plain and weighted
+packet digests matched. All four input hashes remained unchanged.
+These additional checks stop before the native call. They establish
+input identity only. Geometry and the full oracle run remain with the owner.
 
 ### PeptideMT
 

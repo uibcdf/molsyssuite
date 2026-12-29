@@ -9,7 +9,7 @@
     "pytest": "9.2.0",
     "scope": "Isolated source checks, serial, one CPU and native thread limits. No protected allocation or measured peak."
   },
-  "scope": "Read-only identity checks and two private consumer checks. No backup or restoration test.",
+  "scope": "Read-only identities, a packet preparation check and two private consumer checks. No backup or restoration test.",
   "inventories": {
     "molsysmt": {
       "commit": "d02ab62439887324cf07e7f36104a3471e9318c2",
@@ -147,5 +147,60 @@
     },
     "passed": 6,
     "blocked_attempts": []
+  },
+  "truxy": {
+    "supplier": "opencastp",
+    "commit": "078140c192286741a81726db97151a5cad779c09",
+    "owner_record": "devguide/artifacts/hidden_sites_2026_12_14.jsonl",
+    "owner_record_sha256": "0ce551d48534b5268e9041081703ba1609900aaddbd254a1995525cd5d8af7ee",
+    "oracle": "devguide/artifacts/powertet_oracle_2026_12_15.jsonl",
+    "oracle_sha256": "1b35df1a264925bbee4f02a6d75a59e539ecf47eb1870c3ca7ae0b8f43273bab",
+    "consumer": "truxy",
+    "consumer_commit": "e10fc89b18635f81235de04196469681db85ae2a",
+    "reader": "benchmarks/oracles.py#L117-L133",
+    "numpy": "2.5.5",
+    "scope": "File and prepared packet identities only. No native execution or geometry comparison.",
+    "inputs": {
+      "QN": {
+        "line": 10,
+        "path": "columnar-natural-recovery-2026-12-07/8glv-QN-input.npz",
+        "bytes": 1448466,
+        "sha256": "daa4037d78c3e7554fb807df3235e485de282081512456831a737162b6e829ab",
+        "packets": {
+          "weighted": "e200bf1b7da85e60bac5e915eb0efe4ac8e765e4c623e2a2822e365d0dfa1ac5",
+          "plain": "270d3b4f3cc0c97189e4421c36df9ef6348448e5722475e506b1aedcf693b66e"
+        }
+      },
+      "IH": {
+        "line": 9,
+        "path": "columnar-natural-recovery-2026-12-07/8glv-IH-input.npz",
+        "bytes": 1442546,
+        "sha256": "644b1adc349a7dfcb22eafd33cb5bbf1b85c34af2c3d728f3b26662961018f8c",
+        "packets": {
+          "weighted": "cf3bbc4dfb97d6ced6055edb2da003f4eb5d442023174f8c01a5708f1118b5ad",
+          "plain": "84ce553da577eaefb5331b188b97be51560aa0d8332515e466fda89d4df26639"
+        }
+      },
+      "2HGR": {
+        "line": 4,
+        "path": "whole-analysis-restored-2026-12-03/inputs/2hgr-input.npz",
+        "bytes": 769666,
+        "sha256": "9ba20d884eb90d4dd62b6a8354625b9a70895857ab6c65b6c4f305351c7f72d9",
+        "packets": {
+          "weighted": "ee765623de815e65ccbcd3a7e529be79398fde9f52a65a59b54411d396b2a618",
+          "plain": "fbb7822c096d36d58b4b9970bbb179ab130faf49c15278d0a1bc7b1f3c3c5d50"
+        }
+      },
+      "5CNA": {
+        "line": 5,
+        "path": "whole-analysis-restored-2026-12-03/inputs/5cna-input.npz",
+        "bytes": 290026,
+        "sha256": "94b594440557ab25582e8dac87abeae4ba377c3173a62b1e9b2f83beed560b77",
+        "packets": {
+          "weighted": "83cf9ca0c125f6cb966a0fb5d07e154274771132e09829efe55b7724973894ad",
+          "plain": "c285da3b7207017e0e6a425b1002460fdfb19e8e7c6b7e9517098e524be33c58"
+        }
+      }
+    }
   }
 }
