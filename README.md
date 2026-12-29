@@ -8,6 +8,15 @@
 
 MolSysSuite is the **molecular modeling ecosystem and a first-class component of the MolI platform**. Its components provide molecular-system representation, interoperability, computation, analysis, and visualization, supported by reusable scientific Python libraries and developer tools.
 
+> [!WARNING]
+> **All clients that use PyUnitWizard must use version 0.29.7 or later.**
+> This includes indirect use and optional features when enabled. The
+> [0.29.7 source](https://github.com/uibcdf/pyunitwizard/tree/0.29.7) is available.
+> The public Conda package 0.29.5 is below the minimum. If you supplied values
+> and units separately with `form="quantities"`, check older measurements
+> against their original inputs before reuse. An input of 2 nm could become
+> 2 m. [Check the version your client loads](devguide/quantity_boundaries.md#minimum-pyunitwizard-version).
+
 Coverage measures `devtools/scripts` in the parent process of the existing
 Linux/Python 3.13 test lane. Child process
 coverage is not combined. The badge shows the last accepted `main` report and

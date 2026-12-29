@@ -16,8 +16,9 @@ Review each boundary and use the corresponding library where it exists:
   availability and loading need user-facing explanation.
 - **SMonitor** for diagnostics users need to see, including recoverable failures
   and incomplete operations; scientific outcomes and provenance remain data.
-- **PyUnitWizard** for physical quantities needing parsing, conversion or
-  dimensional checks. Obtain exchanged quantities through its shared registry
+- **[PyUnitWizard 0.29.7 or later](quantity_boundaries.md#minimum-pyunitwizard-version)**
+  for physical quantities needing parsing, conversion or dimensional
+  checks. Obtain exchanged quantities through its shared registry
   and codec, rather than a separate Pint registry. The member owns its schema,
   scientific meaning and migration. MolSysSuite remains bound by the
   [MOLI quantity integrity contract](https://github.com/uibcdf/moli/blob/main/devguide/policies/quantity_integrity_policy.md).

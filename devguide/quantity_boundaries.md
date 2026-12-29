@@ -5,6 +5,47 @@ PyUnitWizard owns quantity interchange design under uibcdf/pyunitwizard#83 and
 its `QuantityRecord` implementation under uibcdf/pyunitwizard#82. Components own
 scientific schemas and migrations.
 
+## Minimum PyUnitWizard version
+
+**Every MolSysSuite client using PyUnitWizard must load `pyunitwizard>=0.29.7`.**
+This minimum applies to direct calls, calls through another component,
+and optional features, adapters, notebooks and tools when they use the
+provider. A feature that never uses PyUnitWizard needs no new dependency.
+
+Check the import in the same interpreter or notebook kernel as the client.
+
+```python
+import pyunitwizard as puw
+
+print(puw.__version__, puw.__file__)
+```
+
+If the version is older or unknown, pause the affected work until the
+environment is verified. For an editable install, also check the checkout
+behind the printed path. Its generated version and installed metadata
+can lag behind Git. Check the source revision, refresh the **private**
+environment as needed and restart the interpreter before checking again.
+
+The [0.29.7 source tag](https://github.com/uibcdf/pyunitwizard/tree/0.29.7)
+points to `9438a918b25ea453e5ccfd63a9b161aa2bf9f1c7`. On 29 December 2026
+the highest version listed under the `uibcdf` Conda main label was 0.29.5.
+Use a verified source checkout in an isolated environment or wait for
+a qualifying package. A successful solve with older requirements does
+not establish this minimum.
+
+The [scale regression](archive/receive_pyunitwizard_0_29_7.md#scale-and-registry-controls)
+turned 2 nm into 2 m when a client passed separate values and units to
+the optional `quantities` backend. For potentially affected results,
+compare the original value and unit with the stored measurement before
+reuse. Upgrading cannot repair saved values. Avoid applying a blanket
+scale factor. The minimum applies even when a different backend is selected.
+
+Owners should communicate the minimum to users now and track verified
+adoption in [the consumer review](pending_proposals/pyunitwizard_unit_boundaries.md#client-minimum).
+Align manifests, recipes and environments when the installation route
+can supply the required version. Preserve optional dependencies and check
+the actual consumer boundary at the minimum.
+
 ## Applicability
 
 Apply this contract to new or changed boundaries that persist physical quantities

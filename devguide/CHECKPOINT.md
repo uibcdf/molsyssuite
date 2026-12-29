@@ -55,10 +55,11 @@ separately.
 
 ### Validation and pending decisions
 
-- [PyUnitWizard 0.29.7](archive/receive_pyunitwizard_0_29_7.md) is the
-  common source tag on both hosts. The public 0.29.5 payload reproduced
-  the optional `quantities` scale error. Check original inputs before
-  reusing affected measurements. The [consumer review](pending_proposals/pyunitwizard_unit_boundaries.md#receiving-the-0297-source)
+- [PyUnitWizard 0.29.7 or later is required](quantity_boundaries.md#minimum-pyunitwizard-version)
+  for clients that use it. The [21 team notices](rollouts/pyunitwizard_minimum_160_20261229.md)
+  cover client and development profiles. The [0.29.7 source](archive/receive_pyunitwizard_0_29_7.md)
+  is available. Check original inputs before reusing older `quantities`
+  measurements. The [consumer review](pending_proposals/pyunitwizard_unit_boundaries.md#receiving-the-0297-source)
   confirmed two current guides on main and ten pending integrations.
 - [Recorda review](pending_proposals/recorda_adoption.md) covers all 26
   members under [#139](https://git.uibcdf.org/MolI/MolSysSuite/issues/139).

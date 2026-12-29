@@ -1,5 +1,9 @@
 # Local development workspace
 
+For any client that uses PyUnitWizard, [verify version 0.29.7 or later](quantity_boundaries.md#minimum-pyunitwizard-version)
+in the running interpreter. Check editable imports after changing revisions.
+Use an isolated environment for corrections while the shared prefix is paused.
+
 For tests that depend on files outside Git, follow the
 [shared development data procedure](temporary_resources.md#shared-development-data)
 and use the [reviewed member workflow](development_data.toml).

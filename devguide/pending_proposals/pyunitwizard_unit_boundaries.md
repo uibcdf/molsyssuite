@@ -1,5 +1,5 @@
 ---
-summary: Track the PyUnitWizard registry, standard unit and integer length changes across 15 candidate consumers.
+summary: Track the PyUnitWizard 0.29.7 client minimum, unit checks and guide adoption.
 issue: https://git.uibcdf.org/MolI/MolSysSuite/issues/160
 status: partial
 opened: 2026-12-28
@@ -13,6 +13,22 @@ supersedes: []
 ---
 
 # PyUnitWizard guidance and consumer boundaries
+
+## Client minimum
+
+On 29 December 2026 the suite set [PyUnitWizard 0.29.7 as the minimum](../quantity_boundaries.md#minimum-pyunitwizard-version)
+for every client that uses it, including indirect and optional use. The
+[notice inventory](../rollouts/pyunitwizard_minimum_160_20261229.md) records
+21 team handoffs. The original 15 candidates were joined by PeptideMT
+and MembraneMT and four development profiles. This expands the notice
+scope without changing the list of registered guide copies.
+
+The [provider follow-up](https://git.uibcdf.org/MolI/pyunitwizard/issues/111#issuecomment-22028)
+requests a client warning, canonical guide update and a distribution
+meeting the minimum. [MolI #114](https://git.uibcdf.org/MolI/MolI/issues/114#issuecomment-22031)
+tracks direct platform clients. Verify the imported version and source
+in each actual environment. Owner confirmation, package availability and
+any changes to dependency declarations remain separate work.
 
 ## What changed
 
@@ -182,3 +198,6 @@ locally. These results cover source files and administrative checks.
   tagged source. Retain separate evidence for other installations.
 - [ ] Collect remaining owner outcomes or explicit deferrals, including
   any exposure through dynamically selected backends.
+- [ ] Verify that each affected client uses at least 0.29.7. Check its
+  supported installation routes, keep optional paths optional and record
+  any pending provider or packaging work with its owner.
