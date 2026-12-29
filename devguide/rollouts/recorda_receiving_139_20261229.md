@@ -6,6 +6,10 @@ returns the reader's view when opening a synthetic archive. The selected
 member tests passed 6 and 2 cases respectively. The additional suite
 test passed one case. No tests in those selections skipped.
 
+Use the [original suite probe](https://git.uibcdf.org/MolI/MolSysSuite/src/commit/3d88084a46524f04ca07c8c3f56d4162b002cc4a/devtools/probes/recorda_delegation.py)
+for this historical selection. The [subsequent checks](recorda_integration_139_20261229.md)
+also cover a second ModelMT entry point introduced after this revision.
+
 ## Sources and environment
 
 Use clean checkouts at these revisions. The version strings below are
@@ -38,7 +42,7 @@ or measured peak.
 ## Reproduction
 
 Set `sources` to the directory with the eight lower-case checkout names
-above and `suite` to the MolSysSuite checkout. Use a compatible private
+above and `suite` to the MolSysSuite checkout at `3d88084`. Use a compatible private
 environment. Confirm import paths before accepting results. Keep temporary
 files, caches and journals private. The fixture generates synthetic data.
 
@@ -78,7 +82,7 @@ PYTHONPATH="$sources/modelmt/devguide/evidence:$PYTHONPATH" \
   with a test double and a separate real reader. The reopened view preserved
   the manifest digest and counts of two valid, one invalid and one missing
   slot. Native results, coordinates, confidence values and axes matched.
-- The [suite probe](../../devtools/probes/recorda_delegation.py) checked
+- The original suite probe checked
   the real reader in a caller-owned session. Six valid requests called it
   once each. An integer flag failed before the reader. The parent had
   eight operations including itself, and the reader view contained the

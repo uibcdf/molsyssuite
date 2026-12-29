@@ -8,11 +8,18 @@ import modelmt.experimental as model
 import molsysmt as msm
 import pytest
 import recorda
+from modelmt import boltz
 from modelmt.exceptions import EvidenceError
 from test_model_cases import _stage_archive
 
 
-def test_delegated_session(tmp_path, monkeypatch):
+@pytest.mark.parametrize(
+    "open_prediction",
+    [model.open_prediction, boltz.open_prediction],
+    ids=["experimental", "boltz"],
+)
+def test_delegated_session(tmp_path, monkeypatch, open_prediction):
+    """Both public entry points must return the reader's own operation."""
     private = tmp_path / "private"
     monkeypatch.setenv("RECORDA_JOURNAL_DIR", str(private))
     manifest, pin = _stage_archive(tmp_path, monkeypatch)
@@ -29,7 +36,7 @@ def test_delegated_session(tmp_path, monkeypatch):
 
     def invoke(**options):
         before = len(calls)
-        result = model.open_prediction(manifest, manifest_sha256=pin, **options)
+        result = open_prediction(manifest, manifest_sha256=pin, **options)
         assert len(calls) == before + 1
         if options.get("return_recorda"):
             assert result[1] is calls[-1][1]
@@ -60,7 +67,9 @@ def test_delegated_session(tmp_path, monkeypatch):
     assert sum(event["name"] == name for event in events) == 1
     facts = events[1]["outputs"]["structure_prediction"]
     assert facts["mode"] == "offline_read" and facts["manifest_sha256"] == pin
+    assert facts["externally_pinned"] is True and facts["n_requested"] == 4
     assert facts["counts"] == {"missing": 1, "invalid": 1, "valid": 2}
+    assert facts["reasons"] == {"missing_mmcif": 1, "invalid_ptm": 1}
 
     hidden = tmp_path / "hidden.jsonl"
     policy = recorda.CapturePolicy(inputs=False, parameters=False, outputs=False)
@@ -88,3 +97,27 @@ def test_delegated_session(tmp_path, monkeypatch):
     for result in (first, native, last, masked, excluded):
         assert result.result_id == plain.result_id
         assert result.outcomes == plain.outcomes
+
+
+def test_successful_read_with_no_usable_slots(tmp_path, monkeypatch):
+    """The reader can succeed while all four requested results are missing."""
+    manifest, pin = _stage_archive(tmp_path, monkeypatch, empty=True)
+    plain = model.open_prediction(manifest, manifest_sha256=pin)
+    path = tmp_path / "empty.jsonl"
+    with recorda.session("caller", path=path):
+        received, view = boltz.open_prediction(
+            manifest, manifest_sha256=pin, return_recorda=True
+        )
+    assert received.result_id == plain.result_id
+    assert received.outcomes == plain.outcomes
+    assert not received.candidates
+    assert [row.status for row in received.outcomes] == ["missing"] * 4
+    reopened = recorda.inspect_operation(path, view.operation_id)
+    assert reopened == view and reopened.status == "succeeded"
+    operation = reopened.operations[0]
+    assert operation["name"] == "molsysmt.build.load_structure_prediction"
+    facts = operation["outputs"]["structure_prediction"]
+    assert facts["manifest_sha256"] == pin and facts["mode"] == "offline_read"
+    assert facts["externally_pinned"] is True and facts["n_requested"] == 4
+    assert facts["counts"] == {"missing": 4}
+    assert facts["reasons"] == {"missing_mmcif": 4}

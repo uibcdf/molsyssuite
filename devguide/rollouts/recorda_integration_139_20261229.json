@@ -1,0 +1,329 @@
+{
+  "issue": "https://git.uibcdf.org/MolI/MolSysSuite/issues/139",
+  "delivery": "recorda_delivery_139_20261229.json",
+  "observed_from": "2026-12-29T17:05:25-06:00",
+  "observed_through": "2026-12-29T17:05:35-06:00",
+  "path": "MOLSYSSUITE_GUIDE.md",
+  "canonical": {
+    "commit": "3d88084a46524f04ca07c8c3f56d4162b002cc4a",
+    "sha256": "af0e1766239bb8bc41174e04e232df51064492ef72bf5b4e482d28af0bce39f4"
+  },
+  "previous": {
+    "commit": "441cbe65ca71cfb78481a3fe0d4061af36873477",
+    "sha256": "999e527f1e2014ec74491e3ca4d4ff994ddc0465f93390bfd9e4b3c80efd9abb"
+  },
+  "totals": {
+    "members": 26,
+    "main_guide": {
+      "current": 3,
+      "missing": 2,
+      "previous": 21
+    },
+    "review_state": {
+      "branch": 1,
+      "closed": 1,
+      "merged": 2,
+      "open": 22
+    },
+    "integration": {
+      "descendant": 3,
+      "merge-tree": 20,
+      "merged": 3
+    },
+    "owner_state": {
+      "closed": 1,
+      "open": 25
+    },
+    "workflow_links": 4,
+    "projected_current": 26
+  },
+  "members": {
+    "ackredit": {
+      "main": "5dc8fc9d078def322f00493d12423d7d430b2532",
+      "main_guide": "current",
+      "review_url": "https://git.uibcdf.org/MolI/ackredit/pulls/111",
+      "review_head": "6f4f99a9dc97fc1eac54f282fddee436422d715a",
+      "review_state": "merged",
+      "integration": "merged",
+      "merge": "28a8faadd787f3e0656d7e75ce6ddbeba32a4532",
+      "owner_issue": "https://git.uibcdf.org/MolI/ackredit/issues/2",
+      "owner_state": "open",
+      "workflow": "devguide/recorda_review.md"
+    },
+    "allomt": {
+      "main": "bb122ff9b7bac191078ac45cc78182b12153a104",
+      "main_guide": "previous",
+      "review_url": "https://git.uibcdf.org/MolI/allomt/pulls/73",
+      "review_head": "20e75791fa25b9708eb714eb56d2b530117da157",
+      "review_state": "open",
+      "integration": "merge-tree",
+      "tree": "eab83a1136e93bbbd4622e6afb4e7b7d33c18259",
+      "owner_issue": "https://git.uibcdf.org/MolI/allomt/issues/1",
+      "owner_state": "open"
+    },
+    "argdigest": {
+      "main": "6401c8dbf25f93af38cbf04cf4c528d3d7b97e8a",
+      "main_guide": "previous",
+      "review_url": "https://git.uibcdf.org/MolI/argdigest/pulls/44",
+      "review_head": "8099934e21ce7b17fd3f5a04f1021c7830f8d16b",
+      "review_state": "open",
+      "integration": "merge-tree",
+      "tree": "2c9b983b2f0e844f975e2261eb1859c2c33fee7b",
+      "owner_issue": "https://git.uibcdf.org/MolI/argdigest/issues/43",
+      "owner_state": "open"
+    },
+    "bindingmt": {
+      "main": "69d88cc557c39a9027f72260fbaf8d3111451a2e",
+      "main_guide": "previous",
+      "review_url": "https://git.uibcdf.org/MolI/bindingmt/pulls/128",
+      "review_head": "990c726ff95fc0614330b9165c3a0c9fc0d24e5c",
+      "review_state": "open",
+      "integration": "merge-tree",
+      "tree": "c7baaddb257a38658995562414c23f80f71536ef",
+      "owner_issue": "https://git.uibcdf.org/MolI/bindingmt/issues/127",
+      "owner_state": "open",
+      "workflow": "devguide/pending_proposals/recorda_review.md"
+    },
+    "depdigest": {
+      "main": "00703b03abf276d75d3a963073eba11af6e45b6d",
+      "main_guide": "previous",
+      "review_url": "https://git.uibcdf.org/MolI/depdigest/pulls/46",
+      "review_head": "339cad252a40d98d4a081d392474ddcdaaf69620",
+      "review_state": "open",
+      "integration": "merge-tree",
+      "tree": "d5ac582923a60c8caa6f21b86ab24cd34a89f206",
+      "owner_issue": "https://git.uibcdf.org/MolI/depdigest/issues/45",
+      "owner_state": "open"
+    },
+    "elastnetmt": {
+      "main": "ef376ef07f1d6bdc6edf22191d323d86a8744622",
+      "main_guide": "previous",
+      "review_url": "https://git.uibcdf.org/MolI/elastnetmt/pulls/20",
+      "review_head": "1368bbdee4be0ff4d1c5dcca26ff0f362d58eb7a",
+      "review_state": "open",
+      "integration": "merge-tree",
+      "tree": "228c0a8847d2d1cf2b07f51d9273506dbb021e4c",
+      "owner_issue": "https://git.uibcdf.org/MolI/elastnetmt/issues/6",
+      "owner_state": "open"
+    },
+    "gh-run-receptor": {
+      "main": "65805e2e1fe4364e493001abccefa7d5f715d6c6",
+      "main_guide": "previous",
+      "review_url": "https://git.uibcdf.org/MolI/gh-run-receptor/pulls/68",
+      "review_head": "43fca26ca647c1a4e7086787ef2a7dee3246962a",
+      "review_state": "open",
+      "integration": "merge-tree",
+      "tree": "4cdb7514a81549f9f9e48fd79eb4188da833ce82",
+      "owner_issue": "https://git.uibcdf.org/MolI/gh-run-receptor/issues/2",
+      "owner_state": "open"
+    },
+    "landscapemt": {
+      "main": "3807806f00b53fb2769acdbf1f404b8888c08d15",
+      "main_guide": "previous",
+      "review_url": "https://git.uibcdf.org/MolI/landscapemt/pulls/8",
+      "review_head": "f841d5bf9661c0444ddeb6a9ce32aa9964d38dd1",
+      "review_state": "open",
+      "integration": "merge-tree",
+      "tree": "3c46f151c09e3a5621c56acb9d86f7bbbca3232e",
+      "owner_issue": "https://git.uibcdf.org/MolI/landscapemt/issues/2",
+      "owner_state": "open"
+    },
+    "lindelint": {
+      "main": "150b2a4010bbed6918be96f209c4d90c9dddd1a0",
+      "main_guide": "previous",
+      "review_url": "https://git.uibcdf.org/MolI/lindelint/pulls/10",
+      "review_head": "27ca094615a9517a775290fc68e05384aee1780d",
+      "review_state": "open",
+      "integration": "merge-tree",
+      "tree": "e9760536606ec5b712eefde8f347448e1555b1d5",
+      "owner_issue": "https://git.uibcdf.org/MolI/lindelint/issues/2",
+      "owner_state": "open"
+    },
+    "membranemt": {
+      "main": "605a7d57c21c101d6b75cb7a422958968699b1ef",
+      "main_guide": "previous",
+      "review_url": "https://git.uibcdf.org/MolI/membranemt/pulls/2",
+      "review_head": "8d79e51d821efaec927eef748c5943e55823498a",
+      "review_state": "open",
+      "integration": "merge-tree",
+      "tree": "47b78e9855eea2255cf33db0992ea17e01c9e1fb",
+      "owner_issue": "https://git.uibcdf.org/MolI/membranemt/issues/1",
+      "owner_state": "open"
+    },
+    "metabasis": {
+      "main": "887cfe53baa06b8d127bdf4a4bbaeb79837ad20b",
+      "main_guide": "missing",
+      "review_url": "https://git.uibcdf.org/MolI/metabasis/pulls/2",
+      "review_head": "ce063be08b9ec269dd645d24d9d6c90cb156b30c",
+      "review_state": "open",
+      "integration": "descendant",
+      "owner_issue": "https://git.uibcdf.org/MolI/metabasis/issues/1",
+      "owner_state": "open"
+    },
+    "modelmt": {
+      "main": "7f5329b850accf4e134165373ac9c9fbf0f35475",
+      "main_guide": "previous",
+      "review_url": "https://git.uibcdf.org/MolI/modelmt/pulls/17",
+      "review_head": "c4d4386f89258ad52c247817caa6621e8c630533",
+      "review_state": "open",
+      "integration": "merge-tree",
+      "tree": "9ed2965aa926c306aab59a3ce3d3e4abda376c8e",
+      "owner_issue": "https://git.uibcdf.org/MolI/modelmt/issues/1",
+      "owner_state": "open"
+    },
+    "molsys-ai": {
+      "main": "b41e20837c822879d6f549032dac4d59b2315224",
+      "main_guide": "previous",
+      "review_url": "https://git.uibcdf.org/MolI/molsys-ai/pulls/3",
+      "review_head": "9fa47c9b1acefa61674581adf7e0e2c0ed0c03e3",
+      "review_state": "open",
+      "integration": "merge-tree",
+      "tree": "bce71573e1366499d8c0fbfb43027206c73ef7b8",
+      "owner_issue": "https://git.uibcdf.org/MolI/molsys-ai/issues/1",
+      "owner_state": "open"
+    },
+    "molsysmt": {
+      "main": "1d38b9c22b4bb2d74f1de10b367637dc53169c9a",
+      "main_guide": "current",
+      "review_url": "https://git.uibcdf.org/MolI/molsysmt/pulls/820",
+      "review_head": "edfae1fca7fe4ca674eb04ef583cab0c427322ad",
+      "review_state": "merged",
+      "integration": "merged",
+      "merge": "25d5e7ca8306fa794038dcd0955e57ff67e8f757",
+      "owner_issue": "https://git.uibcdf.org/MolI/molsysmt/issues/817",
+      "owner_state": "closed",
+      "workflow": "devguide/recorda_provenance.md#owner-review"
+    },
+    "molsyssketcher": {
+      "main": "b279913181de8f28d171c91ebce2af526e7eed4f",
+      "main_guide": "previous",
+      "review_url": "https://git.uibcdf.org/MolI/molsyssketcher/pulls/82",
+      "review_head": "b74f1b81759e1e0b47e18f2a28b9e17f2b3a9ec3",
+      "review_state": "open",
+      "integration": "merge-tree",
+      "tree": "7ba70f6209089aaf75b6fcfcc3bb2f0161f92e4c",
+      "owner_issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/1",
+      "owner_state": "open"
+    },
+    "molsysviewer": {
+      "main": "3afb806d20aafe2d4d34a43a691dae3a252b17de",
+      "main_guide": "current",
+      "review_url": "https://git.uibcdf.org/MolI/molsysviewer/pulls/432",
+      "review_head": "a3b73880c41ba8ec6807de10e8e6cf6e36c61b43",
+      "review_state": "closed",
+      "integration": "merged",
+      "merge": "b39da2b0cef91465441e4081947230aa9fc0cf3d",
+      "owner_issue": "https://git.uibcdf.org/MolI/molsysviewer/issues/41",
+      "owner_state": "open",
+      "workflow": "devguide/recorda_provenance.md"
+    },
+    "opencastp": {
+      "main": "078140c192286741a81726db97151a5cad779c09",
+      "main_guide": "previous",
+      "review_url": "https://git.uibcdf.org/MolI/opencastp/pulls/26",
+      "review_head": "1ee8f2e0532c28444aade619fe52ca7f2b145904",
+      "review_state": "open",
+      "integration": "merge-tree",
+      "tree": "fd722065134ca41c7018bc796af037a65865c328",
+      "owner_issue": "https://git.uibcdf.org/MolI/opencastp/issues/3",
+      "owner_state": "open"
+    },
+    "peptidemt": {
+      "main": "78d23bf627933ef0badee616319d4023610c42e4",
+      "main_guide": "previous",
+      "review_url": "https://git.uibcdf.org/MolI/peptidemt/pulls/24",
+      "review_head": "62c441d1bfa64b0266ac959e09bc5c64b6de1154",
+      "review_state": "open",
+      "integration": "merge-tree",
+      "tree": "a4be28e6e3d1943c957128b294a3d86d20d01753",
+      "owner_issue": "https://git.uibcdf.org/MolI/peptidemt/issues/4",
+      "owner_state": "open"
+    },
+    "pharmacophoremt": {
+      "main": "0c450fe9c59d4039be479aac1f080508742e94b4",
+      "main_guide": "previous",
+      "review_url": "https://git.uibcdf.org/MolI/pharmacophoremt/pulls/205",
+      "review_head": "819c00ace90042c80d1a8559c1fe56df4d2d37f7",
+      "review_state": "open",
+      "integration": "merge-tree",
+      "tree": "1327947f7f5264c21af96dfd45245a7a61647fca",
+      "owner_issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/4",
+      "owner_state": "open"
+    },
+    "proteinmt": {
+      "main": "0b56c8602e88171e16e6b5d0641393984a907cf4",
+      "main_guide": "previous",
+      "review_url": "https://git.uibcdf.org/MolI/proteinmt/pulls/3",
+      "review_head": "30924a0f56c405c86e595ab0d1398c4170f902ff",
+      "review_state": "open",
+      "integration": "descendant",
+      "owner_issue": "https://git.uibcdf.org/MolI/proteinmt/issues/1",
+      "owner_state": "open"
+    },
+    "pytest-receptor": {
+      "main": "894c3b65df7f4c9afcc1c720994c5e848da01c3c",
+      "main_guide": "previous",
+      "review_url": "https://git.uibcdf.org/MolI/pytest-receptor/pulls/35",
+      "review_head": "c3a57bd568aa706e4d1a8151d54bcbfb34a45c5f",
+      "review_state": "open",
+      "integration": "merge-tree",
+      "tree": "265c2e18cef4a7cb198b488ea5952e80ad1ede04",
+      "owner_issue": "https://git.uibcdf.org/MolI/pytest-receptor/issues/2",
+      "owner_state": "open"
+    },
+    "pyunitwizard": {
+      "main": "96070b8c0c1a33df5148158a0b4b3f1917e277a9",
+      "main_guide": "previous",
+      "review_url": "https://git.uibcdf.org/MolI/pyunitwizard/pulls/112",
+      "review_head": "427eeab49eb664eca731d5eefc368ea471666015",
+      "review_state": "open",
+      "integration": "merge-tree",
+      "tree": "a5e8290a9746f34ac9ff2171bb84b6ef8bdf036c",
+      "owner_issue": "https://git.uibcdf.org/MolI/pyunitwizard/issues/5",
+      "owner_state": "open"
+    },
+    "smonitor": {
+      "main": "2e21cde3af9c620e0977d17d8ab0a40bad941355",
+      "main_guide": "previous",
+      "review_url": "https://git.uibcdf.org/MolI/smonitor/pulls/59",
+      "review_head": "1ea5e30b2645221d51ea52cec56b9f599c66492d",
+      "review_state": "open",
+      "integration": "merge-tree",
+      "tree": "4ab17ce600db9ad665e2ea2b6d8ce82f0f816e94",
+      "owner_issue": "https://git.uibcdf.org/MolI/smonitor/issues/58",
+      "owner_state": "open"
+    },
+    "topomt": {
+      "main": "93599f9f3aada66aa776b26d5f4d4d6b62ce1310",
+      "main_guide": "previous",
+      "review_url": "https://git.uibcdf.org/MolI/topomt/commit/4550e599d7b70d303427fb5a2b36e34cd073c3e2",
+      "review_head": "4550e599d7b70d303427fb5a2b36e34cd073c3e2",
+      "review_state": "branch",
+      "integration": "merge-tree",
+      "tree": "5154b81752a95add168faa18a296634bd0a46d2a",
+      "owner_issue": "https://git.uibcdf.org/MolI/topomt/issues/51",
+      "owner_state": "open"
+    },
+    "truxy": {
+      "main": "e10fc89b18635f81235de04196469681db85ae2a",
+      "main_guide": "missing",
+      "review_url": "https://git.uibcdf.org/MolI/truxy/pulls/18",
+      "review_head": "01c948159576d53e80521769e9f7acbf4c848a5a",
+      "review_state": "open",
+      "integration": "descendant",
+      "owner_issue": "https://git.uibcdf.org/MolI/truxy/issues/17",
+      "owner_state": "open"
+    },
+    "viablemt": {
+      "main": "2138441eac76d0208d05c05ae90b7e551b7af562",
+      "main_guide": "previous",
+      "review_url": "https://git.uibcdf.org/MolI/viablemt/pulls/8",
+      "review_head": "cbd0f66db52d568dd3d581ce2af7e6068b127760",
+      "review_state": "open",
+      "integration": "merge-tree",
+      "tree": "29a90dfd802649d8bf82a957efdd6ebb5c973a34",
+      "owner_issue": "https://git.uibcdf.org/MolI/viablemt/issues/1",
+      "owner_state": "open"
+    }
+  }
+}

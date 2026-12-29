@@ -66,10 +66,12 @@ separately.
 - [Recorda review](pending_proposals/recorda_adoption.md) covers all 26
   members under [#139](https://git.uibcdf.org/MolI/MolSysSuite/issues/139).
   Use the [inventory](recorda_reviews.toml) for owner routes and the
-  [source checks](rollouts/recorda_receiving_139_20261229.md) for MolSysMT
-  and ModelMT. The [delivery record](rollouts/recorda_delivery_139_20261229.json)
-  lists 25 open PRs and one branch pending [TopoMT collection](https://git.uibcdf.org/MolI/topomt/issues/53#issuecomment-21778).
-  Verify merged guide bytes and owner evidence separately.
+  [integration review](rollouts/recorda_integration_139_20261229.md) for
+  the four new members and 57 passing source checks. At 17:05 CDMX,
+  Ackredit, MolSysMT and MolSysViewer had integrated the guide. The
+  [revision inventory](rollouts/recorda_integration_139_20261229.json)
+  lists 22 open PRs and a branch awaiting [TopoMT's full tests](https://git.uibcdf.org/MolI/topomt/issues/53).
+  Verify each new main revision and the owner's decision separately.
 - The [shared data review](pending_proposals/shared_development_data.md)
   covers all 26 members. Eleven have a shared input or retained result.
   Ask owners for independent replays and recovery evidence under

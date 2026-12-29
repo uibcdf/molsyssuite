@@ -15,9 +15,9 @@ supersedes: []
 # Recorda coverage of public operations
 
 **Reported** on 11 December 2026 after the [MolSysMT preparation trial](https://git.uibcdf.org/MolI/molsysmt/issues/729).
-**Partial** on 29 December. The suite adopted the review rule, tested
-two source boundaries and delivered the guide to 26 review branches.
-Default-branch adoption and owner confirmation remain open.
+**Partial** on 29 December. The suite adopted the review rule and
+delivered the guide to 26 review branches. Ackredit, MolSysMT and
+MolSysViewer integrated it. Other integrations and local reviews remain open.
 
 ## What
 
@@ -100,8 +100,31 @@ seconds across 20 member commits. Fifteen parents showed the same failing
 workflows. The other five parents and six additional delivery commits
 returned no statuses. The central guide commit had 12 pending statuses
 and two noarch workflow failures at zero seconds, also seen on its parent.
-Hosted validation remains open. No member merge, installed artifact or
-public release is claimed.
+Hosted validation remains open. The initial delivery check established
+branch contents only. The follow-up below checks actual merges.
+
+## Integration and owner evidence on 29 December
+
+The [follow-up](../rollouts/recorda_integration_139_20261229.md) and
+[revision inventory](../rollouts/recorda_integration_139_20261229.json)
+confirm three merges by ancestry and content. The remaining 22 PRs
+and one TopoMT branch would bring all 26 copies into agreement at the
+observed revisions. The two-path TopoMT check collected eight tests
+with the owner's proposed repair. The full suite remains due.
+
+Ackredit confirmed the exclusion for attribution decisions.
+MolSysMT closed [its review](https://git.uibcdf.org/MolI/molsysmt/issues/817#issuecomment-21868).
+MolSysViewer and BindingMT documented provider behavior and still
+need to review native decisions. ModelMT delegates the reader view
+through two entry points. The [four new members](../rollouts/recorda_integration_139_20261229.md#four-incubating-members)
+have separate checks for delegated import, mesh construction, trajectory
+continuity and the first executable ProteinMT result.
+
+The [source replay](../rollouts/recorda_integration_139_20261229.md#results-with-the-matching-extension)
+passed all 57 selected cases with the PyUnitWizard 0.29.7 tag and a
+private MolSysMT extension built from the tested source. The earlier
+binary lacked the XTC reader. A successful ModelMT read preserved all
+four missing slots and returned no candidates in the empty fixture.
 
 ## Alternatives and refuted paths
 
@@ -129,11 +152,11 @@ sessions and project interpretation remain separately owned.
 
 ## Local implementation issues
 
-The [inventory](../recorda_reviews.toml) contains all 26 owner links. Use
-[MolSysMT #817](https://git.uibcdf.org/MolI/molsysmt/issues/817) for broader
-coverage and [ModelMT #1](https://git.uibcdf.org/MolI/modelmt/issues/1)
-for the reader and its scientific scope. The original MolSysMT #729
-remains closed. A new receiving issue leaves its historical scope intact.
+The [inventory](../recorda_reviews.toml) contains all 26 owner links.
+[MolSysMT #817](https://git.uibcdf.org/MolI/molsysmt/issues/817) and
+the original MolSysMT #729 are closed for their recorded scopes. Follow
+[ModelMT #1](https://git.uibcdf.org/MolI/modelmt/issues/1) for the reader
+and its scientific scope.
 
 ## Dependencies and risks
 
