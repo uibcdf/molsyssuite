@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import sys
 import tomllib
 from pathlib import Path
@@ -284,6 +285,23 @@ def _validate_registry() -> list[str]:
     errors.extend(python_ecosystem_status.validate(data))
     errors.extend(python_distribution_status.validate(data))
     errors.extend(dependency_graph.validate(data))
+    quantities = policies.get("quantity-boundaries", {})
+    floor = quantities.get("pyunitwizard-minimum")
+    if not isinstance(floor, str) or not re.fullmatch(
+        policies["release-version"]["pattern"], floor
+    ):
+        errors.append("suite.toml: PyUnitWizard needs a minimum release version")
+    uses = quantities.get("pyunitwizard-other-uses")
+    if not isinstance(uses, dict) or any(
+        name not in names
+        or name == "pyunitwizard"
+        or not isinstance(use, str)
+        or not use.strip()
+        for name, use in uses.items()
+    ):
+        errors.append(
+            "suite.toml: each additional PyUnitWizard use needs a registered client and scope"
+        )
     errors.extend(
         _development_data_findings(
             {name for name in names if isinstance(name, str)},

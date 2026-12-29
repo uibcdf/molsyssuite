@@ -24,6 +24,11 @@ import yaml
 from packaging.specifiers import SpecifierSet
 from packaging.version import Version
 
+if __package__:
+    from . import pyunitwizard_clients
+else:
+    import pyunitwizard_clients
+
 ROOT = Path(__file__).resolve().parents[2]
 RECIPE = ROOT / "devtools/conda-envs/molsyssuite-dev-py314.yaml"
 QT_PACKAGES = {"pyside6", "qt6-main", "qt6-webengine", "qt6-positioning"}
@@ -515,6 +520,17 @@ def verify_runtime(sources: list[dict]) -> dict:
         raise ValueError("historical Qt fork is present in the canonical environment")
     imports = []
     for source in sources:
+        if source["name"] == "pyunitwizard":
+            check = pyunitwizard_clients.runtime_report()
+            if check["errors"]:
+                raise ValueError(
+                    f"PyUnitWizard client check failed: {json.dumps(check)}"
+                )
+            if check.get("commit") != source["sha"]:
+                raise ValueError(
+                    "PyUnitWizard editable does not match the inventoried commit"
+                )
+            source = {**source, "source_version": check["source_version"]}
         module = importlib.import_module(source["name"].replace("-", "_"))
         origin = Path(module.__file__).resolve()
         if not origin.is_relative_to(Path(source["path"]).resolve()):

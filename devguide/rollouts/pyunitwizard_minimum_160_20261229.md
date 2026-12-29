@@ -69,3 +69,61 @@ reported `0.29.5+5.g4b68ca4` while the tracked package matched the 0.29.7
 tag. `python -B -m versioningit` in that checkout returned 0.29.7.
 The discrepancy leaves that environment unqualified. No shared
 installation or component checkout was changed.
+
+## Environment checks
+
+On 29 December, Ixtlilton ran the [client checks](../quantity_boundaries.md#check-a-client-environment)
+on Linux x86_64 with CPython 3.14.10, packaging 26.3 and versioningit 3.3.0.
+
+| Input | Command or operation | Result |
+| --- | --- | --- |
+| Existing `MolI_dev@3.14` editable | `python -B devtools/scripts/pyunitwizard_clients.py runtime` | Exit 1. Both stamps reported `0.29.5+5.g4b68ca4`. The checkout reported 0.29.7 at `9438a918`. |
+| Same interpreter after importing the provider | `runtime_report()` through `runpy.run_path` | The same conflict was visible without restarting the interpreter. |
+| Isolated 0.29.7 source and test metadata | `runtime` followed by `runtime --production` in fresh processes | Exit 0 with all three versions equal. Production rejected the editable input with exit 1. |
+
+For the positive control, clone the [tagged source](https://git.uibcdf.org/MolI/pyunitwizard/commit/9438a918b25ea453e5ccfd63a9b161aa2bf9f1c7)
+in scratch space. In the clone, run `python -B -m versioningit --write .`
+and `setuptools.build_meta.prepare_metadata_for_build_editable` with an
+empty private metadata directory. Supply the clone's file URI and
+`dir_info.editable = true` in a test `direct_url.json`. Put the metadata
+directory and clone first on `PYTHONPATH` for the two processes. This
+exercises the source and generated metadata with a simulated installer
+record. It leaves the shared installation untouched.
+
+At 16:17 CDMX both main-channel indexes above still lacked a suitable build.
+The highest versions were 0.29.5 in `noarch` and 0.25.0 in `linux-64`.
+The [suite candidate](../../devtools/conda-envs/molsyssuite-prod-py314.yaml)
+now requests `uibcdf::pyunitwizard>=0.29.7` explicitly. Its
+[Conda record tests](../../tests/test_pyunitwizard_clients.py) use fixtures.
+Clean production installation and capability checks remain open under
+[MolSysSuite #107](https://git.uibcdf.org/MolI/MolSysSuite/issues/107).
+[MolI's profile](https://git.uibcdf.org/MolI/MolI/issues/56#issuecomment-22182)
+and [Sabueso and Praxis checks](https://git.uibcdf.org/MolI/MolI/issues/114#issuecomment-22115)
+have separate evidence.
+
+## Manifest check
+
+At 16:18:47–16:18:50 CDMX, the Forgejo main branches of 23 Python members
+other than the provider yielded 22 root manifests. ProteinMT still had its
+registered missing-manifest exception. Use the revisions in the
+[15:28 inventory](pyunitwizard_0297_161_20261229.json) with these updates.
+
+| Member | Main revision |
+| --- | --- |
+| AlloMT | `bdb29a7c3f4799eec0c386b47260c8b8711de296` |
+| BindingMT | `69d88cc557c39a9027f72260fbaf8d3111451a2e` |
+| ModelMT | `7f5329b850accf4e134165373ac9c9fbf0f35475` |
+| MolSysMT | `2fda82bbf4cd93204f40c590f79fbc53e0baaafb` |
+| MolSysViewer | `3afb806d20aafe2d4d34a43a691dae3a252b17de` |
+| PharmacophoreMT | `d7162ab16429af2ec6a32e97bed68238c2810569` |
+| SMonitor | `46bd386844e4ea96e0186d9876a862ddfd1956d7` |
+
+Read each root `pyproject.toml` at its recorded commit and check its Git blob
+ID before export to `$workspace/<member>/pyproject.toml`. Check the complete
+ProteinMT root tree before creating its empty directory. Run
+`python -B devtools/scripts/pyunitwizard_clients.py manifests "$workspace"`.
+The command returned 1 with 13 `allows-older` results and no unresolved
+reads. Twelve members declare a required dependency. ArgDigest declares
+the provider only in extras. The remaining nine manifests have no direct
+declaration. Eight additional paths in the registry, including MolSysSketcher's
+Python host adapter, still need checks in their actual environments.

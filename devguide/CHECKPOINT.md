@@ -57,7 +57,9 @@ separately.
 
 - [PyUnitWizard 0.29.7 or later is required](quantity_boundaries.md#minimum-pyunitwizard-version)
   for clients that use it. The [21 team notices](rollouts/pyunitwizard_minimum_160_20261229.md)
-  cover client and development profiles. The [0.29.7 source](archive/receive_pyunitwizard_0_29_7.md)
+  cover client and development profiles. [Check each interpreter](quantity_boundaries.md#check-a-client-environment)
+  before use. The [manifest check](rollouts/pyunitwizard_minimum_160_20261229.md#manifest-check)
+  found 13 declarations still allowing older releases. The [0.29.7 source](archive/receive_pyunitwizard_0_29_7.md)
   is available. Check original inputs before reusing older `quantities`
   measurements. The [consumer review](pending_proposals/pyunitwizard_unit_boundaries.md#receiving-the-0297-source)
   confirmed two current guides on main and ten pending integrations.
@@ -82,7 +84,8 @@ separately.
   and record the tested commit, environment, command and result in the owning thread.
 - [Environment qualification](https://git.uibcdf.org/MolI/MolSysSuite/issues/107)
   remains open. Keep the [shared prefix pause](development_workspace.md#controlled-name-migration-and-future-production-profiles)
-  in effect. The [production recipe](production_environment_profiles.md) is a candidate.
+  in effect. The [production recipe](production_environment_profiles.md) needs
+  a qualifying `uibcdf` PyUnitWizard build before installation and testing.
 - [Policy adoption](https://git.uibcdf.org/MolI/MolSysSuite/issues/17) tracks
   each owner's caller and validation separately from guide delivery. The
   [review](rollouts/policy_review_17_20261227.md) and [ModelMT update](rollouts/modelmt_manifest_146_20261227.json)

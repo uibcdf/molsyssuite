@@ -25,6 +25,12 @@ The [first candidate recipe](../devtools/conda-envs/molsyssuite-prod-py314.yaml)
 targets molecular representation and interactive visualization with the
 published Linux/Python 3.14 MolSysMT and MolSysViewer builds. Follow the
 [creation and update instructions](../devtools/conda-envs/README.md#production-with-published-packages).
+The recipe requires `uibcdf::pyunitwizard>=0.29.7` even when the two clients
+allow older transitive selections. The [29 December check](rollouts/pyunitwizard_minimum_160_20261229.md#environment-checks)
+found no qualifying build on the main channel for this platform. Defer
+creation and update until a suitable build is available. Then verify
+the [installed import](quantity_boundaries.md#check-a-client-environment)
+and exercise the selected capabilities.
 Full profile qualification remains under #107. The older
 `devtools/conda-envs/molsyssuite.yaml` is the historical published-package recipe.
 The shared development prefix transition follows [its own review](development_workspace.md#controlled-name-migration-and-future-production-profiles).

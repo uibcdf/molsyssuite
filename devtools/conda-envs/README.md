@@ -305,16 +305,22 @@ Broader scientific/GUI evidence and public admission retain their component owne
 
 [The Python 3.14 production recipe](molsyssuite-prod-py314.yaml) targets Linux
 x86_64 users working with the published MolSysMT and MolSysViewer pair in
-JupyterLab. It creates `MolSysSuite@3.14` from the exact `uibcdf` builds already
-qualified as a pair. Run either creation or update from the repository root.
+JupyterLab. The candidate requires [PyUnitWizard 0.29.7 or later](../../devguide/quantity_boundaries.md#minimum-pyunitwizard-version).
+On 29 December 2026 the `uibcdf` main channel lacked a qualifying build.
+Wait for a suitable package before trying either command. Keep the floor
+when updating an existing environment.
+
+Run creation or update from the repository root. After activation, stop
+if the installed import check fails.
 
 ```bash
 env_manager=$(command -v mamba || command -v conda)
 recipe=devtools/conda-envs/molsyssuite-prod-py314.yaml
 CONDA_CHANNEL_PRIORITY=strict "$env_manager" env create --file "$recipe"
 CONDA_CHANNEL_PRIORITY=strict "$env_manager" env update --name 'MolSysSuite@3.14' --file "$recipe"
-conda activate 'MolSysSuite@3.14'
-python -I -c 'import sys, molsysmt, molsysviewer; assert sys.version_info[:2] == (3, 14); print(molsysmt.__file__, molsysviewer.__file__)'
+conda activate 'MolSysSuite@3.14' &&
+  python -I -B devtools/scripts/pyunitwizard_clients.py runtime --production &&
+  python -I -c 'import sys, molsysmt, molsysviewer; assert sys.version_info[:2] == (3, 14); print(molsysmt.__file__, molsysviewer.__file__)'
 ```
 
 [MolSysSuite #107](https://git.uibcdf.org/MolI/MolSysSuite/issues/107) tracks

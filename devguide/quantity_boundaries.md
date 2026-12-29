@@ -46,6 +46,74 @@ Align manifests, recipes and environments when the installation route
 can supply the required version. Preserve optional dependencies and check
 the actual consumer boundary at the minimum.
 
+### Check a client environment
+
+From a MolSysSuite checkout, run the [client check](../devtools/scripts/pyunitwizard_clients.py)
+with the Python executable used by the application. Use the second form
+for the production candidate.
+
+```bash
+python -B devtools/scripts/pyunitwizard_clients.py runtime
+python -I -B devtools/scripts/pyunitwizard_clients.py runtime --production
+```
+
+For a running notebook, inspect the kernel itself. A new process can miss a
+cached import. Set `suite` to the trusted MolSysSuite checkout.
+
+```python
+import runpy
+from pathlib import Path
+
+suite = Path("/path/to/MolSysSuite")
+check = runpy.run_path(str(suite / "devtools/scripts/pyunitwizard_clients.py"))
+report = check["runtime_report"]()
+print(report)
+if report["errors"]:
+    raise RuntimeError("Check the PyUnitWizard installation before continuing")
+```
+
+The check reads the minimum from [suite.toml](../suite.toml). It requires
+Python 3.11 or later and `packaging`. It compares the loaded module's version
+and resolved file with the distribution selected by that interpreter.
+For a local editable installation it also checks the recorded directory,
+Git commit and version derived by `versioningit` without writing a version file.
+Use trusted checkouts with Git, local tags and the project's versioning tools.
+Production also requires a non-editable package under the current Python
+prefix. Exactly one Conda record must match its version, list the imported
+file and identify a main-channel `uibcdf` build for `noarch` or `linux-64`.
+This local check cannot authenticate the archive or prove availability.
+
+The JSON report includes local paths. Remove private paths before sharing it.
+Exit 1 means a check failed or the evidence was insufficient. Exit 0 applies
+only to the inspected import. Check the client's operation and units separately.
+
+### Track declarations by component
+
+```bash
+python -B devtools/scripts/pyunitwizard_clients.py manifests "$workspace"
+```
+
+Use the parent directory of the registered member checkouts or exported
+manifests. This offline operation reads the working files. Record each
+revision and any local edits alongside the result.
+The JSON includes the manifest SHA-256, each required or extra declaration,
+and any additional use identified in the [notice inventory](rollouts/pyunitwizard_minimum_160_20261229.md).
+The command imports no member and never installs packages.
+
+| State | Interpretation |
+| --- | --- |
+| `covered` | All inspected numeric release ranges meet the minimum. Each extra retains the base requirements. |
+| `allows-older` | At least one range permits an older release. |
+| `incompatible` | A range excludes every release at or above the minimum. |
+| `review` | Missing, invalid, conditional or unsupported evidence, or a mismatch with the registered dependency graph. |
+| `not-declared`, `outside-python-profile`, `manifest-exception` | No direct declaration to assess in this scope. Check any `other_use` when running that feature. |
+
+`needs_attention` lists components with `allows-older`, `incompatible` or
+`review`. A nonempty list gives exit 1. A clean report gives exit 0 for
+declarations alone. Record actual imports in the relevant client issues,
+including for indirect and optional paths. The report cannot discover all
+dynamic imports or establish which solver result a user received.
+
 ## Applicability
 
 Apply this contract to new or changed boundaries that persist physical quantities

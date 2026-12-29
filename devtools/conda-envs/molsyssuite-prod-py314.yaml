@@ -6,6 +6,8 @@ channels:
   - nodefaults
 dependencies:
   - python=3.14
+  # Reject older transitive selections even while a suitable build is pending.
+  - uibcdf::pyunitwizard>=0.29.7
   - uibcdf::molsysmt=0.23.0=pyabi3h03bb3b7_0
   - uibcdf::molsysviewer=0.24.0=py_1
   - jupyterlab

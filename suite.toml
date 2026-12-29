@@ -98,6 +98,19 @@ adoption = "new-or-changed-quantity-interchange-boundaries"
 normative = "devguide/quantity_boundaries.md"
 rollout = "devguide/rollouts/quantity_boundaries.md"
 provider-issue = "uibcdf/pyunitwizard#83"
+pyunitwizard-minimum = "0.29.7"
+
+# Additional paths identified in MolSysSuite #160. These are checks to run
+# when the feature is used, not install requirements or graph edges.
+[policies.quantity-boundaries.pyunitwizard-other-uses]
+ackredit = "qualification tests"
+allomt = "examples"
+depdigest = "integration probe"
+membranemt = "lattice via MolSysMT"
+molsyssketcher = "Python host adapter"
+peptidemt = "interface calculations"
+smonitor = "Sentinel benchmarks"
+truxy = "benchmark inputs"
 
 [policies.ackredit-clients]
 owner = "uibcdf/molsyssuite"

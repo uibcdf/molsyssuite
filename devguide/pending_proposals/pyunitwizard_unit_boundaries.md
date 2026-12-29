@@ -30,6 +30,12 @@ tracks direct platform clients. Verify the imported version and source
 in each actual environment. Owner confirmation, package availability and
 any changes to dependency declarations remain separate work.
 
+The [environment and manifest checks](../rollouts/pyunitwizard_minimum_160_20261229.md#environment-checks)
+detect the stale shared editable and 13 declarations that still allow older
+releases. The [production candidate](../production_environment_profiles.md)
+requires a qualifying Conda package. Retain the shared prefix pause and
+record independent client outcomes as they arrive.
+
 ## What changed
 
 The [provider handoff](https://git.uibcdf.org/MolI/MolSysSuite/issues/160#issuecomment-20611)
@@ -198,6 +204,8 @@ locally. These results cover source files and administrative checks.
   tagged source. Retain separate evidence for other installations.
 - [ ] Collect remaining owner outcomes or explicit deferrals, including
   any exposure through dynamically selected backends.
+- [x] Provide separate checks for declared requirements, the live import
+  and the production Conda record. Reproduce the stale editable conflict.
 - [ ] Verify that each affected client uses at least 0.29.7. Check its
   supported installation routes, keep optional paths optional and record
   any pending provider or packaging work with its owner.

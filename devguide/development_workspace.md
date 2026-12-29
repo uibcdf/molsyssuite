@@ -185,6 +185,13 @@ Publishing a new tag does not update installed metadata or a versioningit
 generated `_version.py`. Reinstall after the tag is available locally; restart
 existing Python processes to refresh cached version values and native code.
 
+The `runtime` operation checks the PyUnitWizard client minimum and compares
+the imported version, distribution metadata and Git-derived version with the
+inventoried editable checkout. To investigate a single interpreter or live
+kernel, use the [standalone check](quantity_boundaries.md#check-a-client-environment).
+If it fails, pause the affected work. Test a separate private environment
+while the shared prefix remains under the migration pause.
+
 ## Run the selected tests
 
 After activation and interpreter/dependency/import verification, run tests in the
