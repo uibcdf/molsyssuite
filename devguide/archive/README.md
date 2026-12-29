@@ -12,12 +12,14 @@ See the [tracker map](../ISSUE_TRACKING.md) for the corresponding Forgejo thread
 
 <!-- generated: devguide_index -->
 
-### Resolved (138)
+### Resolved (140)
 
 - 2026-12-28 · [#148](https://git.uibcdf.org/MolI/MolSysSuite/issues/148) · [Admit Metabasis as an incubating primary scientific component for discrete transition networks.](admit_metabasis.md)
 - 2026-12-28 · [#149](https://git.uibcdf.org/MolI/MolSysSuite/issues/149) · [Register ProteinMT as an active, incubating primary scientific component and assign package reviews.](admit_proteinmt.md)
+- 2026-12-28 · [#157](https://git.uibcdf.org/MolI/MolSysSuite/issues/157) · [Associate ArgDigest 0.18.0 on Forgejo with the existing consumer notices and staged dependency review.](argdigest_018_source_notice.md)
 - 2026-12-28 · [#115](https://github.com/uibcdf/molsyssuite/issues/115) · [Coordinate optional DeclaredRegistry admission, guide delivery and MolSysMT receiving.](coordinate_depdigest_declared_registry_adoption.md)
 - 2026-12-28 · [#145](https://git.uibcdf.org/MolI/MolSysSuite/issues/145) · [Assign standalone protein inference and general protein design to ProteinMT.](proteinmt_scientific_scope.md)
+- 2026-12-28 · [#159](https://git.uibcdf.org/MolI/MolSysSuite/issues/159) · [Verify the private SMonitor diagnostic changes at the ArgDigest and Recorda boundaries.](smonitor_diagnostic_handoff.md)
 - 2026-12-27 · [#155](https://git.uibcdf.org/MolI/MolSysSuite/issues/155) · [Record AlloMT's optional Ackredit, DepDigest and SMonitor integrations.](allomt_optional_integrations.md)
 - 2026-12-27 · [#153](https://git.uibcdf.org/MolI/MolSysSuite/issues/153) · [Verify the ArgDigest minimum of DepDigest 0.12.0 and route consumer checks.](argdigest_depdigest_evidence.md)
 - 2026-12-27 · [#156](https://git.uibcdf.org/MolI/MolSysSuite/issues/156) · [Record the DepDigest 0.16.0 internal source tag and assign guide and consumer follow-up.](depdigest_016_source_notice.md)

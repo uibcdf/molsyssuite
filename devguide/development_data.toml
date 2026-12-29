@@ -1,0 +1,158 @@
+# One reviewed workflow per member at minimum. See temporary_resources.md.
+# Source refers to development data for the named scope, independent of software installation.
+
+[smonitor]
+source = "repository"
+workflow = "Public API assertions use the tracked export list."
+recheck = "Review a new captured session or externally retained Sentinel history."
+record = "https://git.uibcdf.org/MolI/smonitor/src/commit/0d1744dc7b01b077c164738b426b3b1e745f775f/tests/test_api_contract.py"
+
+[argdigest]
+source = "repository"
+workflow = "Call binding tests define their functions and inputs inline."
+recheck = "Review use of an external consumer corpus."
+record = "https://git.uibcdf.org/MolI/argdigest/src/commit/6401c8dbf25f93af38cbf04cf4c528d3d7b97e8a/tests/test_call_shape_errors.py"
+
+[depdigest]
+source = "repository"
+workflow = "Import analysis tests construct source snippets in the test."
+recheck = "Review a new audit that needs an external checkout or evidence bundle."
+record = "https://git.uibcdf.org/MolI/depdigest/src/commit/00703b03abf276d75d3a963073eba11af6e45b6d/tests/test_ast_tools.py"
+
+[pyunitwizard]
+source = "repository"
+workflow = "API layout checks inspect installed dependencies and tracked re-exports."
+recheck = "Review a new external unit dataset or stored benchmark."
+record = "https://git.uibcdf.org/MolI/pyunitwizard/src/commit/0b63c42101c54f89053e1a23abdc1170012f35d3/tests/test_api_layout.py"
+
+[pytest-receptor]
+source = "repository"
+workflow = "Artifact reader tests generate temporary event records."
+recheck = "Review retained run artifacts used as required inputs."
+record = "https://git.uibcdf.org/MolI/pytest-receptor/src/commit/894c3b65df7f4c9afcc1c720994c5e848da01c3c/tests/test_artifact.py"
+
+[gh-run-receptor]
+source = "repository"
+workflow = "Aggregation controls use test records built from tracked code."
+recheck = "Review the first required external run archive."
+record = "https://git.uibcdf.org/MolI/gh-run-receptor/src/commit/65805e2e1fe4364e493001abccefa7d5f715d6c6/tests/test_aggregation.py"
+
+[molsysmt]
+source = "shared"
+workflow = "MolSysMT validation inputs, benchmarks and retained qualification records."
+follow_up = "https://git.uibcdf.org/MolI/MolI/issues/88"
+record = "https://git.uibcdf.org/MolI/molsysmt/src/commit/d02ab62439887324cf07e7f36104a3471e9318c2/devguide/shared_development_data.md"
+
+[molsysviewer]
+source = "shared"
+workflow = "MolSysViewer qualification fixtures, browser evidence and source controls."
+follow_up = "https://git.uibcdf.org/MolI/MolI/issues/97"
+record = "https://git.uibcdf.org/MolI/molsysviewer/src/commit/68bdd4aa3769e1a4e84262cb1e2d0e951088d55e/devguide/development_data.md"
+
+[topomt]
+source = "shared"
+workflow = "TopoMT migrated units, benchmarks and retained validation receipts."
+follow_up = "https://git.uibcdf.org/MolI/MolI/issues/96"
+record = "https://git.uibcdf.org/MolI/topomt/src/commit/842573fc60b73ac36c5525b1efa0694e011285bd/devguide/shared_development_data.md"
+
+[pharmacophoremt]
+source = "shared"
+workflow = "PharmacophoreMT benchmark collections and retained build artifacts."
+follow_up = "https://git.uibcdf.org/MolI/MolI/issues/90"
+record = "https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/7fa6c0a5aeeb7a4796cf4a7a0e96a20a85c9ca2c/devguide/validation_collection.md"
+
+[elastnetmt]
+source = "repository"
+workflow = "The import check constructs an application unit policy locally."
+recheck = "Review a molecular benchmark that needs files outside the checkout."
+record = "https://git.uibcdf.org/MolI/elastnetmt/src/commit/ef376ef07f1d6bdc6edf22191d323d86a8744622/tests/test_unit_policy.py"
+
+[bindingmt]
+source = "shared"
+workflow = "BindingMT validation bundles and the migration inventory."
+follow_up = "https://git.uibcdf.org/MolI/MolI/issues/91"
+record = "https://git.uibcdf.org/MolI/bindingmt/src/commit/f76d21fc8e5f28fbdf73030c9432f0c054c79cd3/devguide/shared_development_data.md"
+
+[ackredit]
+source = "repository"
+workflow = "The report comparison uses test attributions and generated output."
+recheck = "Review a required external attribution database."
+record = "https://git.uibcdf.org/MolI/ackredit/src/commit/a95a95beece69748e1d5c5d936a7d4e58a1e786a/tests/test_aggregation.py"
+
+[lindelint]
+source = "repository"
+workflow = "Engine-selection tests simulate missing optional engines."
+recheck = "Review a retained engine comparison or external molecular input."
+record = "https://git.uibcdf.org/MolI/lindelint/src/commit/150b2a4010bbed6918be96f209c4d90c9dddd1a0/tests/test_engine_selection.py"
+
+[molsys-ai]
+source = "repository"
+workflow = "Reporting checks use the tracked governance files."
+recheck = "Review a required external evaluation set or model artifact."
+record = "https://git.uibcdf.org/MolI/molsys-ai/src/commit/b41e20837c822879d6f549032dac4d59b2315224/tests/test_reporting_protocol.py"
+
+[opencastp]
+source = "shared"
+workflow = "OpenCASTp benchmark inputs and retained experiments. The migration receipt still needs an independent pin."
+follow_up = "https://git.uibcdf.org/MolI/MolI/issues/92"
+record = "https://git.uibcdf.org/MolI/opencastp/src/commit/078140c192286741a81726db97151a5cad779c09/devguide/shared_development_data.md"
+
+[peptidemt]
+source = "shared"
+workflow = "PeptideMT review archive and derived SQLite snapshot. Check the reader identity separately."
+follow_up = "https://git.uibcdf.org/MolI/MolI/issues/93"
+record = "https://git.uibcdf.org/MolI/peptidemt/src/commit/f2a0d160b8c7d7b42e03df7ce2535a23f46eab28/devguide/peptide_evidence_distribution.md"
+
+[allomt]
+source = "shared"
+workflow = "AlloMT retained structures and replays. Newer panels can have separate checksums."
+follow_up = "https://git.uibcdf.org/MolI/MolI/issues/95"
+record = "https://git.uibcdf.org/MolI/allomt/src/commit/210fdd0f37411535e44eb7b73f0daba75e2e4967/devguide/shared_development_data.md"
+
+[molsyssketcher]
+source = "shared"
+workflow = "MolSysSketcher shared development fixtures and benchmark archives."
+follow_up = "https://git.uibcdf.org/MolI/MolI/issues/94"
+record = "https://git.uibcdf.org/MolI/molsyssketcher/src/commit/71f61aa8f6cc497c20afb16c9b106b455f9578ec/devguide/WORKSPACE.md"
+
+[landscapemt]
+source = "repository"
+workflow = "The free-particle controls use constructed inputs."
+recheck = "Review a workflow requiring a retained trajectory or frame map."
+record = "https://git.uibcdf.org/MolI/landscapemt/src/commit/3807806f00b53fb2769acdbf1f404b8888c08d15/tests/test_diagnostics_and_free_particle.py"
+
+[viablemt]
+source = "repository"
+workflow = "Assessment tests use locally constructed proposal and follow-up records."
+recheck = "Review a provider dataset required for a new assessment."
+record = "https://git.uibcdf.org/MolI/viablemt/src/commit/2138441eac76d0208d05c05ae90b7e551b7af562/tests/test_assessment.py"
+
+[membranemt]
+source = "repository"
+workflow = "Geometric lattice controls generate their inputs."
+recheck = "Review any required external structure or validation collection."
+record = "https://git.uibcdf.org/MolI/membranemt/src/commit/605a7d57c21c101d6b75cb7a422958968699b1ef/tests/test_lattice.py"
+
+[truxy]
+source = "shared"
+workflow = "OpenCASTp supplies the optional oracle inputs. TopoMT retains the lattice trial under its own root."
+follow_up = "https://git.uibcdf.org/MolI/truxy/issues/17"
+record = "https://git.uibcdf.org/MolI/truxy/src/commit/e10fc89b18635f81235de04196469681db85ae2a/devguide/evaluation.md"
+
+[modelmt]
+source = "shared"
+workflow = "Sabueso supplies three pinned inputs to the ModelMT offline reference check. MolSysMT supplies a tracked control."
+follow_up = "https://git.uibcdf.org/MolI/modelmt/issues/1"
+record = "https://git.uibcdf.org/MolI/modelmt/src/commit/9736e16e00ac5bf6f90634aef6b48584b0ee5a4a/devguide/evidence/README.md"
+
+[metabasis]
+source = "repository"
+workflow = "Microstate tests use constructed inputs."
+recheck = "Review a retained trajectory, state assignment or new LandscapeMT adapter."
+record = "https://git.uibcdf.org/MolI/metabasis/src/commit/887cfe53baa06b8d127bdf4a4bbaeb79837ad20b/tests/test_microstates.py"
+
+[proteinmt]
+source = "repository"
+workflow = "The offline reader uses tracked observations.json. Original input verification has separate prerequisites."
+recheck = "Review before adding original files or retained prediction results to a routine check."
+record = "https://git.uibcdf.org/MolI/proteinmt/src/commit/0b56c8602e88171e16e6b5d0641393984a907cf4/devguide/evidence/test_replay.py"

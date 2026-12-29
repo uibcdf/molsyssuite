@@ -65,6 +65,13 @@ Add the accepted component to
 `suite.toml` before generating its repository. Registration makes applicability explicit
 and lets the central conformance checker distinguish a member from an unrelated project.
 
+In the same change, add the member's [development data review](development_data.toml).
+Record the first workflow, its owner record and either the reason tracked
+or generated fixtures suffice with a review trigger, or the shared-input
+follow-up issue. The admission proposal can serve as the initial record
+before generation. Follow the [clean checkout procedure](temporary_resources.md#repeat-a-shared-input-check)
+before accepting shared-input evidence.
+
 Do not use the kit to create a second implementation of a capability already owned by a
 member without first resolving ownership in the proposal.
 
@@ -270,6 +277,9 @@ Record the manual result and outstanding checks in the owning Forgejo thread.
    --repository uibcdf/<repository>`.
    For a separate admission also [check the published registry](#check-a-forgejo-admission-against-the-published-registry).
    Repeat this check whenever `project.dependencies` changes.
+   Review the [data inventory](temporary_resources.md#maintain-member-coverage)
+   against the first actual tests. Link any shared input workflow from
+   the component instructions and developer guide.
 4. Replace the generated README description with a concrete purpose and initial public
    boundary; document any intentional policy exception with an issue and expiry.
 5. Create the remote repository, protect `main` and enable the CI workflow. Stagger the

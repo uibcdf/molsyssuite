@@ -3,9 +3,8 @@
 from __future__ import annotations
 
 import sys
-from pathlib import Path
-
 import tomllib
+from pathlib import Path
 
 if not __package__:  # Resolve this checkout before any installed devtools package.
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -34,6 +33,45 @@ except ImportError:
     import python_ecosystem_status
     import suite_policy
     from devguide_reports import ROOT, validate_all
+
+
+def _development_data_findings(members: set[str], inventory: Path) -> list[str]:
+    """Check member coverage and review routes without accessing shared inputs."""
+    try:
+        records = tomllib.loads(inventory.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        return [f"{inventory.name}: cannot read development data inventory: {error}"]
+
+    errors = []
+    for name in sorted(members - records.keys()):
+        errors.append(f"{inventory.name}: missing review for {name}")
+    for name in sorted(records.keys() - members):
+        errors.append(f"{inventory.name}: unregistered member {name}")
+
+    for name in sorted(members & records.keys()):
+        row = records[name]
+        prefix = f"{inventory.name}: {name}"
+        if not isinstance(row, dict) or row.get("source") not in (
+            "repository",
+            "shared",
+        ):
+            errors.append(f"{prefix}: expected repository or shared source")
+            continue
+        fields = ("workflow", "record")
+        if row["source"] == "shared":
+            fields += ("follow_up",)
+        else:
+            fields += ("recheck",)
+        for field in fields:
+            value = row.get(field)
+            if not isinstance(value, str) or not value.strip():
+                errors.append(f"{prefix}: missing {field}")
+            elif field == "follow_up" and (
+                not value.startswith("https://")
+                or suite_policy.review_issue_repository(value) is None
+            ):
+                errors.append(f"{prefix}: follow_up must link an owning Forgejo issue")
+    return errors
 
 
 def _validate_registry() -> list[str]:
@@ -199,6 +237,12 @@ def _validate_registry() -> list[str]:
     errors.extend(python_ecosystem_status.validate(data))
     errors.extend(python_distribution_status.validate(data))
     errors.extend(dependency_graph.validate(data))
+    errors.extend(
+        _development_data_findings(
+            {name for name in names if isinstance(name, str)},
+            ROOT / "devguide/development_data.toml",
+        )
+    )
     if not errors:
         errors.extend(
             dependency_graph.view_findings(

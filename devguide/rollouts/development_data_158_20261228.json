@@ -1,0 +1,151 @@
+{
+  "issue": "https://git.uibcdf.org/MolI/MolSysSuite/issues/158",
+  "date": "2026-12-28",
+  "environment": {
+    "site": "Ixtlilton",
+    "profile": "MolI_dev@3.14",
+    "platform": "Linux x86_64",
+    "python": "3.14.10",
+    "pytest": "9.2.0",
+    "scope": "Isolated source checks, serial, one CPU and native thread limits. No protected allocation or measured peak."
+  },
+  "scope": "Read-only identity checks and two private consumer checks. No backup or restoration test.",
+  "inventories": {
+    "molsysmt": {
+      "commit": "d02ab62439887324cf07e7f36104a3471e9318c2",
+      "source": "devtools/data/shared_development_data.sha256",
+      "manifest_sha256": "21ad684af27b478dc4a6d7a6f4a67b55c646093c327e2f0081f93d0745fc4606",
+      "listed": 56,
+      "unique_digests": 56,
+      "bytes": 113067,
+      "checksum_lists": 56
+    },
+    "molsyssketcher": {
+      "commit": "71f61aa8f6cc497c20afb16c9b106b455f9578ec",
+      "source": "devguide/shared-development-inputs.sha256",
+      "manifest_sha256": "43282d1f8339de70dffa39eeb7eb9354b90296790cea3dae6a92d8399dff8937",
+      "listed": 176,
+      "unique_digests": 164,
+      "bytes": 189655800,
+      "checksum_lists": 0
+    },
+    "molsysviewer": {
+      "commit": "68bdd4aa3769e1a4e84262cb1e2d0e951088d55e",
+      "source": "devguide/development_data.sha256",
+      "manifest_sha256": "3d49d67100b173bb1240ca88755bbdf29726009d267358a4002f58f4ec5bfa00",
+      "listed": 189,
+      "unique_digests": 189,
+      "bytes": 70218114,
+      "checksum_lists": 175
+    },
+    "allomt": {
+      "commit": "210fdd0f37411535e44eb7b73f0daba75e2e4967",
+      "source": "devguide/archive/shared_development_data.md",
+      "manifest_sha256": "cc1ace41522ae4e60fcca6918b4c0c74b1ad91fa2758850f4135f0b3e1ce3acb",
+      "listed": 193,
+      "unique_digests": 125,
+      "bytes": 174359146,
+      "checksum_lists": 0
+    },
+    "topomt": {
+      "commit": "842573fc60b73ac36c5525b1efa0694e011285bd",
+      "source": "devguide/shared_development_data.md",
+      "manifests_only": [
+        {
+          "path": "migration_2026_12_04/manifest.jsonl",
+          "sha256": "f6a71257091d50ef145ded8e286c66e11616d8f629f987d4ba94c08648f12038",
+          "bytes": 17828500
+        },
+        {
+          "path": "migration_2026_12_04/units.jsonl",
+          "sha256": "826598884b1365cab1733003851e7a332562f850b34c3d1acfb478eb31e7fd2e",
+          "bytes": 24724
+        }
+      ]
+    },
+    "pharmacophoremt": {
+      "commit": "7fa6c0a5aeeb7a4796cf4a7a0e96a20a85c9ca2c",
+      "source": "devguide/checkpoint.md",
+      "manifests_only": [
+        {
+          "path": "BUILD_RELOCATION_MANIFEST_2026_12_04.json",
+          "sha256": "9da1685849c93a3c18b9155937da3cff760d63a3634bb474a3b9dbfd518b4456",
+          "bytes": 20737562
+        }
+      ]
+    },
+    "bindingmt": {
+      "commit": "f76d21fc8e5f28fbdf73030c9432f0c054c79cd3",
+      "source": "devguide/shared_development_data.md",
+      "manifests_only": [
+        {
+          "path": "validation-data-2026-12-04/manifest.json",
+          "sha256": "c7b0de5a1d1c3bc808bad75cdc8f2005e3bfe799ac4d9c57789595507117f85e",
+          "bytes": 294525
+        }
+      ]
+    }
+  },
+  "molsysmt_selected_payloads": [
+    {
+      "list": "validation/bindingmt-711-20261202/SHA256SUMS",
+      "sha256": "7901efc2bd244622ef252b545ae0c31d1451b4398b406021ec3fa46a231ad4b4",
+      "members": 47,
+      "bytes": 5400697
+    },
+    {
+      "list": "validation/l99a-prepared-702-20261201/SHA256SUMS",
+      "sha256": "6d038b3c035c025ad575e146a4cfc7a93ac9a8c7888a6347b784097b3911ff4f",
+      "members": 1,
+      "bytes": 1737914
+    }
+  ],
+  "peptidemt": {
+    "commit": "f2a0d160b8c7d7b42e03df7ce2535a23f46eab28",
+    "helper_commit": "90b5e912345b49d7dbe795242ca9ecdac55658d0",
+    "zip_bytes": 824103,
+    "zip_sha256": "942da913209e8080f4d64d0fbf40bc5b14e00c3e6e4e5dff36546d6e0b860198",
+    "sqlite_bytes": 7188480,
+    "sqlite_sha256": "0b228d3196217f2ba8f0b4a0734b3bd90b08d0299bad646fd40d6bacea328a0b",
+    "logical_id": "352694cdedaf192a8880643c47d1e0e192773930e2e801db935a653f4836faed",
+    "reader_rejections": 2,
+    "verifier_rejections": 3,
+    "owner_record": "devguide/peptide_evidence_distribution.md",
+    "archive_members_checked": 4,
+    "check": "peptidemt.evidence.open_snapshot with expected_id on private SQLite copy"
+  },
+  "modelmt": {
+    "commit": "9736e16e00ac5bf6f90634aef6b48584b0ee5a4a",
+    "owner_record": "devguide/evidence/offline_support.py",
+    "supplier": "sabueso",
+    "directory": "validation/prediction-confidence-164-20261211",
+    "files": {
+      "AF-P52270-F1-model_v6.cif": {
+        "bytes": 234734,
+        "sha256": "5f33a9bc769eed6f07d4e775431d714137fbc7f5a0d1bfcf1609c79683d66c41"
+      },
+      "AF-P52270-F1-predicted_aligned_error_v6.json": {
+        "bytes": 127874,
+        "sha256": "ac8e81cf534efe8a4baa8377d4577779daabf01bcb50b3a77b3ab912876874e8"
+      },
+      "AF-P52270-F1-prediction-api.json": {
+        "bytes": 1962,
+        "sha256": "f4a42682a479b14597601351fa5cec6402ee8287c7edb86f30f1100deb193917"
+      }
+    },
+    "python_sources": {
+      "smonitor": "0d1744dc7b01b077c164738b426b3b1e745f775f",
+      "argdigest": "35b40ab21eac2a214711399fae8528d2b9cc6bfc",
+      "pyunitwizard": "0b63c42101c54f89053e1a23abdc1170012f35d3",
+      "depdigest": "028f8dd8fdcdbaae4d52897deabb690383379195",
+      "molsysmt": "d02ab62439887324cf07e7f36104a3471e9318c2",
+      "sabueso": "c75be3c192bcb3e2682813fc16fe95f311549909"
+    },
+    "molsysmt_sha256": {
+      "_rust.abi3.so": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce",
+      "data/pdb/1tcd.pdb": "6a67597ad4d07d36fad72c7059a80b2297dc1218291b06261cae1f072e3c204d"
+    },
+    "passed": 6,
+    "blocked_attempts": []
+  }
+}

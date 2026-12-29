@@ -1,5 +1,9 @@
 # Local development workspace
 
+For tests that depend on files outside Git, follow the
+[shared development data procedure](temporary_resources.md#shared-development-data)
+and use the [reviewed member workflow](development_data.toml).
+
 ## Applicability and ownership
 
 Routine Python development and local tests use Python 3.14 under the accepted

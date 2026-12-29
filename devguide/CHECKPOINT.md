@@ -55,6 +55,14 @@ separately.
 
 ### Validation and pending decisions
 
+- The [shared data review](pending_proposals/shared_development_data.md)
+  covers all 26 members. Eleven have a shared input or retained result.
+  Ask owners for independent replays and recovery evidence under
+  [#158](https://git.uibcdf.org/MolI/MolSysSuite/issues/158).
+- [SMonitor receiving](archive/smonitor_diagnostic_handoff.md) covered
+  explicit ArgDigest profiles and Recorda's existing adapter through
+  `2688d69`. Public selection stays at 0.23.0. Independent Sentinel
+  replay remains with [SMonitor #51](https://git.uibcdf.org/MolI/smonitor/issues/51).
 - Follow the [interim Linux procedure](https://git.uibcdf.org/MolI/MolI/src/branch/main/devguide/policies/interim_linux_validation_and_conda.md)
   while automated execution is paused. Preserve hosted workflow definitions.
   For full runs on Ixtlilton, coordinate the [site turn and limits](https://git.uibcdf.org/MolI/MolI-Infraestructura/src/branch/main/operations/ixtlilton-local-ci.md#interim-manual-work-on-ixtlilton)
@@ -95,8 +103,9 @@ separately.
 - The [ArgDigest review](archive/argdigest_depdigest_evidence.md)
   verified the 0.12.0 DepDigest minimum and updated three evidence entries.
   Keep PyUnitWizard's historical staged pair together until its owner
-  selects a replacement. [DepDigest 0.16.0](archive/depdigest_016_source_notice.md)
-  is an internal source tag. Public baselines remain ArgDigest 0.17.1
+  selects a replacement. [ArgDigest 0.18.0](archive/argdigest_018_source_notice.md)
+  and [DepDigest 0.16.0](archive/depdigest_016_source_notice.md)
+  are internal source tags. Public baselines remain ArgDigest 0.17.1
   and DepDigest 0.15.2.
 - The [DepDigest compatibility review](pending_proposals/depdigest_source_compatibility.md#checks-against-the-two-source-tags)
   now covers 16 corrected Conda commands, including three additional
