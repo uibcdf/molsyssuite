@@ -64,19 +64,28 @@ is unchanged.
   Metabasis, ProteinMT and T-Ruxy lack callers. MembraneMT and ModelMT
   have current callers with badge findings. BindingMT received its
   [badge correction](https://git.uibcdf.org/MolI/bindingmt/pulls/121)
-  before the [latest guide check](rollouts/depdigest_tracing_150_20261227.json).
-- The [earlier 122-copy inventory](rollouts/modelmt_manifest_146_20261227.json)
-  recorded 96 matches, 13 missing files and 13 older DepDigest copies.
+  before the [27 December guide check](rollouts/depdigest_tracing_150_20261227.json).
+- The [20:27 CDMX inventory](rollouts/pyunitwizard_guide_160_20261228.json)
+  found 81 current, 28 stale and 13 missing copies on main. The new
+  [PyUnitWizard guide](pending_proposals/pyunitwizard_unit_boundaries.md)
+  accounts for ten additional stale copies since the
+  [19:30 check](rollouts/digest_guides_150_151_20261228.json).
   [ModelMT #4](https://git.uibcdf.org/MolI/modelmt/pulls/4),
   [Metabasis #2](https://git.uibcdf.org/MolI/metabasis/pulls/2) and
-  [T-Ruxy #18](https://git.uibcdf.org/MolI/truxy/pulls/18) supply the missing
-  files. The [latest delivery](rollouts/digest_guides_150_151_20261227.json)
-  verified 11 [ArgDigest](pending_proposals/argdigest_domain_guide.md)
-  and 15 [DepDigest](pending_proposals/depdigest_tracing_guide.md) guide
-  copies at 23:08 CDMX. Thirteen PRs awaited review. PyUnitWizard and
-  TopoMT awaited full pre-PR tests. Track main integration under
+  [T-Ruxy #18](https://git.uibcdf.org/MolI/truxy/pulls/18) supply the missing files.
+  All 122 copies matched in local integrations of 17 PRs and one
+  pre-PR branch, including the
+  [four new members](rollouts/component_admissions_20261227.md#integration-checks-on-28-december).
+  MolSysMT and MolSysViewer had both current guides on main. Track
+  the remaining nine [ArgDigest](pending_proposals/argdigest_domain_guide.md)
+  and thirteen [DepDigest](pending_proposals/depdigest_tracing_guide.md) copies under
   [#151](https://git.uibcdf.org/MolI/MolSysSuite/issues/151) and
   [#150](https://git.uibcdf.org/MolI/MolSysSuite/issues/150).
+- [PyUnitWizard #102](https://git.uibcdf.org/MolI/pyunitwizard/pulls/102#issuecomment-20642)
+  passed its full source check against `7f46e4c`. [TopoMT #51](https://git.uibcdf.org/MolI/topomt/issues/51#issuecomment-20743)
+  still needs a full run. Review the collection and dependency test
+  changes separately and resolve the eight periodic SASA failures with
+  the owner before scheduling another full attempt.
 - The [ArgDigest review](archive/argdigest_depdigest_evidence.md)
   verified the 0.12.0 DepDigest minimum and updated three evidence entries.
   Keep PyUnitWizard's historical staged pair together until its owner

@@ -14,13 +14,68 @@ supersedes: []
 
 # DepDigest tracing and migration guide
 
+## Main branches on 28 December 2026
+
+At 19:30 CDMX, two of the 15 registered consumers had the current
+[DepDigest source](https://git.uibcdf.org/MolI/depdigest/src/commit/00703b03abf276d75d3a963073eba11af6e45b6d/standards/DEPDIGEST_GUIDE.md).
+Its bytes still match the 0.16.0 handoff. Ten main branches had the
+`fa2d1af5` copy and BindingMT had `458fe495`. ModelMT and Metabasis
+still needed their first copies.
+
+- [MolSysMT #803](https://git.uibcdf.org/MolI/molsysmt/pulls/803) landed
+  in [e03152f](https://git.uibcdf.org/MolI/molsysmt/commit/e03152f3bb809dac3784a8016072a5bdf8f88ad6).
+- Forgejo reports [MolSysViewer #421](https://git.uibcdf.org/MolI/molsysviewer/pulls/421#issuecomment-19885)
+  as closed without a merge commit. The second parent of
+  [4fc537e](https://git.uibcdf.org/MolI/molsysviewer/commit/4fc537ee61f56843569ccfb0bf8d87c532108208)
+  is the reviewed head `dc3be4d`. Both digest guides match on main.
+
+The [joint inventory](../rollouts/digest_guides_150_151_20261228.json)
+records the published references and local integrations separately.
+For each review, run `git merge-tree --write-tree <main> <head>` in an
+isolated clone and compare its registered files with the published head
+and canonical source. Check both sets of sibling exports with the
+commands below. The 17 merges include the four [new members](../rollouts/component_admissions_20261227.md#integration-checks-on-28-december).
+All 122 guide relationships matched in the combined trees. On main, 91
+matched, 18 were stale and 13 were missing. The [20:27 check](pyunitwizard_unit_boundaries.md)
+uses a newer PyUnitWizard guide. The DepDigest and ArgDigest counts held.
+
+## Pre-PR checks on 28 December
+
+The [manual receipt](../rollouts/digest_guides_150_151_20261228.json)
+records the two full commands, focused replays, imports, resource limits,
+exit codes and incomplete work under `manual_validation`. On Ixtlilton,
+Linux x86_64, Python 3.14.10 in `MolI_dev@3.14`, the [confirmed turn](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1#issuecomment-20647)
+ended at 20:18 CDMX after all 27 serial services exited. Temporary
+dependencies stayed outside the shared environment.
+
+- [PyUnitWizard #102](https://git.uibcdf.org/MolI/pyunitwizard/pulls/102#issuecomment-20642)
+  changes only the DepDigest guide against its tested base. First
+  `8d221d6` passed 1,426 cases. After integrating main at `7f46e4c`,
+  `f599f88` passed 1,488. Each full run had one expected strict JSON NaN
+  skip, one legacy import warning and no deselections. The owner later
+  advanced to `6e15ba0`. We checked that merge tree for guide and
+  manifest compatibility only.
+- [TopoMT #51](https://git.uibcdf.org/MolI/topomt/issues/51#issuecomment-20743)
+  stopped at collection on the two-guide tree `51fc69b`. The same
+  [test module collision](https://git.uibcdf.org/MolI/topomt/issues/53#issuecomment-20693)
+  reproduced on main. Adding only two package markers restored collection
+  of 6,845 cases. The eight original CLI tests still need their commands.
+- At 1,119 seconds the serial retry on `3aad29a` was on course to exceed
+  the agreed turn. The interrupted run had 339 passes, 31 skips, 17
+  failures and 6,458 unexecuted cases. Nine failures used a removed
+  [private lookup](depdigest_source_compatibility.md#topomt-dependency-tests-on-28-december).
+  The other [eight failures](https://git.uibcdf.org/MolI/topomt/issues/74#issuecomment-20696)
+  reproduced on unmodified TopoMT main with MolSysMT at `950998d`.
+  The owner needs to choose the intended geometry for periodic inputs.
+  Neither test correction is part of the three-guide proposal `7e14a9d`.
+
 ## Internal source 0.16.0 at 23:08 Mexico City time
 
 On 27 December 2026 the [provider lifted the hold](https://git.uibcdf.org/MolI/MolSysSuite/issues/150#issuecomment-19280)
 and confirmed [the 0.16.0 source guide](https://git.uibcdf.org/MolI/depdigest/src/commit/3bb2364aac8fb3eae7cd369cd7b32d8042925a7f/standards/DEPDIGEST_GUIDE.md).
 The [release notice](../archive/depdigest_016_source_notice.md) keeps
 0.15.2 as the public package baseline. The previous 15 review copies differed
-from the new source. The [latest inventory](../rollouts/digest_guides_150_151_20261227.json)
+from the new source. The [27 December inventory](../rollouts/digest_guides_150_151_20261227.json)
 verifies all 15 updated commits. Eleven include the [ArgDigest domain guide](argdigest_domain_guide.md).
 
 Ten PRs and the PyUnitWizard and TopoMT pre-PR branches were updated.
@@ -166,8 +221,9 @@ containment was claimed. Full suites require an operator-confirmed
 
 - [x] Notify every registered owner and verify all proposed copies through
   `3bb2364`. Preserve separate receipts for each delivery.
-- [ ] PyUnitWizard and TopoMT owners should recheck the base and record
-  `pytest tests/` in the linked threads before opening PRs.
+- [x] Record both PyUnitWizard runs and open the owner's review.
+- [ ] Recheck TopoMT against current main and complete `pytest tests/`
+  under the site procedure before opening its PR.
 - [ ] Record each owner's integration commit and recheck fresh main
   snapshots against the current provider. Reconcile later guide revisions
   before closing [#150](https://git.uibcdf.org/MolI/MolSysSuite/issues/150).

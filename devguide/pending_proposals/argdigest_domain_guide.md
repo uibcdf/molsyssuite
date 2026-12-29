@@ -14,16 +14,36 @@ supersedes: []
 
 # ArgDigest domains and positional bypass
 
+## Main branches on 28 December 2026
+
+The [19:30 CDMX inventory](../rollouts/digest_guides_150_151_20261228.json)
+verified two integrations on main, [MolSysMT](https://git.uibcdf.org/MolI/molsysmt/commit/e03152f3bb809dac3784a8016072a5bdf8f88ad6)
+and [MolSysViewer](https://git.uibcdf.org/MolI/molsysviewer/commit/4fc537ee61f56843569ccfb0bf8d87c532108208).
+Seven copies were stale. [Metabasis #2](https://git.uibcdf.org/MolI/metabasis/pulls/2)
+and [ModelMT #4](https://git.uibcdf.org/MolI/modelmt/pulls/4#issuecomment-20352)
+still supply the two missing copies. All 11 local integrations match
+[ArgDigest main](https://git.uibcdf.org/MolI/argdigest/src/commit/6401c8dbf25f93af38cbf04cf4c528d3d7b97e8a/standards/ARGDIGEST_GUIDE.md),
+which retains the handoff digest. The [joint check](depdigest_tracing_guide.md#main-branches-on-28-december-2026)
+explains how we confirmed the MolSysViewer merge and verified the trees.
+
+The [20:27 inventory](../rollouts/pyunitwizard_guide_160_20261228.json)
+retained those counts after the PyUnitWizard update. The
+[TopoMT attempt](depdigest_tracing_guide.md#pre-pr-checks-on-28-december)
+remains incomplete. The owner has the collection and dependency test
+corrections separately from the three guides.
+
+## Delivery on 27 December 2026
+
 The [provider handoff](https://git.uibcdf.org/MolI/MolSysSuite/issues/151#issuecomment-18024)
 named ten destinations. The current registry also includes ModelMT. At
 23:08 Mexico City time on 27 December all 11 [published review commits](../rollouts/digest_guides_150_151_20261227.json)
 matched the [canonical guide](https://git.uibcdf.org/MolI/argdigest/src/commit/a08854335b965bf34572268aca62e950f3d72e19/standards/ARGDIGEST_GUIDE.md).
 The file at `a088543` is identical to the one supplied at `7704029`.
 
-## Receiving decisions
+### Receiving decisions
 
 Nine main branches still had the earlier guide. The two first copies
-remain in the onboarding reviews for Metabasis and ModelMT. All eleven
+were in the onboarding reviews for Metabasis and ModelMT. All eleven
 routes also carry the [DepDigest source guide](depdigest_tracing_guide.md).
 The shared inventory records each base, review commit, main copy, owner
 notice and validation result. Each latest commit touches only registered
@@ -91,7 +111,7 @@ differences cleared. The [joint validation](depdigest_tracing_guide.md)
 used the same review checkouts. No package requirement changed.
 
 - [x] Verify all published copies, notify the owners and inspect positional calls.
-- [ ] Recheck TopoMT against current main and record the full pre-PR tests
-  in its owner thread under the approved site procedure.
+- [ ] Complete the [TopoMT pre-PR checks](https://git.uibcdf.org/MolI/topomt/issues/51#issuecomment-20743)
+  after the owner resolves the remaining failures.
 - [ ] Record each integration or bounded exception and recheck the main
   copies before closing [#151](https://git.uibcdf.org/MolI/MolSysSuite/issues/151).

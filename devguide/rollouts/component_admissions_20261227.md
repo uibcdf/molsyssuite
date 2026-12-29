@@ -310,3 +310,41 @@ in [Metabasis PR #2](https://git.uibcdf.org/MolI/metabasis/pulls/2). Both
 proposals passed the instruction, manifest, guide, index and reporting
 checks. Ruff passed across ModelMT and on the Metabasis index and reporting
 test. The new PR commits remain subject to owner review.
+
+## Integration checks on 28 December
+
+At 19:30 CDMX, the four proposals below combined cleanly with their
+owners' main branches. The [integration inventory](digest_guides_150_151_20261228.json)
+records both inputs, the resulting Git trees, the affected paths and
+the remaining findings. Counts compare `check_repository.py` on each
+main and combined tree with `--skip-guide-content`. We checked guide
+bytes separately with the synchronizer and `check_vendored_guides.py`.
+
+| Owner review | Missing guides supplied | Main findings | Combined findings | Focused tests passed |
+| --- | ---: | ---: | ---: | ---: |
+| [ModelMT #4](https://git.uibcdf.org/MolI/modelmt/pulls/4#issuecomment-20352) | 5 | 3 | 3 | 2 |
+| [Metabasis #2](https://git.uibcdf.org/MolI/metabasis/pulls/2) | 6 | 14 | 11 | 1 |
+| [T-Ruxy #18](https://git.uibcdf.org/MolI/truxy/pulls/18) | 2 | 11 | 7 | 1 |
+| [ProteinMT #2](https://git.uibcdf.org/MolI/proteinmt/pulls/2) | 0 | 6 | 5 | 1 |
+
+ModelMT main advanced ten commits from the merge base. Its combined
+manifest retains [`packaging>=23.2`](https://git.uibcdf.org/MolI/modelmt/commit/6167f592f982b4b41682c85c7efdeb9613a06e3f).
+Only Ruff's `extend-exclude` entries changed in the three manifests.
+The dependency graph check passed on all 23 available manifests in
+both sets of exports. ProteinMT already carries its one registered guide.
+Review its first manifest on arrival or by 31 January 2027.
+
+On Ixtlilton, Linux x86_64, Python 3.14.10 in `MolI_dev@3.14`, all four
+combined trees passed the instruction and index checks, Ruff 0.16.5 and
+the reporting test. ModelMT also passed its import test. The table counts
+the same cases as the joint inventory. Package builds, hosted jobs and
+scientific validation remain separate owner decisions.
+
+At 20:27 CDMX, the [follow-up inventory](pyunitwizard_guide_160_20261228.json)
+verified the refreshed PyUnitWizard copies in
+[ModelMT #4](https://git.uibcdf.org/MolI/modelmt/pulls/4#issuecomment-20739)
+and [Metabasis #2](https://git.uibcdf.org/MolI/metabasis/pulls/2#issuecomment-20736).
+Both review heads passed their reporting checks. The ModelMT integration
+with `36eb539` retained the current dependencies and passed the import
+and reporting tests. ProteinMT and T-Ruxy have no PyUnitWizard copy in
+the registry. All four proposals still awaited owner integration.

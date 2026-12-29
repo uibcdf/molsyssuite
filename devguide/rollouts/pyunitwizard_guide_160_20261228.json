@@ -1,0 +1,443 @@
+{
+  "issue": "https://git.uibcdf.org/MolI/MolSysSuite/issues/160",
+  "source_handoff": "https://git.uibcdf.org/MolI/MolSysSuite/issues/160#issuecomment-20611",
+  "follow_up": "https://git.uibcdf.org/MolI/MolSysSuite/issues/160#issuecomment-20654",
+  "checked_from": "2026-12-28T20:27:10-06:00",
+  "checked_to": "2026-12-28T20:27:13-06:00",
+  "registry_commit": "36bc187046eaaad1d3496d884163c2c156a83369",
+  "registry_sha256": "9fcded12aea46e72d659210f3ab0c8694a80f886796a1be884bd01f21e42d65a",
+  "published_source_at_sync": "7f46e4ce76243870e4bd065e0ff78ef5d03f864c",
+  "source_at_recheck": "6e15ba0dbf727c35a4bbfd0db7cef3b53237aa13",
+  "source_path": "standards/PYUNITWIZARD_GUIDE.md",
+  "sha256": "57a5e7e49023b7cfaefdbffce3d6792838e3c2877596351bae7ab67e0dd306ec",
+  "previous_sha256": "2bebdab26b9f5ac70bafd35bc48522e1a07535953e2a1b8939e0a3feb6d5b860",
+  "scope": "Published Forgejo references. Main and combined count registered paths once. Combined overlays the local git merge-tree --write-tree result for each listed review on its own main snapshot. Other repositories use main directly. Notices and review commits do not certify runtime behavior, owner integration or package availability.",
+  "counts": {
+    "all": {
+      "main": {
+        "current": 81,
+        "missing": 13,
+        "stale": 28
+      },
+      "combined": {
+        "current": 122
+      }
+    },
+    "DEPDIGEST_GUIDE.md": {
+      "main": {
+        "current": 2,
+        "missing": 2,
+        "stale": 11
+      },
+      "combined": {
+        "current": 15
+      }
+    },
+    "ARGDIGEST_GUIDE.md": {
+      "main": {
+        "current": 2,
+        "missing": 2,
+        "stale": 7
+      },
+      "combined": {
+        "current": 11
+      }
+    },
+    "PYUNITWIZARD_GUIDE.md": {
+      "main": {
+        "missing": 2,
+        "stale": 10
+      },
+      "combined": {
+        "current": 12
+      }
+    }
+  },
+  "main": {
+    "molsyssuite": "36bc187046eaaad1d3496d884163c2c156a83369",
+    "smonitor": "0f3f88805493a7e71e9bb5b1868ae85ba27e42a2",
+    "argdigest": "6401c8dbf25f93af38cbf04cf4c528d3d7b97e8a",
+    "depdigest": "00703b03abf276d75d3a963073eba11af6e45b6d",
+    "pyunitwizard": "6e15ba0dbf727c35a4bbfd0db7cef3b53237aa13",
+    "pytest-receptor": "894c3b65df7f4c9afcc1c720994c5e848da01c3c",
+    "gh-run-receptor": "65805e2e1fe4364e493001abccefa7d5f715d6c6",
+    "molsysmt": "950998d1e4703c7ba29ae48ba357726a6b30ad0e",
+    "molsysviewer": "3c34eb9383d634d41be44dd0350da3e1426a447c",
+    "topomt": "ac8c4e35c3e7260b63d7485537574cf771aedeec",
+    "pharmacophoremt": "a56d430764387d0664a79e6a65d0d3afcf665b3b",
+    "elastnetmt": "ef376ef07f1d6bdc6edf22191d323d86a8744622",
+    "bindingmt": "d5b9d4c9896553ccd1289851272f102158a9bb55",
+    "ackredit": "a95a95beece69748e1d5c5d936a7d4e58a1e786a",
+    "lindelint": "150b2a4010bbed6918be96f209c4d90c9dddd1a0",
+    "molsys-ai": "b41e20837c822879d6f549032dac4d59b2315224",
+    "opencastp": "078140c192286741a81726db97151a5cad779c09",
+    "peptidemt": "f2a0d160b8c7d7b42e03df7ce2535a23f46eab28",
+    "allomt": "3658f72c361b30ed17c7f758df74a7b070418ffc",
+    "molsyssketcher": "bf67d1761e48fdd3c7036b2e40cd817152788191",
+    "landscapemt": "3807806f00b53fb2769acdbf1f404b8888c08d15",
+    "viablemt": "2138441eac76d0208d05c05ae90b7e551b7af562",
+    "membranemt": "605a7d57c21c101d6b75cb7a422958968699b1ef",
+    "truxy": "e10fc89b18635f81235de04196469681db85ae2a",
+    "modelmt": "36eb5390171fb28bb640cc11a5b163ea33ea3bb7",
+    "metabasis": "887cfe53baa06b8d127bdf4a4bbaeb79837ad20b",
+    "proteinmt": "0b56c8602e88171e16e6b5d0641393984a907cf4"
+  },
+  "reviews": {
+    "argdigest": {
+      "review": "https://git.uibcdf.org/MolI/argdigest/pulls/40",
+      "state": "open",
+      "head": "b388f7454fe887b545c8184b9ae5d20e644eed52",
+      "tree": "30827d1645f087ac39ef244bef9337e2569f3548",
+      "base": "7704029e03c4fd4ac46c22164f6b6ea6f35b0314"
+    },
+    "pyunitwizard": {
+      "review": "https://git.uibcdf.org/MolI/pyunitwizard/pulls/102",
+      "state": "open",
+      "head": "f599f8805325bbbe29299e6d8a4640f87709bb0b",
+      "tree": "95c543d4d295d9d1e5c3e40274ee0ae497d52457",
+      "base": "7f46e4ce76243870e4bd065e0ff78ef5d03f864c"
+    },
+    "molsysmt": {
+      "review": "https://git.uibcdf.org/MolI/molsysmt/pulls/809",
+      "state": "open",
+      "head": "965e09cd64f79be4eda8a31890c9505c82a16867",
+      "tree": "2c738d05fd5de1e3224d332d2f85bbcefa5497bc",
+      "base": "950998d1e4703c7ba29ae48ba357726a6b30ad0e",
+      "previous_head": "950998d1e4703c7ba29ae48ba357726a6b30ad0e",
+      "checked_main": "950998d1e4703c7ba29ae48ba357726a6b30ad0e",
+      "verified_at": "2026-12-28T20:25:45-06:00",
+      "notice": "https://git.uibcdf.org/MolI/molsysmt/pulls/809",
+      "main_copy": "stale",
+      "audit_findings": []
+    },
+    "molsysviewer": {
+      "review": "https://git.uibcdf.org/MolI/molsysviewer/pulls/429",
+      "state": "open",
+      "head": "9ab527d2fea8681b53029183cc8b1d1d04281ada",
+      "tree": "1dcf95b51b1e81a2f69fec8648acc9dc1e3de2b8",
+      "base": "3c34eb9383d634d41be44dd0350da3e1426a447c",
+      "previous_head": "3c34eb9383d634d41be44dd0350da3e1426a447c",
+      "checked_main": "3c34eb9383d634d41be44dd0350da3e1426a447c",
+      "verified_at": "2026-12-28T20:25:49-06:00",
+      "notice": "https://git.uibcdf.org/MolI/molsysviewer/pulls/429",
+      "main_copy": "stale",
+      "audit_findings": [],
+      "modules": [
+        "tests/test_reporting_protocol.py"
+      ],
+      "passed": 468
+    },
+    "topomt": {
+      "review": "https://git.uibcdf.org/MolI/topomt/issues/51#issuecomment-20743",
+      "state": "pre-PR",
+      "head": "7e14a9d5aacc0d3b1314b1ffda3291e1b14a51ac",
+      "tree": "082d3edb578ab774556a26160c62b8d00b82a26d",
+      "base": "b7e94a305233c71f34038b4f5fc4d733f2d53cf0",
+      "previous_head": "51fc69bed560ed9ae90e64ca81967061a10f540c",
+      "checked_main": "b7e94a305233c71f34038b4f5fc4d733f2d53cf0",
+      "verified_at": "2026-12-28T20:25:52-06:00",
+      "notice": "https://git.uibcdf.org/MolI/topomt/issues/51#issuecomment-20743",
+      "main_copy": "stale",
+      "audit_findings": [
+        "LATEST_POLICY"
+      ],
+      "modules": [
+        "tests/test_reporting_protocol.py"
+      ],
+      "passed": 3
+    },
+    "pharmacophoremt": {
+      "review": "https://git.uibcdf.org/MolI/pharmacophoremt/pulls/201",
+      "state": "open",
+      "head": "fff04d11e452008bbe2f6055201ddda99a39e905",
+      "tree": "f08a32404d962f3a3bef8bd512c2d89d51cc298b",
+      "base": "264edaaa5faa4da553f164fca7668af8b15751ff",
+      "previous_head": "7d915376a2a7528a47e42b006442d4b3ef94879a",
+      "checked_main": "a56d430764387d0664a79e6a65d0d3afcf665b3b",
+      "verified_at": "2026-12-28T20:25:54-06:00",
+      "notice": "https://git.uibcdf.org/MolI/pharmacophoremt/pulls/201#issuecomment-20709",
+      "main_copy": "stale",
+      "audit_findings": [
+        "LATEST_POLICY",
+        "PYTHON_BADGE"
+      ],
+      "modules": [
+        "tests/test_reporting_protocol.py"
+      ],
+      "passed": 6,
+      "combined_passed": 6
+    },
+    "elastnetmt": {
+      "review": "https://git.uibcdf.org/MolI/elastnetmt/pulls/17",
+      "state": "open",
+      "head": "78c40a6e4d61d0ba604b28c78b6f5001e950ab9d",
+      "tree": "62c05a20b37d86f03800074efb664e9d36e1b1cc",
+      "base": "ef376ef07f1d6bdc6edf22191d323d86a8744622",
+      "previous_head": "690066915f0b43d5f345ddf07ca4a3d13c23315a",
+      "checked_main": "ef376ef07f1d6bdc6edf22191d323d86a8744622",
+      "verified_at": "2026-12-28T20:25:56-06:00",
+      "notice": "https://git.uibcdf.org/MolI/elastnetmt/pulls/17#issuecomment-20713",
+      "main_copy": "stale",
+      "audit_findings": [
+        "LATEST_POLICY"
+      ],
+      "modules": [
+        "tests/test_reporting_protocol.py"
+      ],
+      "passed": 3
+    },
+    "bindingmt": {
+      "review": "https://git.uibcdf.org/MolI/bindingmt/pulls/126",
+      "state": "open",
+      "head": "3b31491508146c94cf2c24c32e4558ed5394bf09",
+      "tree": "1f3bd5f2aa5aa6566729573eaa34dd87559c5dd6",
+      "base": "788cb4e219d217b587bff25307585eca875491ad",
+      "previous_head": "1faa1f52579de44c62ca75b747f8abb280438bbd",
+      "checked_main": "d5b9d4c9896553ccd1289851272f102158a9bb55",
+      "verified_at": "2026-12-28T20:26:01-06:00",
+      "notice": "https://git.uibcdf.org/MolI/bindingmt/pulls/126#issuecomment-20721",
+      "main_copy": "stale",
+      "audit_findings": [],
+      "modules": [
+        "tests/test_reporting_protocol.py"
+      ],
+      "passed": 2,
+      "combined_passed": 2
+    },
+    "ackredit": {
+      "review": "https://git.uibcdf.org/MolI/ackredit/pulls/110",
+      "state": "open",
+      "head": "166e8d2137b922db4b174d46e0419a3090571565",
+      "tree": "99bf396ffe94b9466a74399628d3c9bb64141647",
+      "base": "a95a95beece69748e1d5c5d936a7d4e58a1e786a"
+    },
+    "lindelint": {
+      "review": "https://git.uibcdf.org/MolI/lindelint/pulls/9",
+      "state": "open",
+      "head": "74bf2318edadab5be6d75209cb88fe93b32ae193",
+      "tree": "3010ff79e4999b604ff65ae3442fa7a25ab4f72f",
+      "base": "150b2a4010bbed6918be96f209c4d90c9dddd1a0",
+      "previous_head": "65d7a4d55117792292caf89d1a9f2728fb490d6a",
+      "checked_main": "150b2a4010bbed6918be96f209c4d90c9dddd1a0",
+      "verified_at": "2026-12-28T20:25:58-06:00",
+      "notice": "https://git.uibcdf.org/MolI/lindelint/pulls/9#issuecomment-20718",
+      "main_copy": "stale",
+      "audit_findings": [
+        "LATEST_POLICY"
+      ],
+      "modules": [
+        "tests/test_reporting_protocol.py"
+      ],
+      "passed": 4
+    },
+    "opencastp": {
+      "review": "https://git.uibcdf.org/MolI/opencastp/pulls/25",
+      "state": "open",
+      "head": "04ea9fcc8fe7b5387745a7c7a17e38d340a9dea6",
+      "tree": "533530d1d14c5156a44769412c01231819106a7c",
+      "base": "078140c192286741a81726db97151a5cad779c09",
+      "previous_head": "078140c192286741a81726db97151a5cad779c09",
+      "checked_main": "078140c192286741a81726db97151a5cad779c09",
+      "verified_at": "2026-12-28T20:26:03-06:00",
+      "notice": "https://git.uibcdf.org/MolI/opencastp/pulls/25",
+      "main_copy": "stale",
+      "audit_findings": [],
+      "modules": [
+        "tests/test_reporting_protocol.py"
+      ],
+      "passed": 1
+    },
+    "peptidemt": {
+      "review": "https://git.uibcdf.org/MolI/peptidemt/pulls/22",
+      "state": "open",
+      "head": "897b7e1eac473aea969bc263ba6427feb3cd1e4e",
+      "tree": "225aca59af0a72947e88085c343caa032e17954e",
+      "base": "f2a0d160b8c7d7b42e03df7ce2535a23f46eab28"
+    },
+    "allomt": {
+      "review": "https://git.uibcdf.org/MolI/allomt/pulls/57",
+      "state": "open",
+      "head": "2ce027c52bd90b8c07d1ddff2f33b5aad715485b",
+      "tree": "bbfecd1aad1c8ba771c0bef813eb4e1539127ffe",
+      "base": "c228af264986ea609f061139462eb411cf082d1f",
+      "previous_head": "3128aa640f7c5901a2b40bc99324e35f60cc6b9f",
+      "checked_main": "3658f72c361b30ed17c7f758df74a7b070418ffc",
+      "verified_at": "2026-12-28T20:26:06-06:00",
+      "notice": "https://git.uibcdf.org/MolI/allomt/pulls/57#issuecomment-20728",
+      "main_copy": "stale",
+      "audit_findings": [],
+      "modules": [
+        "tests/test_reporting_protocol.py"
+      ],
+      "passed": 1,
+      "combined_passed": 1
+    },
+    "molsyssketcher": {
+      "review": "https://git.uibcdf.org/MolI/molsyssketcher/pulls/73",
+      "state": "open",
+      "head": "6e661ef56b50ad5c667a7c2e802ebd617e798291",
+      "tree": "77655714894d0932da0fed8700c3d5866849baf2",
+      "base": "8619025f6545dde5173eceb4494888873fc1446c",
+      "previous_head": "a42a3bdc832d8be0cf51ce86780d900f420452f3",
+      "checked_main": "bf67d1761e48fdd3c7036b2e40cd817152788191",
+      "verified_at": "2026-12-28T20:26:09-06:00",
+      "notice": "https://git.uibcdf.org/MolI/molsyssketcher/pulls/73#issuecomment-20731",
+      "main_copy": "stale",
+      "audit_findings": [],
+      "modules": [
+        "devtools/tests/test_devguide_reports.py"
+      ],
+      "passed": 3,
+      "combined_passed": 3
+    },
+    "truxy": {
+      "review": "https://git.uibcdf.org/MolI/truxy/pulls/18",
+      "state": "open",
+      "head": "13a992d9ccf85b37b9a9c72013cd99944be3b3ae",
+      "tree": "2b2cc8679f51e56f8a2a9d65f411a5497b14b422",
+      "base": "e10fc89b18635f81235de04196469681db85ae2a"
+    },
+    "modelmt": {
+      "review": "https://git.uibcdf.org/MolI/modelmt/pulls/4",
+      "state": "open",
+      "head": "2ed34ca522c83ec6c9b8439152c6d025dbf17afd",
+      "tree": "45ccca751189298f10b1443dc2afc85bc8ebf129",
+      "base": "c36182dd374ee4353d26036626a65c54f2190d43",
+      "previous_head": "34cb0a5640cdb70d511801964c09a463f40f06bc",
+      "checked_main": "36eb5390171fb28bb640cc11a5b163ea33ea3bb7",
+      "verified_at": "2026-12-28T20:26:13-06:00",
+      "notice": "https://git.uibcdf.org/MolI/modelmt/pulls/4#issuecomment-20739",
+      "main_copy": "missing",
+      "audit_findings": [
+        "LICENSE_BADGE",
+        "POLICY_BADGE",
+        "PYTHON_BADGE"
+      ],
+      "modules": [
+        "tests/test_reporting_protocol.py",
+        "tests/test_import.py"
+      ],
+      "passed": 2,
+      "combined_passed": 2
+    },
+    "metabasis": {
+      "review": "https://git.uibcdf.org/MolI/metabasis/pulls/2",
+      "state": "open",
+      "head": "fce93719d60ed036b0d30ef33f48c434943114e6",
+      "tree": "0ad0587454bd8137dd78c17d16a7962792267435",
+      "base": "887cfe53baa06b8d127bdf4a4bbaeb79837ad20b",
+      "previous_head": "81df106957689a73a1c5ca94310181ae9b5b09f7",
+      "checked_main": "887cfe53baa06b8d127bdf4a4bbaeb79837ad20b",
+      "verified_at": "2026-12-28T20:26:11-06:00",
+      "notice": "https://git.uibcdf.org/MolI/metabasis/pulls/2#issuecomment-20736",
+      "main_copy": "missing",
+      "audit_findings": [
+        "LATEST_POLICY",
+        "LICENSE_BADGE",
+        "POLICY_BADGE",
+        "PYTHON_BADGE",
+        "PYTHON_CI",
+        "PYTHON_RANGE",
+        "RELEASE_POLICY_GATE",
+        "RELEASE_VERSION",
+        "RUFF_CI",
+        "RUFF_CONFIG",
+        "SIBLING_CI_ROUTE"
+      ],
+      "modules": [
+        "tests/test_reporting_protocol.py"
+      ],
+      "passed": 1
+    },
+    "proteinmt": {
+      "review": "https://git.uibcdf.org/MolI/proteinmt/pulls/2",
+      "state": "open",
+      "head": "3ffb779dcc21c379947aafec270c94490086dfdf",
+      "tree": "1bcf048aaebf98a9e141fb0381f8d6c04f4b709b",
+      "base": "0b56c8602e88171e16e6b5d0641393984a907cf4"
+    }
+  },
+  "checks": {
+    "environment": "Ixtlilton, Linux x86_64, Python 3.14.10, MolI_dev@3.14. Serial focused administrative checks with CPU affinity 6 and single-thread limits. No aggregate memory measurement.",
+    "commands": [
+      "python -B devtools/scripts/sync_vendored_guides.py \"$workspace\" --guide PYUNITWIZARD_GUIDE.md",
+      "python -B devtools/scripts/sync_vendored_guides.py \"$workspace\" --guide PYUNITWIZARD_GUIDE.md --write",
+      "python -B devtools/scripts/agent_instructions.py \"$repo\" --repository \"uibcdf/$member\"",
+      "python -B devtools/scripts/check_repository.py \"$repo\" --repository \"uibcdf/$member\" --skip-guide-content --json",
+      "python -B devtools/devguide_index.py --check",
+      "python -B -m pytest --receptor=llm --noconftest -o addopts= -p no:cacheprovider -q tests/test_reporting_protocol.py",
+      "python -B devtools/scripts/dependency_graph.py --workspace \"$workspace\" --check",
+      "python -B devtools/scripts/sync_vendored_guides.py \"$workspace\"",
+      "python -B devtools/scripts/adoption_status.py \"$workspace\" --kind guide --format json",
+      "python -B devtools/scripts/check_vendored_guides.py \"$combined\""
+    ],
+    "notes": "Run the selected guide check before and after writing. All twelve diffs add seven lines only. The full inventory check on main reports 41 differences. On combined exports the two guide checks and adoption_status.py --check passed. The dependency graph matched both sets of 23 manifests. At the member root check indexes and run the listed test modules. MolSysMT uses devtools/scripts/devguide_index.py --check and devtools/scripts/validate_devguide.py. BindingMT also passed noarch_conda.py --root \"$repo\" --plan devtools/conda-build/release_plan.example.toml on the checkout and fresh exports. A missing combined count indicates no separate test run on an exported integration. Counts across repeated profiles overlap.",
+    "focused_cases": 494,
+    "combined_replays": 14
+  },
+  "additional_runtime_notices": {
+    "argdigest": "https://git.uibcdf.org/MolI/argdigest/issues/42#issuecomment-20763",
+    "landscapemt": "https://git.uibcdf.org/MolI/landscapemt/issues/2#issuecomment-20765",
+    "viablemt": "https://git.uibcdf.org/MolI/viablemt/issues/1#issuecomment-20767"
+  },
+  "provider_notices": {
+    "molsysmt": "https://git.uibcdf.org/MolI/molsysmt/issues/764#issuecomment-20520",
+    "molsyssketcher": "https://git.uibcdf.org/MolI/molsyssketcher/issues/67#issuecomment-20523"
+  },
+  "standard_lookup_scan": {
+    "scope": "git grep --threads=1 -n -I -E get_standard_units <main> -- *.py, then ast.parse on matched files. Count ast.Call with that final attribute or name. Exclude directory components docs, devtools, tests, test, examples, benchmarks, devguide and archive. This does not resolve object identity, other names, generated code or dynamic dispatch. An empty list means no matching literal calls in scope.",
+    "matches": {
+      "molsysmt": [
+        {
+          "file": "molsysmt/form/molsysmt_Structures/to_file_h5msm.py",
+          "line": 191,
+          "form": "omitted"
+        },
+        {
+          "file": "molsysmt/native/h5msm_file_handler.py",
+          "line": 236,
+          "form": "string"
+        },
+        {
+          "file": "molsysmt/native/h5msm_file_handler.py",
+          "line": 243,
+          "form": "string"
+        },
+        {
+          "file": "molsysmt/native/h5msm_file_handler.py",
+          "line": 250,
+          "form": "string"
+        },
+        {
+          "file": "molsysmt/native/h5msm_file_handler.py",
+          "line": 257,
+          "form": "string"
+        },
+        {
+          "file": "molsysmt/native/h5msm_file_handler.py",
+          "line": 266,
+          "form": "string"
+        },
+        {
+          "file": "molsysmt/native/h5msm_file_handler.py",
+          "line": 273,
+          "form": "string"
+        }
+      ],
+      "molsysviewer": [],
+      "topomt": [],
+      "pharmacophoremt": [],
+      "elastnetmt": [],
+      "lindelint": [],
+      "bindingmt": [],
+      "opencastp": [],
+      "allomt": [],
+      "molsyssketcher": [],
+      "metabasis": [],
+      "modelmt": [],
+      "landscapemt": [],
+      "viablemt": [],
+      "argdigest": []
+    }
+  }
+}

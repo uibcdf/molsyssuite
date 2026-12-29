@@ -12,7 +12,7 @@ tooling or coordination. Each entry has one central issue.
 - [`migrate_remaining_python_components_to_3_14.md`](migrate_remaining_python_components_to_3_14.md) — [#51](https://github.com/uibcdf/molsyssuite/issues/51) — Migrate the six remaining Python components to 3.14 *(inspected)*
 - [`observe_official_pyside6_qt_migration_before_retiring_uibcdf_forks.md`](observe_official_pyside6_qt_migration_before_retiring_uibcdf_forks.md) — [#57](https://github.com/uibcdf/molsyssuite/issues/57) — Observe official PySide6/Qt adoption before considering retirement of the UIBCDF forks. *(measured)*
 
-### Partially resolved (27)
+### Partially resolved (28)
 
 - [`admit_membranemt_forgejo.md`](admit_membranemt_forgejo.md) — [#135](https://git.uibcdf.org/MolI/MolSysSuite/issues/135) — Qualify the Forgejo admission check for MembraneMT and account for pending hosted badges. *(measured)*
 - [`admit_molsyssketcher_typescript.md`](admit_molsyssketcher_typescript.md) — [#199](https://github.com/uibcdf/molsyssuite/issues/199) — Admit MolSysSketcher with a consumed TypeScript profile and generic resource contract. *(measured)*
@@ -33,6 +33,7 @@ tooling or coordination. Each entry has one central issue.
 - [`depdigest_tracing_guide.md`](depdigest_tracing_guide.md) — [#150](https://git.uibcdf.org/MolI/MolSysSuite/issues/150) — Verify reception of the DepDigest tracing, migration and client isolation guide on 15 member branches. *(measured)*
 - [`develop_structured_workflow_timeout_evidence_after_gh_run_receptor_1_0.md`](develop_structured_workflow_timeout_evidence_after_gh_run_receptor_1_0.md) — [#25](https://github.com/uibcdf/molsyssuite/issues/25) — Evaluate additional timeout evidence after GH Run Receptor assesses existing diagnosis. *(measured)*
 - [`evidence_based_dependency_bounds.md`](evidence_based_dependency_bounds.md) — [#137](https://github.com/uibcdf/molsyssuite/issues/137) — Prefer justified dependency bounds with separate reproducible and latest-public evidence. *(inspected)*
+- [`pyunitwizard_unit_boundaries.md`](pyunitwizard_unit_boundaries.md) — [#160](https://git.uibcdf.org/MolI/MolSysSuite/issues/160) — Track the PyUnitWizard registry, standard unit and integer length changes across 15 candidate consumers. *(measured)*
 - [`qualify_and_simplify_shared_release_pipeline.md`](qualify_and_simplify_shared_release_pipeline.md) — [#92](https://github.com/uibcdf/molsyssuite/issues/92) — Qualify shared release tools independently and reduce manual evidence reconciliation. *(measured)*
 - [`quantity_interchange_adoption.md`](quantity_interchange_adoption.md) — [#46](https://github.com/uibcdf/molsyssuite/issues/46) — Route quantity interchange to PyUnitWizard and track actual member adoption. *(measured)*
 - [`receive_current_public_channel_guidance.md`](receive_current_public_channel_guidance.md) — [#167](https://github.com/uibcdf/molsyssuite/issues/167) — Make current public channel hints explicit. *(measured)*

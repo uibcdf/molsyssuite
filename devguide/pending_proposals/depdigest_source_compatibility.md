@@ -8,7 +8,7 @@ verification: measured
 area: [governance, compatibility, dependencies]
 guard:
 normative: devguide/cross_component_feedback.md
-blocked_by: [https://git.uibcdf.org/MolI/elastnetmt/issues/18, https://git.uibcdf.org/MolI/landscapemt/issues/5, https://git.uibcdf.org/MolI/metabasis/issues/3]
+blocked_by: [https://git.uibcdf.org/MolI/elastnetmt/issues/18, https://git.uibcdf.org/MolI/landscapemt/issues/5, https://git.uibcdf.org/MolI/metabasis/issues/3, https://git.uibcdf.org/MolI/topomt/issues/51]
 supersedes: []
 ---
 
@@ -217,6 +217,31 @@ was found under `molsysmt/form`. This search cannot exclude aliases,
 indirect waits or application-specific configuration. The owner reviews
 remain open for those cases.
 
+## TopoMT dependency tests on 28 December
+
+The [full guide check](depdigest_tracing_guide.md#pre-pr-checks-on-28-december)
+exposed a use of a private DepDigest name in tests. Searching tracked
+Python files in all 24 Python members found one consumer, TopoMT. The
+[manual receipt](../rollouts/digest_guides_150_151_20261228.json) records
+the import pattern and eleven test selectors under
+`manual_validation.focused_topomt`. Dynamic references can escape this search.
+
+On [main b7e94a3](https://git.uibcdf.org/MolI/topomt/commit/b7e94a305233c71f34038b4f5fc4d733f2d53cf0),
+50 cases tried to patch a name in `depdigest.core.decorator` that
+0.16.0 resolves in `core.checker`. Fixing the lookup alone still left
+25 pyCASTA failures with each tag. The test double intercepted the
+optional Ackredit check before argument admission. Those 25 also failed
+on unmodified main with 0.15.2.
+
+The [test-only branch](https://git.uibcdf.org/MolI/topomt/commit/b2c8a2ff726076cfa7bad346fab907700a3c0272)
+patches the active lookup and forwards the attribution check to the
+original function. The [owner receipt](https://git.uibcdf.org/MolI/topomt/issues/51#issuecomment-20743)
+lists the command, both source tags and controls. On Linux x86_64,
+Python 3.14.10, all 52 focused cases passed with each tag. The same
+five complete files passed 141 cases with 13 AlphaSpace2 skips per tag.
+The two selections overlap. Four existing mypy findings remained.
+TopoMT owns review of this test change and full-suite validation.
+
 ## Provenance and remaining work
 
 Ixtlilton, Linux x86-64, `MolI_dev@3.14`, Python 3.14.10. Use fresh
@@ -241,6 +266,7 @@ behavior. Full suites require a confirmed [site turn](https://git.uibcdf.org/Mol
   native extensions and return results to the three owner PRs.
 - [ ] Record each owner's decision and verify the accepted changes on
   their respective main branches. All three proposals were open at 23:51 CDMX.
+- [ ] Record the TopoMT decision on dependency test compatibility.
 - [ ] Obtain owner results or explicit deferrals for application capture,
   guarded engine paths and initializer dependencies across threads.
   Reconcile those results with the candidate identity before closing

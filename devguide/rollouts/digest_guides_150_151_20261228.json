@@ -1,0 +1,1376 @@
+{
+  "issues": [
+    "https://git.uibcdf.org/MolI/MolSysSuite/issues/150",
+    "https://git.uibcdf.org/MolI/MolSysSuite/issues/151",
+    "https://git.uibcdf.org/MolI/MolSysSuite/issues/152"
+  ],
+  "observed_from": "2026-12-28T19:30:55-06:00",
+  "observed_to": "2026-12-28T19:30:58-06:00",
+  "scope": "Published Forgejo main commits and review heads. Combined means a local git merge-tree --write-tree of main and the indicated review head. Only integrated_at identifies a verified integration on main. The two digest counts overlap.",
+  "copies": {
+    "all": {
+      "main": {
+        "current": 91,
+        "missing": 13,
+        "stale": 18
+      },
+      "combined": {
+        "current": 122
+      }
+    },
+    "DEPDIGEST_GUIDE.md": {
+      "main": {
+        "current": 2,
+        "missing": 2,
+        "stale": 11
+      },
+      "combined": {
+        "current": 15
+      }
+    },
+    "ARGDIGEST_GUIDE.md": {
+      "main": {
+        "current": 2,
+        "missing": 2,
+        "stale": 7
+      },
+      "combined": {
+        "current": 11
+      }
+    },
+    "PYUNITWIZARD_GUIDE.md": {
+      "main": {
+        "current": 10,
+        "missing": 2
+      },
+      "combined": {
+        "current": 12
+      }
+    }
+  },
+  "main": {
+    "molsyssuite": "36bc187046eaaad1d3496d884163c2c156a83369",
+    "smonitor": "dd332330035600f9b8d050a2966bf4ba52dc4d5f",
+    "argdigest": "6401c8dbf25f93af38cbf04cf4c528d3d7b97e8a",
+    "depdigest": "00703b03abf276d75d3a963073eba11af6e45b6d",
+    "pyunitwizard": "e26492d6eace02d64307b99e214d533be41fffe6",
+    "pytest-receptor": "894c3b65df7f4c9afcc1c720994c5e848da01c3c",
+    "gh-run-receptor": "65805e2e1fe4364e493001abccefa7d5f715d6c6",
+    "molsysmt": "4cf46dee6eec91ee63eaf185e68e56fecacfef7a",
+    "molsysviewer": "4f8cda106fb67dc0d2e15b0bac0d03db545c85b8",
+    "topomt": "add5054dd62fc35d06afc0806e6b3bb405dce986",
+    "pharmacophoremt": "d7291bf670a8fe58ac7289f39624be34b9331213",
+    "elastnetmt": "ef376ef07f1d6bdc6edf22191d323d86a8744622",
+    "bindingmt": "147e5481de8806ecbc4a5ce857966d0394990ac1",
+    "ackredit": "a95a95beece69748e1d5c5d936a7d4e58a1e786a",
+    "lindelint": "150b2a4010bbed6918be96f209c4d90c9dddd1a0",
+    "molsys-ai": "b41e20837c822879d6f549032dac4d59b2315224",
+    "opencastp": "078140c192286741a81726db97151a5cad779c09",
+    "peptidemt": "f2a0d160b8c7d7b42e03df7ce2535a23f46eab28",
+    "allomt": "2d4a3b154258b86421dba21ed29868e9852d6f7a",
+    "molsyssketcher": "920813dbe9982c47e4888955ef58900493d28cd9",
+    "landscapemt": "3807806f00b53fb2769acdbf1f404b8888c08d15",
+    "viablemt": "2138441eac76d0208d05c05ae90b7e551b7af562",
+    "membranemt": "605a7d57c21c101d6b75cb7a422958968699b1ef",
+    "truxy": "e10fc89b18635f81235de04196469681db85ae2a",
+    "modelmt": "5fdd05350e180c2fbe4443633889e244deba1e76",
+    "metabasis": "887cfe53baa06b8d127bdf4a4bbaeb79837ad20b",
+    "proteinmt": "0b56c8602e88171e16e6b5d0641393984a907cf4"
+  },
+  "registry_sha256": "9fcded12aea46e72d659210f3ab0c8694a80f886796a1be884bd01f21e42d65a",
+  "canonical_sources": {
+    "MOLSYSSUITE_GUIDE.md": {
+      "owner": "molsyssuite",
+      "path": "MOLSYSSUITE_GUIDE.md",
+      "sha256": "999e527f1e2014ec74491e3ca4d4ff994ddc0465f93390bfd9e4b3c80efd9abb"
+    },
+    "SMONITOR_GUIDE.md": {
+      "owner": "smonitor",
+      "path": "standards/SMONITOR_GUIDE.md",
+      "sha256": "f7e94a70c4f4344f018925587a4dc5f481822ce312c791300927e62dd794576b"
+    },
+    "ARGDIGEST_GUIDE.md": {
+      "owner": "argdigest",
+      "path": "standards/ARGDIGEST_GUIDE.md",
+      "sha256": "65ba142deba433cb551f36746a70e5c87dfdac5d9d77e6ec7adfad2abe356453"
+    },
+    "DEPDIGEST_GUIDE.md": {
+      "owner": "depdigest",
+      "path": "standards/DEPDIGEST_GUIDE.md",
+      "sha256": "b8c02484cc2ff445b2479eec251b124a31aff9cbaf384d915f967901c138104f"
+    },
+    "PYUNITWIZARD_GUIDE.md": {
+      "owner": "pyunitwizard",
+      "path": "standards/PYUNITWIZARD_GUIDE.md",
+      "sha256": "2bebdab26b9f5ac70bafd35bc48522e1a07535953e2a1b8939e0a3feb6d5b860"
+    },
+    "PYTEST_RECEPTOR_GUIDE.md": {
+      "owner": "pytest-receptor",
+      "path": "standards/PYTEST_RECEPTOR_GUIDE.md",
+      "sha256": "0ef80eac29d785d7431cac942d44eeadc81bf85ce2d9cfe89021c8970e2242f2"
+    },
+    "GH_RUN_RECEPTOR_GUIDE.md": {
+      "owner": "gh-run-receptor",
+      "path": "standards/GH_RUN_RECEPTOR_GUIDE.md",
+      "sha256": "38cd0b08b8739196df5db0aecd8fd4ec1e8cec2d59f194b10c55a7847330c740"
+    },
+    "ACKREDIT_GUIDE.md": {
+      "owner": "ackredit",
+      "path": "standards/ACKREDIT_GUIDE.md",
+      "sha256": "b7206aa1d8627a53f57f816cf99359f31de203b1d49fe9195785695ce8411464"
+    }
+  },
+  "reviews": {
+    "argdigest": {
+      "review": "https://git.uibcdf.org/MolI/argdigest/pulls/40",
+      "state": "open",
+      "head": "b388f7454fe887b545c8184b9ae5d20e644eed52",
+      "merge_base": "7704029e03c4fd4ac46c22164f6b6ea6f35b0314",
+      "tree": "30827d1645f087ac39ef244bef9337e2569f3548",
+      "changed_paths": [
+        "DEPDIGEST_GUIDE.md"
+      ],
+      "main_commits_since_base": 12,
+      "stale_main_sha256": {
+        "DEPDIGEST_GUIDE.md": "fa2d1af5dc9a7bc5e583fce0920ef988b08edff884e709b1629a977e4230624c"
+      }
+    },
+    "pyunitwizard": {
+      "review": "https://git.uibcdf.org/MolI/pyunitwizard/issues/5#issuecomment-19453",
+      "state": "pre-PR",
+      "head": "8d221d68d82444bb04b3c60d70905d2d4171d7c6",
+      "merge_base": "e26492d6eace02d64307b99e214d533be41fffe6",
+      "tree": "0dc6110e33f0ea99fc617d60e98559fced8f3edc",
+      "changed_paths": [
+        "DEPDIGEST_GUIDE.md"
+      ],
+      "main_commits_since_base": 0,
+      "tested_candidate": "8d221d68d82444bb04b3c60d70905d2d4171d7c6",
+      "stale_main_sha256": {
+        "DEPDIGEST_GUIDE.md": "fa2d1af5dc9a7bc5e583fce0920ef988b08edff884e709b1629a977e4230624c"
+      }
+    },
+    "molsysmt": {
+      "review": "https://git.uibcdf.org/MolI/molsysmt/pulls/803",
+      "state": "merged",
+      "head": "9d4452d2c32ef3aa0ad4c9e17fba8ed0c4bfb665",
+      "merge_base": "9d4452d2c32ef3aa0ad4c9e17fba8ed0c4bfb665",
+      "tree": "c4874bee5e22a189c27e1f5a0b80443d423600c2",
+      "changed_paths": [],
+      "main_commits_since_base": 19,
+      "integrated_at": "e03152f3bb809dac3784a8016072a5bdf8f88ad6"
+    },
+    "molsysviewer": {
+      "review": "https://git.uibcdf.org/MolI/molsysviewer/pulls/421",
+      "state": "closed",
+      "head": "dc3be4db530a86fbf1a5d1b2574f86c2d362feb2",
+      "merge_base": "dc3be4db530a86fbf1a5d1b2574f86c2d362feb2",
+      "tree": "c2bf9beb7474d9a7662f24c9e932bfc7b288c700",
+      "changed_paths": [],
+      "main_commits_since_base": 14,
+      "integrated_at": "4fc537ee61f56843569ccfb0bf8d87c532108208",
+      "owner_confirmation": "https://git.uibcdf.org/MolI/molsysviewer/pulls/421#issuecomment-19885"
+    },
+    "topomt": {
+      "review": "https://git.uibcdf.org/MolI/topomt/issues/51#issuecomment-19479",
+      "state": "pre-PR",
+      "head": "bc72978c80f3c873761d21cc27fe793ccf1550cc",
+      "merge_base": "ed962f7558373981444bb0642867e292d5dd87b9",
+      "tree": "18fa144b3a1893634af4bd614e6cece62dedea0d",
+      "changed_paths": [
+        "ARGDIGEST_GUIDE.md",
+        "DEPDIGEST_GUIDE.md"
+      ],
+      "main_commits_since_base": 36,
+      "tested_candidate": "c5969df61a0a3b401ee22ff814ce6b78d0418600",
+      "stale_main_sha256": {
+        "ARGDIGEST_GUIDE.md": "1bb69c596cabd5d504416534ea952bea5fc7f23e74dea118cee47a4d196b965c",
+        "DEPDIGEST_GUIDE.md": "fa2d1af5dc9a7bc5e583fce0920ef988b08edff884e709b1629a977e4230624c"
+      },
+      "candidate_parents": [
+        "bc72978c80f3c873761d21cc27fe793ccf1550cc",
+        "add5054dd62fc35d06afc0806e6b3bb405dce986"
+      ]
+    },
+    "pharmacophoremt": {
+      "review": "https://git.uibcdf.org/MolI/pharmacophoremt/pulls/201",
+      "state": "open",
+      "head": "7d915376a2a7528a47e42b006442d4b3ef94879a",
+      "merge_base": "264edaaa5faa4da553f164fca7668af8b15751ff",
+      "tree": "3a32b37f68b2f3ab7df681a04e84cc4076695e80",
+      "changed_paths": [
+        "ARGDIGEST_GUIDE.md",
+        "DEPDIGEST_GUIDE.md"
+      ],
+      "main_commits_since_base": 14,
+      "stale_main_sha256": {
+        "ARGDIGEST_GUIDE.md": "1bb69c596cabd5d504416534ea952bea5fc7f23e74dea118cee47a4d196b965c",
+        "DEPDIGEST_GUIDE.md": "fa2d1af5dc9a7bc5e583fce0920ef988b08edff884e709b1629a977e4230624c"
+      }
+    },
+    "elastnetmt": {
+      "review": "https://git.uibcdf.org/MolI/elastnetmt/pulls/17",
+      "state": "open",
+      "head": "690066915f0b43d5f345ddf07ca4a3d13c23315a",
+      "merge_base": "ef376ef07f1d6bdc6edf22191d323d86a8744622",
+      "tree": "a4a15a0adec8dfe7c6489add959cdca71a767453",
+      "changed_paths": [
+        "ARGDIGEST_GUIDE.md",
+        "DEPDIGEST_GUIDE.md"
+      ],
+      "main_commits_since_base": 0,
+      "stale_main_sha256": {
+        "ARGDIGEST_GUIDE.md": "1bb69c596cabd5d504416534ea952bea5fc7f23e74dea118cee47a4d196b965c",
+        "DEPDIGEST_GUIDE.md": "fa2d1af5dc9a7bc5e583fce0920ef988b08edff884e709b1629a977e4230624c"
+      }
+    },
+    "bindingmt": {
+      "review": "https://git.uibcdf.org/MolI/bindingmt/pulls/126",
+      "state": "open",
+      "head": "1faa1f52579de44c62ca75b747f8abb280438bbd",
+      "merge_base": "788cb4e219d217b587bff25307585eca875491ad",
+      "tree": "9e72ff04abf689fb599e16890771dd74a546207d",
+      "changed_paths": [
+        "ARGDIGEST_GUIDE.md",
+        "DEPDIGEST_GUIDE.md"
+      ],
+      "main_commits_since_base": 5,
+      "stale_main_sha256": {
+        "ARGDIGEST_GUIDE.md": "1bb69c596cabd5d504416534ea952bea5fc7f23e74dea118cee47a4d196b965c",
+        "DEPDIGEST_GUIDE.md": "458fe495e78cbd82100a931e19cfd12a5e008c65084bb9c08c3ddaf85bf29820"
+      }
+    },
+    "ackredit": {
+      "review": "https://git.uibcdf.org/MolI/ackredit/pulls/110",
+      "state": "open",
+      "head": "166e8d2137b922db4b174d46e0419a3090571565",
+      "merge_base": "a95a95beece69748e1d5c5d936a7d4e58a1e786a",
+      "tree": "99bf396ffe94b9466a74399628d3c9bb64141647",
+      "changed_paths": [
+        "DEPDIGEST_GUIDE.md"
+      ],
+      "main_commits_since_base": 0,
+      "stale_main_sha256": {
+        "DEPDIGEST_GUIDE.md": "fa2d1af5dc9a7bc5e583fce0920ef988b08edff884e709b1629a977e4230624c"
+      }
+    },
+    "lindelint": {
+      "review": "https://git.uibcdf.org/MolI/lindelint/pulls/9",
+      "state": "open",
+      "head": "65d7a4d55117792292caf89d1a9f2728fb490d6a",
+      "merge_base": "150b2a4010bbed6918be96f209c4d90c9dddd1a0",
+      "tree": "efd5bd26abf937ddd4f89890295fba531bf43ce2",
+      "changed_paths": [
+        "ARGDIGEST_GUIDE.md",
+        "DEPDIGEST_GUIDE.md"
+      ],
+      "main_commits_since_base": 0,
+      "stale_main_sha256": {
+        "ARGDIGEST_GUIDE.md": "1bb69c596cabd5d504416534ea952bea5fc7f23e74dea118cee47a4d196b965c",
+        "DEPDIGEST_GUIDE.md": "fa2d1af5dc9a7bc5e583fce0920ef988b08edff884e709b1629a977e4230624c"
+      }
+    },
+    "peptidemt": {
+      "review": "https://git.uibcdf.org/MolI/peptidemt/pulls/22",
+      "state": "open",
+      "head": "897b7e1eac473aea969bc263ba6427feb3cd1e4e",
+      "merge_base": "f2a0d160b8c7d7b42e03df7ce2535a23f46eab28",
+      "tree": "225aca59af0a72947e88085c343caa032e17954e",
+      "changed_paths": [
+        "DEPDIGEST_GUIDE.md"
+      ],
+      "main_commits_since_base": 0,
+      "stale_main_sha256": {
+        "DEPDIGEST_GUIDE.md": "fa2d1af5dc9a7bc5e583fce0920ef988b08edff884e709b1629a977e4230624c"
+      }
+    },
+    "allomt": {
+      "review": "https://git.uibcdf.org/MolI/allomt/pulls/57",
+      "state": "open",
+      "head": "3128aa640f7c5901a2b40bc99324e35f60cc6b9f",
+      "merge_base": "c228af264986ea609f061139462eb411cf082d1f",
+      "tree": "a720c17395dab96dac35030c0fa3816d9468c2d8",
+      "changed_paths": [
+        "ARGDIGEST_GUIDE.md",
+        "DEPDIGEST_GUIDE.md"
+      ],
+      "main_commits_since_base": 11,
+      "stale_main_sha256": {
+        "ARGDIGEST_GUIDE.md": "1bb69c596cabd5d504416534ea952bea5fc7f23e74dea118cee47a4d196b965c",
+        "DEPDIGEST_GUIDE.md": "fa2d1af5dc9a7bc5e583fce0920ef988b08edff884e709b1629a977e4230624c"
+      }
+    },
+    "molsyssketcher": {
+      "review": "https://git.uibcdf.org/MolI/molsyssketcher/pulls/73",
+      "state": "open",
+      "head": "a42a3bdc832d8be0cf51ce86780d900f420452f3",
+      "merge_base": "8619025f6545dde5173eceb4494888873fc1446c",
+      "tree": "f0ba89689d89713647be983df4fae8a5a64037df",
+      "changed_paths": [
+        "ARGDIGEST_GUIDE.md",
+        "DEPDIGEST_GUIDE.md"
+      ],
+      "main_commits_since_base": 9,
+      "stale_main_sha256": {
+        "ARGDIGEST_GUIDE.md": "1bb69c596cabd5d504416534ea952bea5fc7f23e74dea118cee47a4d196b965c",
+        "DEPDIGEST_GUIDE.md": "fa2d1af5dc9a7bc5e583fce0920ef988b08edff884e709b1629a977e4230624c"
+      }
+    },
+    "truxy": {
+      "review": "https://git.uibcdf.org/MolI/truxy/pulls/18",
+      "state": "open",
+      "head": "13a992d9ccf85b37b9a9c72013cd99944be3b3ae",
+      "merge_base": "e10fc89b18635f81235de04196469681db85ae2a",
+      "tree": "2b2cc8679f51e56f8a2a9d65f411a5497b14b422",
+      "changed_paths": [
+        "AGENTS.md",
+        "MOLSYSSUITE_GUIDE.md",
+        "PYTEST_RECEPTOR_GUIDE.md",
+        "README.md",
+        "devguide/AGENTS.md",
+        "devguide/archive/README.md",
+        "devguide/pending_bugs/README.md",
+        "devguide/pending_proposals/README.md",
+        "devguide/reporting_protocol.md",
+        "devguide/templates/report.md",
+        "devtools/devguide_index.py",
+        "devtools/devguide_reports.py",
+        "pyproject.toml",
+        "tests/test_reporting_protocol.py"
+      ],
+      "main_commits_since_base": 0,
+      "missing_on_main": [
+        "MOLSYSSUITE_GUIDE.md",
+        "PYTEST_RECEPTOR_GUIDE.md"
+      ],
+      "manifest_sha256": {
+        "main": "a1950d66eb23d178ba6dd4be9db4f45fcb11fed48a761fc02a632877ef95ed15",
+        "combined": "f6e641c5c278e87c506afa67031d3de0c977916ea8dafd145171a6e6589041ba"
+      }
+    },
+    "modelmt": {
+      "review": "https://git.uibcdf.org/MolI/modelmt/pulls/4",
+      "state": "open",
+      "head": "34cb0a5640cdb70d511801964c09a463f40f06bc",
+      "merge_base": "c36182dd374ee4353d26036626a65c54f2190d43",
+      "tree": "b69e75dc0d48ef4ba1ead4285ea84c0ad94a3a46",
+      "changed_paths": [
+        "ARGDIGEST_GUIDE.md",
+        "DEPDIGEST_GUIDE.md",
+        "PYTEST_RECEPTOR_GUIDE.md",
+        "PYUNITWIZARD_GUIDE.md",
+        "SMONITOR_GUIDE.md",
+        "pyproject.toml"
+      ],
+      "main_commits_since_base": 10,
+      "missing_on_main": [
+        "ARGDIGEST_GUIDE.md",
+        "DEPDIGEST_GUIDE.md",
+        "PYTEST_RECEPTOR_GUIDE.md",
+        "PYUNITWIZARD_GUIDE.md",
+        "SMONITOR_GUIDE.md"
+      ],
+      "integration_note": "https://git.uibcdf.org/MolI/modelmt/pulls/4#issuecomment-20352",
+      "manifest_sha256": {
+        "main": "aadbb0deb373de7caeee428de72abb0372d1963d37d17dc6262cd95b73cc8edc",
+        "combined": "f0afbac364079d1d0dbfaaa6397a36f60a7bf0a801c2fe98bf6028f3349b1fc7"
+      }
+    },
+    "metabasis": {
+      "review": "https://git.uibcdf.org/MolI/metabasis/pulls/2",
+      "state": "open",
+      "head": "81df106957689a73a1c5ca94310181ae9b5b09f7",
+      "merge_base": "887cfe53baa06b8d127bdf4a4bbaeb79837ad20b",
+      "tree": "af6c3447eddc0361ea419b8bcc45f1789179a7bc",
+      "changed_paths": [
+        "ACKREDIT_GUIDE.md",
+        "AGENTS.md",
+        "ARGDIGEST_GUIDE.md",
+        "DEPDIGEST_GUIDE.md",
+        "MOLSYSSUITE_GUIDE.md",
+        "PYUNITWIZARD_GUIDE.md",
+        "README.md",
+        "SMONITOR_GUIDE.md",
+        "devguide/AGENTS.md",
+        "devguide/archive/README.md",
+        "devguide/pending_bugs/README.md",
+        "devguide/pending_proposals/README.md",
+        "devguide/reporting_protocol.md",
+        "devguide/templates/report.md",
+        "devtools/devguide_index.py",
+        "devtools/devguide_reports.py",
+        "pyproject.toml",
+        "tests/test_reporting_protocol.py"
+      ],
+      "main_commits_since_base": 0,
+      "missing_on_main": [
+        "ACKREDIT_GUIDE.md",
+        "ARGDIGEST_GUIDE.md",
+        "DEPDIGEST_GUIDE.md",
+        "MOLSYSSUITE_GUIDE.md",
+        "PYUNITWIZARD_GUIDE.md",
+        "SMONITOR_GUIDE.md"
+      ],
+      "manifest_sha256": {
+        "main": "78e988d34a8b870aa305c285fcf43d2112955381765b13ab3cfdd674c016ecb2",
+        "combined": "9579bdf9d271b25cd22df060c0265e74e633260e1e031e912593371a17d97249"
+      }
+    },
+    "proteinmt": {
+      "review": "https://git.uibcdf.org/MolI/proteinmt/pulls/2",
+      "state": "open",
+      "head": "3ffb779dcc21c379947aafec270c94490086dfdf",
+      "merge_base": "0b56c8602e88171e16e6b5d0641393984a907cf4",
+      "tree": "1bcf048aaebf98a9e141fb0381f8d6c04f4b709b",
+      "changed_paths": [
+        "README.md",
+        "devguide/AGENTS.md",
+        "devguide/archive/README.md",
+        "devguide/implementation_plan.md",
+        "devguide/pending_bugs/README.md",
+        "devguide/pending_proposals/README.md",
+        "devguide/reporting_protocol.md",
+        "devguide/templates/report.md",
+        "devtools/devguide_index.py",
+        "devtools/devguide_reports.py",
+        "tests/test_reporting_protocol.py"
+      ],
+      "main_commits_since_base": 0
+    }
+  },
+  "checks": {
+    "environment": "Ixtlilton, Linux x86_64, MolI_dev@3.14, Python 3.14.10, pytest 9.2.0, pytest-receptor 1.2.3+6.g4687c72, Ruff 0.16.5",
+    "guide_checks": [
+      "python -B devtools/scripts/sync_vendored_guides.py \"$workspace\"",
+      "python -B devtools/scripts/adoption_status.py \"$workspace\" --kind guide --format json",
+      "python -B devtools/scripts/check_vendored_guides.py \"$combined\""
+    ],
+    "guide_result": "Main check mode identified 31 differences. Both guide checkers and adoption_status.py --check passed on the combined exports. Main copies outside the recorded differences match the canonical sources.",
+    "manifests": "python -B devtools/scripts/dependency_graph.py --check --workspace \"$workspace\" passed on both sets of 23 manifests. ProteinMT still lacks a manifest. Only tool.ruff.extend-exclude changed in the three modified manifests.",
+    "focused_commands": [
+      "python -B devtools/scripts/check_repository.py \"$repo\" --repository \"uibcdf/$member\" --skip-guide-content --json",
+      "python -B devtools/scripts/agent_instructions.py \"$repo\" --repository \"uibcdf/$member\"",
+      "python -B devtools/devguide_index.py --check",
+      "ruff check $scope",
+      "ruff format --check $scope",
+      "python -B -m pytest --receptor=llm --noconftest -o addopts= -p no:cacheprovider -q tests/test_reporting_protocol.py"
+    ],
+    "focused_result": "Compared repository findings against main. Instructions, indexes, Ruff and 18 selected cases passed on the six combined trees below. ModelMT also ran tests/test_import.py in the same selection. Serial administrative checks with native thread caps of one. Aggregate peak unmeasured.",
+    "focused_checks": {
+      "proteinmt": {
+        "base_findings": [
+          "IDENTITY_BADGE",
+          "POLICY_BADGE",
+          "PYTHON_BADGE",
+          "LICENSE_BADGE",
+          "LATEST_POLICY",
+          "PYPROJECT"
+        ],
+        "combined_findings": [
+          "POLICY_BADGE",
+          "PYTHON_BADGE",
+          "LICENSE_BADGE",
+          "LATEST_POLICY",
+          "PYPROJECT"
+        ],
+        "focused_passed": 1,
+        "ruff_scope": "devtools tests/test_reporting_protocol.py"
+      },
+      "modelmt": {
+        "base_findings": [
+          "POLICY_BADGE",
+          "PYTHON_BADGE",
+          "LICENSE_BADGE"
+        ],
+        "combined_findings": [
+          "POLICY_BADGE",
+          "PYTHON_BADGE",
+          "LICENSE_BADGE"
+        ],
+        "focused_passed": 2,
+        "ruff_scope": "."
+      },
+      "metabasis": {
+        "base_findings": [
+          "GUIDE_MISSING",
+          "GUIDE_POINTER",
+          "IDENTITY_BADGE",
+          "POLICY_BADGE",
+          "PYTHON_BADGE",
+          "LICENSE_BADGE",
+          "LATEST_POLICY",
+          "PYTHON_RANGE",
+          "SIBLING_CI_ROUTE",
+          "RELEASE_VERSION",
+          "RELEASE_POLICY_GATE",
+          "PYTHON_CI",
+          "RUFF_CONFIG",
+          "RUFF_CI"
+        ],
+        "combined_findings": [
+          "POLICY_BADGE",
+          "PYTHON_BADGE",
+          "LICENSE_BADGE",
+          "LATEST_POLICY",
+          "PYTHON_RANGE",
+          "SIBLING_CI_ROUTE",
+          "RELEASE_VERSION",
+          "RELEASE_POLICY_GATE",
+          "PYTHON_CI",
+          "RUFF_CONFIG",
+          "RUFF_CI"
+        ],
+        "focused_passed": 1,
+        "ruff_scope": "devtools tests/test_reporting_protocol.py"
+      },
+      "truxy": {
+        "base_findings": [
+          "GUIDE_MISSING",
+          "GUIDE_POINTER",
+          "GOVERNANCE_POINTER",
+          "IDENTITY_BADGE",
+          "POLICY_BADGE",
+          "PYTHON_BADGE",
+          "LICENSE_BADGE",
+          "LATEST_POLICY",
+          "RELEASE_POLICY_GATE",
+          "PYTHON_CI",
+          "RUFF_CI"
+        ],
+        "combined_findings": [
+          "POLICY_BADGE",
+          "PYTHON_BADGE",
+          "LICENSE_BADGE",
+          "LATEST_POLICY",
+          "RELEASE_POLICY_GATE",
+          "PYTHON_CI",
+          "RUFF_CI"
+        ],
+        "focused_passed": 1,
+        "ruff_scope": "devtools tests/test_reporting_protocol.py"
+      },
+      "pyunitwizard": {
+        "base_findings": [],
+        "combined_findings": [],
+        "focused_passed": 10,
+        "ruff_scope": "."
+      },
+      "topomt": {
+        "base_findings": [
+          "LATEST_POLICY"
+        ],
+        "combined_findings": [
+          "LATEST_POLICY"
+        ],
+        "focused_passed": 3,
+        "ruff_scope": "."
+      }
+    }
+  },
+  "topomt_policy_patch": {
+    "issue": "https://git.uibcdf.org/MolI/MolSysSuite/issues/17",
+    "patch": "https://git.uibcdf.org/MolI/topomt/issues/51#issuecomment-17837",
+    "sha256": "9527da41c5db014e79577aabab8563659679710b4cec8efad642ee84ed054236",
+    "tag_commit": "698fbdfd4b0a53b6b7cc49815e1102cd9c117749",
+    "tree_on_main": "837d1ee868bba3e06711a9fa5e74665045147f50",
+    "tree_with_guide_candidate": "3b1289d92c609d332d91644a407d84ea35989c32",
+    "scope": "Separate patch applied cleanly to add5054d. Repeated the checks in the linked comment and three reporting cases. The diff from the guide tree to the combined tree has the same full-index patch SHA-256."
+  },
+  "manual_validation": {
+    "site_policy": "https://git.uibcdf.org/MolI/MolI-Infraestructura/src/commit/61bdb94c086f46812f9ffe0a0efd64fee3059f27/operations/ixtlilton-local-ci.md#interim-manual-work-on-ixtlilton",
+    "turn": {
+      "queue": "https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1#issuecomment-20317",
+      "start": "https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1#issuecomment-20388",
+      "record53": "https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1#issuecomment-20494",
+      "release": "https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1#issuecomment-20647"
+    },
+    "limits": "Operator-confirmed evening turn on 28 December 2026, stop by 21:00 CDMX. The earlier request expired unused. Serial systemd user units, CPUs 6 and 7, CPUQuota 200%, MemoryHigh 10 GiB, MemoryMax 12 GiB, TasksMax 128, zero swap, one native thread per library and no GPU. Probe verified limits in a child.",
+    "lowest_sampled_available_gib": 47.57,
+    "lowest_sampled_disk_free_gib": 27.77,
+    "peak_sampled_psi10_percent": {
+      "some_cpu": 23.32,
+      "full_memory": 0.0,
+      "full_io": 1.49
+    },
+    "command": "python -B -m pytest --receptor=llm --receptor-events=\"$out/events.jsonl\" -o cache_dir=\"$out/cache\" --basetemp=\"$out/pytest\" --junitxml=\"$out/tests.xml\" tests/",
+    "source_inputs": {
+      "smonitor": "dd332330035600f9b8d050a2966bf4ba52dc4d5f",
+      "argdigest": "6401c8dbf25f93af38cbf04cf4c528d3d7b97e8a",
+      "depdigest": "00703b03abf276d75d3a963073eba11af6e45b6d",
+      "ackredit": "a95a95beece69748e1d5c5d936a7d4e58a1e786a",
+      "pyunitwizard": "8d221d68d82444bb04b3c60d70905d2d4171d7c6"
+    },
+    "development_editables": {
+      "molsysmt": {
+        "checkout": "942c8483cfcd63ad5dc864c6caf76323359f27c1",
+        "_rust_sha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce",
+        "transition": "The shared checkout moved at 20:00:29 and 20:07 CDMX during topo53. The recorded initial snapshot does not establish an immutable source for the entire run.",
+        "replay_checkout": "950998d1e4703c7ba29ae48ba357726a6b30ad0e",
+        "replay_get_sasa_sha256": "3a3c04a2119fd9329420735890be1fe223fa40154b732b8d1f4f350a34d5db40"
+      },
+      "trux": {
+        "checkout": "e411523cca3be7cd4564f0579eb6071d4b2f8426",
+        "_native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774"
+      },
+      "scope": "Observed checkout and loaded file identities only. Neither native binary was rebuilt for this check."
+    },
+    "shared_versions": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pint": "0.25.3",
+      "openmm": "8.6.1",
+      "openff-units": "0.4.0",
+      "scikit-learn": "1.9.1",
+      "h5py": "3.16.0"
+    },
+    "temporary_wheels": {
+      "backends": [
+        "astropy==8.0.3",
+        "unyt==3.2.0",
+        "physipy==0.2.8",
+        "quantities==0.17.0",
+        "astropy-iers-data==0.2026.12.28.0.32.20",
+        "pyerfa==2.0.1.5",
+        "sympy==1.14.0",
+        "mpmath==1.3.0"
+      ],
+      "storage": [
+        "pyarrow==25.0.0",
+        "zarr==3.1.6",
+        "rdflib==7.6.0",
+        "asdf==6.0.0",
+        "asdf-astropy==0.11.0",
+        "ucumvert==0.3.2",
+        "asdf_coordinates_schemas==0.5.1",
+        "asdf_standard==1.5.0",
+        "asdf_transform_schemas==0.6.0",
+        "donfig==0.8.1.post1",
+        "google-crc32c==1.9.1",
+        "jmespath==1.1.0",
+        "numcodecs==0.18.0"
+      ],
+      "cf": [
+        "cf-units==3.3.1"
+      ],
+      "images": [
+        "scikit-image==0.26.0",
+        "lazy-loader==0.6",
+        "tifffile==2026.12.12"
+      ],
+      "ref_vis": [
+        "atomview==0.1.1",
+        "typer==0.30.3",
+        "annotated-doc==0.0.7",
+        "py3Dmol==3.0.0",
+        "shellingham==1.5.4"
+      ]
+    },
+    "temporary_conda_forge": {
+      "biotraj": {
+        "linux-64": "biotraj-1.2.2-py314hf3b331d_3.conda",
+        "sha256": "3ec1949cc5c90fe7696d4ba66415ac62c017c95a8695f88789e2e8e6339edde5"
+      },
+      "biotite": {
+        "linux-64": "biotite-2.0.0-py314h26df278_1.conda",
+        "sha256": "70c7f12f80d99e9b831dff58e391efe98a109b59b76c4e3c0a890d5375331c28"
+      }
+    },
+    "reference_exports": {
+      "pocketeer": {
+        "commit": "d5fc4665923fc4c09c47ac3eb7a6a79ec2fe6bcb",
+        "paths": [
+          "src",
+          "tests/data",
+          "LICENSE",
+          "pyproject.toml"
+        ],
+        "tar_sha256": "b3ae72d66208d275fe1d2089cf72696adfb376e8c5f11c663cdf0f6f7ff62e8a"
+      },
+      "AlphaSpace2": {
+        "commit": "1283f73db75743a0fe856d9e45707d5079b55503",
+        "paths": [
+          "alphaspace2",
+          "cookbooks/DataSet",
+          "LICENSE"
+        ],
+        "tar_sha256": "cba5db2dfb0349d49132c62fa652d9a53a40e07c2ee3b7b805f96289e584a49b"
+      },
+      "pycasta": {
+        "commit": "f3418f38cd3d3c11e6cdd8c13b11431cc5b91894",
+        "paths": [
+          "src/pycasta",
+          "LICENSE"
+        ],
+        "tar_sha256": "debd8e8bbef0397af49aa9ffc64360b65f5d817142664c23288eaa6081fc2241"
+      }
+    },
+    "setup": "Private pip targets used hash-checked wheels. The optional topology plan lacked a Biotraj wheel. The images unit supplied scikit-image separately. Only the first PyUnitWizard suite ran before ref_vis, the conda-forge pair and the reference exports. Three setup services stopped on a 50 MB download bound, an extra Rust source directory and a local mirror path. Verified the downloaded archives, selected runtime modules, exported tracked files at the recorded revisions and repeated imports successfully.",
+    "candidates": {
+      "puw": {
+        "main": "e26492d6eace02d64307b99e214d533be41fffe6",
+        "commit": "8d221d68d82444bb04b3c60d70905d2d4171d7c6",
+        "thread": "https://git.uibcdf.org/MolI/pyunitwizard/issues/5#issuecomment-20448",
+        "pr": "https://git.uibcdf.org/MolI/pyunitwizard/pulls/102",
+        "skip": "Strict JSON NaN case covered by a separate rejection test. One legacy import deprecation warning."
+      },
+      "topo": {
+        "main": "b7e94a305233c71f34038b4f5fc4d733f2d53cf0",
+        "commit": "51fc69bed560ed9ae90e64ca81967061a10f540c",
+        "tree": "1838d4bc8cb882fe9961406deda06de3aa646d66",
+        "scope": "Six more main commits arrived after the first snapshot. Only the two registered guides differ. Both CLI test files shared the same import name. JUnit recorded two collection errors for one module. Receptor grouped them under one cause."
+      },
+      "topo53": {
+        "commit": "3aad29ae2277830efba4f6c4fdf933e01a5618e7",
+        "tree": "9f8661f95f162213d651bbe4b1def3f8433019de",
+        "parents": [
+          "51fc69bed560ed9ae90e64ca81967061a10f540c",
+          "1e277e9da089eca36808b7f5f852c3e317f3a98f"
+        ],
+        "collection_patch_sha256": "e8c2e701a43363e29d2b467bf736052e0fd664bc7b0aeca46a241288fbf12760",
+        "scope": "Same guide tree with two test package markers. The tests, assertions, selection and pytest configuration are unchanged.",
+        "complete": false,
+        "stop": "The full serial run had completed 387 of 6845 cases after 18 minutes. Sent SIGINT to the owned pytest child because the remaining cases would overrun the turn. One empty JUnit element at interrupt had no name or outcome. The summary and the Receptor reader agree on 387 completed cases.",
+        "failed": {
+          "depdigest_lookup": 9,
+          "periodic_sasa": 8
+        },
+        "skipped": {
+          "requires_prepared_receptor": 17,
+          "alphaspace2": 14
+        },
+        "thread": "https://git.uibcdf.org/MolI/topomt/issues/74#issuecomment-20696"
+      },
+      "puw2": {
+        "commit": "f599f8805325bbbe29299e6d8a4640f87709bb0b",
+        "main": "7f46e4ce76243870e4bd065e0ff78ef5d03f864c",
+        "review": "https://git.uibcdf.org/MolI/pyunitwizard/pulls/102#issuecomment-20642",
+        "scope": "Second full run after incorporating the provider changes through 7f46e4c. Same skip and warning. This is the tested PyUnitWizard checkout for puw2 only."
+      }
+    },
+    "result_scope": "Local source runs. Where present, the two hashes identify the private JUnit and Receptor files at verification. Counts use the reader after integrity and truncation checks. A complete event transport can contain a failed or interrupted run. Optional engines, package qualification and hosted jobs retain their own gates.",
+    "units": [
+      {
+        "task": "probe",
+        "exit": 0,
+        "limit_s": 40,
+        "elapsed_s": 0.003,
+        "peak_bytes": 14123008,
+        "peak_tasks": 2
+      },
+      {
+        "task": "packages",
+        "exit": 0,
+        "limit_s": 240,
+        "elapsed_s": 16.0,
+        "peak_bytes": 482537472,
+        "peak_tasks": 8
+      },
+      {
+        "task": "images",
+        "exit": 0,
+        "limit_s": 260,
+        "elapsed_s": 2.643,
+        "peak_bytes": 125124608,
+        "peak_tasks": 8
+      },
+      {
+        "task": "precheck",
+        "exit": 0,
+        "limit_s": 150,
+        "elapsed_s": 11.269,
+        "peak_bytes": 322285568,
+        "peak_tasks": 15
+      },
+      {
+        "task": "puw",
+        "exit": 0,
+        "limit_s": 700,
+        "elapsed_s": 115.088,
+        "peak_bytes": 448114688,
+        "peak_tasks": 15,
+        "outcome": "PASS",
+        "complete": true,
+        "junit_sha256": "0ae136bca6e413182f8161c94b810942582a7a030fa521c8028d047213ef65f9",
+        "events_sha256": "f7951253cd5ba8ba5f431054e2e8a80b0ba242a939251da8b2d7aed020e984ad",
+        "collected": 1427,
+        "deselected": 0,
+        "errors": 0,
+        "executed": 1427,
+        "failed": 0,
+        "passed": 1426,
+        "skipped": 1,
+        "warnings": 1
+      },
+      {
+        "task": "references",
+        "exit": 1,
+        "limit_s": 260,
+        "elapsed_s": 4.945,
+        "peak_bytes": 106205184,
+        "peak_tasks": 3
+      },
+      {
+        "task": "references2",
+        "exit": 1,
+        "limit_s": 260,
+        "elapsed_s": 6.488,
+        "peak_bytes": 241455104,
+        "peak_tasks": 3
+      },
+      {
+        "task": "references3",
+        "exit": 1,
+        "limit_s": 260,
+        "elapsed_s": 5.926,
+        "peak_bytes": 244248576,
+        "peak_tasks": 8
+      },
+      {
+        "task": "mirrors",
+        "exit": 0,
+        "limit_s": 260,
+        "elapsed_s": 11.945,
+        "peak_bytes": 693678080,
+        "peak_tasks": 24
+      },
+      {
+        "task": "verification",
+        "exit": 0,
+        "limit_s": 150,
+        "elapsed_s": 9.536,
+        "peak_bytes": 264507392,
+        "peak_tasks": 18
+      },
+      {
+        "task": "topo",
+        "exit": 2,
+        "limit_s": 4004,
+        "elapsed_s": 29.543,
+        "peak_bytes": 291598336,
+        "peak_tasks": 12,
+        "outcome": "COLLECTION_ERROR",
+        "complete": false,
+        "junit_sha256": "52f0992220aab023aec620116b46debb2d3310522e8588569842697703f4c2a2",
+        "events_sha256": "05ee03242e7766abc5cc49add6771718e9bef79891e7c993346b2b93d25c867e",
+        "collected": 6841,
+        "deselected": 0,
+        "errors": 1,
+        "failed": 0,
+        "not_executed": 6841,
+        "passed": 0,
+        "warnings": 2,
+        "junit": {
+          "tests": 2,
+          "failures": 0,
+          "errors": 2,
+          "skipped": 0
+        }
+      },
+      {
+        "task": "topo53",
+        "exit": 2,
+        "limit_s": 3852,
+        "elapsed_s": 1118.79,
+        "peak_bytes": 1932677120,
+        "peak_tasks": 16,
+        "outcome": "INTERRUPTED",
+        "complete": false,
+        "junit_sha256": "8faf5de8edffb0b7f8d6067713353b9ed9793c794c333b27a474cb8e66ec8e0e",
+        "events_sha256": "a6916588829afa45cf986329c77c84b677d01e248277859b1784ab56c9add473",
+        "collected": 6845,
+        "deselected": 0,
+        "errors": 0,
+        "executed": 387,
+        "failed": 17,
+        "not_executed": 6458,
+        "passed": 339,
+        "skipped": 31,
+        "warnings": 10
+      },
+      {
+        "task": "puw2",
+        "exit": 0,
+        "limit_s": 700,
+        "elapsed_s": 114.476,
+        "peak_bytes": 435703808,
+        "peak_tasks": 14,
+        "outcome": "PASS",
+        "complete": true,
+        "junit_sha256": "24ac92cc0a98c89a0472d8b487802d47f950b04016644989f1d0416c3bb5ebc0",
+        "events_sha256": "e08d9f599f0cb0d10929849ff0fb8fde6190d7aa05270b0cec331c12990169c3",
+        "collected": 1489,
+        "deselected": 0,
+        "errors": 0,
+        "executed": 1489,
+        "failed": 0,
+        "passed": 1488,
+        "skipped": 1,
+        "warnings": 1
+      },
+      {
+        "task": "maincli",
+        "exit": 2,
+        "limit_s": 150,
+        "elapsed_s": 4.573,
+        "peak_bytes": 159346688,
+        "peak_tasks": 16,
+        "outcome": "COLLECTION_ERROR",
+        "complete": false,
+        "junit_sha256": "4d3282bd8cf09dab0d880e1820d7646257c29fe7e834d1e2c5458f8d578eac9d",
+        "events_sha256": "f2bea7aa310373f6f48c829c21e3c5fd1e206e1b1a2c31ee1cd2403b73f54189",
+        "collected": 4,
+        "deselected": 0,
+        "errors": 1,
+        "failed": 0,
+        "not_executed": 4,
+        "passed": 0,
+        "junit": {
+          "tests": 2,
+          "failures": 0,
+          "errors": 2,
+          "skipped": 0
+        }
+      },
+      {
+        "task": "collect53",
+        "exit": 0,
+        "limit_s": 180,
+        "elapsed_s": 30.358,
+        "peak_bytes": 280993792,
+        "peak_tasks": 15,
+        "collected": 6845
+      },
+      {
+        "task": "check53",
+        "exit": 0,
+        "limit_s": 150,
+        "elapsed_s": 4.411,
+        "peak_bytes": 152035328,
+        "peak_tasks": 16,
+        "outcome": "PASS",
+        "complete": true,
+        "junit_sha256": "a27760ba69300593cc1d4d1259ae6d96280d57eb748200b74df9e002380285fa",
+        "events_sha256": "bd8e8ec8c9c30c0e1a398c0753b74bc062051732b131498f51c1cf1983fd6a7c",
+        "collected": 8,
+        "deselected": 0,
+        "errors": 0,
+        "executed": 8,
+        "failed": 0,
+        "passed": 0,
+        "skipped": 8
+      },
+      {
+        "task": "main16",
+        "exit": 1,
+        "limit_s": 200,
+        "elapsed_s": 8.659,
+        "peak_bytes": 232615936,
+        "peak_tasks": 15,
+        "outcome": "FAIL",
+        "complete": true,
+        "junit_sha256": "b26e49779705e61ea1fca481619b49979c912a33013ea7e97cbec8a605865891",
+        "events_sha256": "d2c7dd9a29256fde86c5491834d6f523423361234009cc9a6d57e68b5b4acf05",
+        "collected": 50,
+        "deselected": 0,
+        "errors": 0,
+        "executed": 50,
+        "failed": 50,
+        "passed": 0
+      },
+      {
+        "task": "main15",
+        "exit": 1,
+        "limit_s": 200,
+        "elapsed_s": 9.917,
+        "peak_bytes": 235966464,
+        "peak_tasks": 16,
+        "outcome": "FAIL",
+        "complete": true,
+        "junit_sha256": "20a79e2a2dcd1faeff78998668406609dd16ca2502c8b0ba32b4f639c539b920",
+        "events_sha256": "81bf506017a755f440e601c933ff5fa92cd27a352ae1a853a301d3e24eed50e4",
+        "collected": 50,
+        "deselected": 0,
+        "errors": 0,
+        "executed": 50,
+        "failed": 25,
+        "passed": 25,
+        "warnings": 3
+      },
+      {
+        "task": "hooks16",
+        "exit": 1,
+        "limit_s": 200,
+        "elapsed_s": 9.508,
+        "peak_bytes": 235061248,
+        "peak_tasks": 15,
+        "outcome": "FAIL",
+        "complete": true,
+        "junit_sha256": "195180f510ce727080f3584371a332a3823b3f1de28db2fbe7b7ae43adeecd09",
+        "events_sha256": "e3071177aa6af23e3c7896be1d80cc1ac6e44193a563281b27e15f77edbe0e55",
+        "collected": 51,
+        "deselected": 0,
+        "errors": 0,
+        "executed": 51,
+        "failed": 25,
+        "passed": 26,
+        "warnings": 3
+      },
+      {
+        "task": "hooks15",
+        "exit": 1,
+        "limit_s": 200,
+        "elapsed_s": 9.648,
+        "peak_bytes": 236003328,
+        "peak_tasks": 16,
+        "outcome": "FAIL",
+        "complete": true,
+        "junit_sha256": "c3bad08e5b17c28a38b8962772cbdb3df0486832a404b7dabd1ccf722b69f686",
+        "events_sha256": "b8ba9456639a35b42300c09d672159a189bd0c2e2040be4bac54afd8fd3e851a",
+        "collected": 51,
+        "deselected": 0,
+        "errors": 0,
+        "executed": 51,
+        "failed": 25,
+        "passed": 26,
+        "warnings": 3
+      },
+      {
+        "task": "guard16",
+        "exit": 1,
+        "limit_s": 180,
+        "elapsed_s": 25.11,
+        "peak_bytes": 360755200,
+        "peak_tasks": 16,
+        "outcome": "FAIL",
+        "complete": true,
+        "junit_sha256": "401712c4127c18676294711175ce0fe8b106e55dbb9bb92841e6662819ccbb45",
+        "events_sha256": "1ec1630d990b1fa758a3ebbd0e6b0d27ba980c5f8102f5633930cb5d3ed97583",
+        "collected": 153,
+        "deselected": 0,
+        "errors": 0,
+        "executed": 153,
+        "failed": 25,
+        "passed": 115,
+        "skipped": 13,
+        "warnings": 3
+      },
+      {
+        "task": "guard15",
+        "exit": 1,
+        "limit_s": 180,
+        "elapsed_s": 24.87,
+        "peak_bytes": 362004480,
+        "peak_tasks": 16,
+        "outcome": "FAIL",
+        "complete": true,
+        "junit_sha256": "33cc037bd731ac2c37eed4527550786745698aeb08b9f706d0670db3687e076f",
+        "events_sha256": "269ce1e2e24f8f171295eda11d4b4f82439ac7a2cd9fb891ce37a94660a28666",
+        "collected": 153,
+        "deselected": 0,
+        "errors": 0,
+        "executed": 153,
+        "failed": 25,
+        "passed": 115,
+        "skipped": 13,
+        "warnings": 3
+      },
+      {
+        "task": "final16",
+        "exit": 0,
+        "limit_s": 200,
+        "elapsed_s": 8.727,
+        "peak_bytes": 232062976,
+        "peak_tasks": 16,
+        "outcome": "PASS",
+        "complete": true,
+        "junit_sha256": "8e6a8c662f58ae28fd707d9c20cd01e29d37842df6bc3aee72e8a796675aae8e",
+        "events_sha256": "cc7eebc40f7c0f65b8a8c3cec58278d6c273edafa4cfdeab08bf11481cd73f93",
+        "collected": 52,
+        "deselected": 0,
+        "errors": 0,
+        "executed": 52,
+        "failed": 0,
+        "passed": 52
+      },
+      {
+        "task": "final15",
+        "exit": 0,
+        "limit_s": 200,
+        "elapsed_s": 8.673,
+        "peak_bytes": 233480192,
+        "peak_tasks": 16,
+        "outcome": "PASS",
+        "complete": true,
+        "junit_sha256": "067e15709555e2a21c594ac039463a32e14bb49b7b49556db09c1e0c034e0bd6",
+        "events_sha256": "0abd2b515b452dd48f8b5d586a44d5c6805ffa6426a5c878a93e85952e2018c2",
+        "collected": 52,
+        "deselected": 0,
+        "errors": 0,
+        "executed": 52,
+        "failed": 0,
+        "passed": 52
+      },
+      {
+        "task": "suite16",
+        "exit": 0,
+        "limit_s": 180,
+        "elapsed_s": 24.51,
+        "peak_bytes": 360689664,
+        "peak_tasks": 16,
+        "outcome": "PASS",
+        "complete": true,
+        "junit_sha256": "a642a12e1abfd61e743b24b67a48c2c65efbbed5b12a28ecf795b18dc3fafcee",
+        "events_sha256": "6d72cb1628e45142d45d18fd3a2751ebd93ca52993c20b17239c8f836d4223a0",
+        "collected": 154,
+        "deselected": 0,
+        "errors": 0,
+        "executed": 154,
+        "failed": 0,
+        "passed": 141,
+        "skipped": 13
+      },
+      {
+        "task": "suite15",
+        "exit": 0,
+        "limit_s": 180,
+        "elapsed_s": 25.347,
+        "peak_bytes": 362586112,
+        "peak_tasks": 13,
+        "outcome": "PASS",
+        "complete": true,
+        "junit_sha256": "4e131c52c02f1f1aed93ee0e7054a80adeba7ee6d60dd5bab17840cd0a34bf51",
+        "events_sha256": "f3f2abc92d61f39179c9b0adad5b5177d97b5b6aca809751dbd0d12351054b9b",
+        "collected": 154,
+        "deselected": 0,
+        "errors": 0,
+        "executed": 154,
+        "failed": 0,
+        "passed": 141,
+        "skipped": 13
+      },
+      {
+        "task": "mainparity",
+        "exit": 1,
+        "limit_s": 160,
+        "elapsed_s": 15.502,
+        "peak_bytes": 279572480,
+        "peak_tasks": 15,
+        "outcome": "FAIL",
+        "complete": true,
+        "junit_sha256": "f6465e7fcf29fe3da8db00b73c0f3edd24e1566bbc33892a179cc33871829384",
+        "events_sha256": "ec47b616cc673e0ce00fc653e171d4717db6dc2172d502b8a75b03682db757a8",
+        "collected": 8,
+        "deselected": 0,
+        "errors": 0,
+        "executed": 8,
+        "failed": 8,
+        "passed": 0
+      }
+    ],
+    "focused_topomt": {
+      "main": "b7e94a305233c71f34038b4f5fc4d733f2d53cf0",
+      "thread": "https://git.uibcdf.org/MolI/topomt/issues/51#issuecomment-20743",
+      "collection": {
+        "maincli": "b7e94a305233c71f34038b4f5fc4d733f2d53cf0",
+        "collect53": "1e277e9da089eca36808b7f5f852c3e317f3a98f",
+        "check53": "1e277e9da089eca36808b7f5f852c3e317f3a98f",
+        "notice": "https://git.uibcdf.org/MolI/topomt/issues/53#issuecomment-20693",
+        "gates": [
+          "tests/methods/mole/test_original_cli.py",
+          "tests/methods/molovol/test_original_cli.py"
+        ],
+        "collect_only": "python -B -m pytest --collect-only -o addopts=--doctest-modules -q tests/",
+        "collected": 6845,
+        "gate_counts": {
+          "TOPOMT_MOLE_CMD": 4,
+          "TOPOMT_MOLOVOL_CMD": 4
+        },
+        "result": "maincli and check53 selected the two gates. Collection failed on main. All eight gate cases skipped on the fix because both reference commands were unset."
+      },
+      "probe_scan": {
+        "roots": "24 Python members at the first observation except TopoMT at the main commit above. Tracked *.py files, including tests. Provider excluded when counting consumers. Dynamic imports and other aliases can escape the search.",
+        "git_grep_extended": "depdigest[.]core[.]decorator|from[[:space:]]+depdigest[.]core[[:space:]]+import.*decorator|from[[:space:]]+depdigest[[:space:]]+import.*core",
+        "consumer": "topomt",
+        "sites": [
+          "tests/methods/alphaspace2/test_input_context.py::test_nonzero_references_export_existing_charges_without_preparing",
+          "tests/methods/alphaspace2/test_input_context.py::test_reference_admission_precedes_any_export",
+          "tests/methods/pocketeer/test_chemical_context.py::test_nonzero_reference_exports_existing_charges_without_preparation",
+          "tests/methods/pocketeer/test_chemical_context.py::test_state_admission_precedes_original_execution",
+          "tests/methods/pycasta/test_argument_contracts.py::test_library_rejects_unowned_options_before_dependency_work",
+          "tests/methods/pycasta/test_argument_contracts.py::test_original_arguments_fail_before_dependency_or_input_work",
+          "tests/test_dependency_contract.py::test_backend_entry_points_report_missing_optional_libraries",
+          "tests/test_dependency_contract.py::test_channel_skeleton_reports_missing_networkx_cleanly",
+          "tests/test_dependency_contract.py::test_thickness_profile_reports_missing_sklearn_only_for_fallback",
+          "tests/test_third_party_dependencies.py::test_missing_engine_fails_before_input_conversion",
+          "tests/test_third_party_dependencies.py::test_source_checkout_does_not_require_installed_provider"
+        ]
+      },
+      "probe_checks": {
+        "tag_suffix": {
+          "15": "028f8dd8fdcdbaae4d52897deabb690383379195",
+          "16": "3bb2364aac8fb3eae7cd369cd7b32d8042925a7f"
+        },
+        "versions": {
+          "15": "0.15.2",
+          "16": "0.16.0"
+        },
+        "commits": {
+          "main": "b7e94a305233c71f34038b4f5fc4d733f2d53cf0",
+          "hooks_and_guard": "6a0e2d56a0f054480e9b91bc9ed5aaf200a62887",
+          "final_and_suite": "b2c8a2ff726076cfa7bad346fab907700a3c0272"
+        },
+        "patch_sha256": "773f9964cd1aa75b082c7ce471dd00bf0f6397707e25c4156f92b4800807bde4",
+        "selection": "Use the full command above with the eleven selectors in sites instead of tests/. The hooks run adds the decorated call control. The final run adds that control and the real optional attribution check. The guard and suite runs select the five files in full. Tag suffixes distinguish the DepDigest source trees. Their import roots and versions were checked before pytest.",
+        "controls": [
+          "tests/test_dependency_contract.py::test_dependency_probe_intercepts_decorated_calls",
+          "tests/test_dependency_contract.py::test_dependency_probe_preserves_optional_attribution"
+        ],
+        "scope": "The main16 lookup failed for all 50 cases. On main15 and after only changing the lookup, 25 pyCASTA controls intercepted the optional Ackredit dependency. The final fixture forwards that one lookup to the real check. The five-file runs skip 13 cases requiring AlphaSpace2."
+      },
+      "mainparity": {
+        "commit": "b7e94a305233c71f34038b4f5fc4d733f2d53cf0",
+        "node_ids": [
+          "tests/methods/alphaspace2/test_parity.py::test_alphaspace2_native_state_matches_upstream_snapshot[1GG0.pdb]",
+          "tests/methods/alphaspace2/test_parity.py::test_alphaspace2_native_state_matches_upstream_snapshot[3LKF.pdb]",
+          "tests/methods/alphaspace2/test_parity.py::test_alphaspace2_native_grid_volume_matches_helper",
+          "tests/methods/alphaspace2/test_parity.py::test_alphaspace2_native_overlap_matrices_match_helper",
+          "tests/methods/alphaspace2/test_parity.py::test_alphaspace2_native_contact_matrix_matches_helper",
+          "tests/methods/alphaspace2/test_parity.py::test_alphaspace2_pocket_connection_matrix_reflects_overlap",
+          "tests/methods/alphaspace2/test_parity.py::test_alphaspace2_beta_overlap_matches_helper",
+          "tests/methods/alphaspace2/test_parity.py::test_alphaspace2_native_state_matches_upstream_contact_flags"
+        ],
+        "result": "All eight unmodified cases failed on the periodic MDTraj SASA guard. MolSysMT, trux and the two extension hashes were rechecked around the final focused sequence.",
+        "notice": "https://git.uibcdf.org/MolI/topomt/issues/74#issuecomment-20696"
+      },
+      "latest_guide_head": "7e14a9d5aacc0d3b1314b1ffda3291e1b14a51ac",
+      "scope": "Test branches and guide branch remain separate. The third guide arrived after the full attempt. Later main changes and the prospective integration have administrative checks only."
+    }
+  },
+  "recheck": {
+    "from": "2026-12-28T20:27:10-06:00",
+    "to": "2026-12-28T20:27:13-06:00",
+    "copies": {
+      "all": {
+        "main": {
+          "current": 81,
+          "missing": 13,
+          "stale": 28
+        },
+        "combined": {
+          "current": 122
+        }
+      },
+      "DEPDIGEST_GUIDE.md": {
+        "main": {
+          "current": 2,
+          "missing": 2,
+          "stale": 11
+        },
+        "combined": {
+          "current": 15
+        }
+      },
+      "ARGDIGEST_GUIDE.md": {
+        "main": {
+          "current": 2,
+          "missing": 2,
+          "stale": 7
+        },
+        "combined": {
+          "current": 11
+        }
+      },
+      "PYUNITWIZARD_GUIDE.md": {
+        "main": {
+          "missing": 2,
+          "stale": 10
+        },
+        "combined": {
+          "current": 12
+        }
+      }
+    },
+    "changes_since_observation": {
+      "smonitor": {
+        "main": "0f3f88805493a7e71e9bb5b1868ae85ba27e42a2"
+      },
+      "pyunitwizard": {
+        "main": "6e15ba0dbf727c35a4bbfd0db7cef3b53237aa13",
+        "review": "https://git.uibcdf.org/MolI/pyunitwizard/pulls/102",
+        "head": "f599f8805325bbbe29299e6d8a4640f87709bb0b",
+        "state": "open",
+        "tree": "95c543d4d295d9d1e5c3e40274ee0ae497d52457"
+      },
+      "molsysmt": {
+        "main": "950998d1e4703c7ba29ae48ba357726a6b30ad0e",
+        "review": "https://git.uibcdf.org/MolI/molsysmt/pulls/809",
+        "branch": "governance/pyunitwizard-integer-lengths",
+        "head": "965e09cd64f79be4eda8a31890c9505c82a16867",
+        "state": "open",
+        "merge_commit": null,
+        "tree": "2c738d05fd5de1e3224d332d2f85bbcefa5497bc",
+        "integrated_at": null
+      },
+      "molsysviewer": {
+        "main": "3c34eb9383d634d41be44dd0350da3e1426a447c",
+        "review": "https://git.uibcdf.org/MolI/molsysviewer/pulls/429",
+        "branch": "governance/pyunitwizard-integer-lengths",
+        "head": "9ab527d2fea8681b53029183cc8b1d1d04281ada",
+        "state": "open",
+        "tree": "1dcf95b51b1e81a2f69fec8648acc9dc1e3de2b8",
+        "integrated_at": null
+      },
+      "topomt": {
+        "main": "ac8c4e35c3e7260b63d7485537574cf771aedeec",
+        "review": "https://git.uibcdf.org/MolI/topomt/issues/51#issuecomment-20743",
+        "head": "7e14a9d5aacc0d3b1314b1ffda3291e1b14a51ac",
+        "tree": "082d3edb578ab774556a26160c62b8d00b82a26d"
+      },
+      "pharmacophoremt": {
+        "main": "a56d430764387d0664a79e6a65d0d3afcf665b3b",
+        "head": "fff04d11e452008bbe2f6055201ddda99a39e905",
+        "tree": "f08a32404d962f3a3bef8bd512c2d89d51cc298b"
+      },
+      "elastnetmt": {
+        "head": "78c40a6e4d61d0ba604b28c78b6f5001e950ab9d",
+        "tree": "62c05a20b37d86f03800074efb664e9d36e1b1cc"
+      },
+      "bindingmt": {
+        "main": "d5b9d4c9896553ccd1289851272f102158a9bb55",
+        "head": "3b31491508146c94cf2c24c32e4558ed5394bf09",
+        "tree": "1f3bd5f2aa5aa6566729573eaa34dd87559c5dd6"
+      },
+      "lindelint": {
+        "head": "74bf2318edadab5be6d75209cb88fe93b32ae193",
+        "tree": "3010ff79e4999b604ff65ae3442fa7a25ab4f72f"
+      },
+      "opencastp": {
+        "review": "https://git.uibcdf.org/MolI/opencastp/pulls/25",
+        "branch": "governance/pyunitwizard-integer-lengths",
+        "head": "04ea9fcc8fe7b5387745a7c7a17e38d340a9dea6",
+        "state": "open",
+        "tree": "533530d1d14c5156a44769412c01231819106a7c"
+      },
+      "allomt": {
+        "main": "3658f72c361b30ed17c7f758df74a7b070418ffc",
+        "head": "2ce027c52bd90b8c07d1ddff2f33b5aad715485b",
+        "tree": "bbfecd1aad1c8ba771c0bef813eb4e1539127ffe"
+      },
+      "molsyssketcher": {
+        "main": "bf67d1761e48fdd3c7036b2e40cd817152788191",
+        "head": "6e661ef56b50ad5c667a7c2e802ebd617e798291",
+        "tree": "77655714894d0932da0fed8700c3d5866849baf2"
+      },
+      "modelmt": {
+        "main": "36eb5390171fb28bb640cc11a5b163ea33ea3bb7",
+        "head": "2ed34ca522c83ec6c9b8439152c6d025dbf17afd",
+        "tree": "45ccca751189298f10b1443dc2afc85bc8ebf129"
+      },
+      "metabasis": {
+        "head": "fce93719d60ed036b0d30ef33f48c434943114e6",
+        "tree": "0ad0587454bd8137dd78c17d16a7962792267435"
+      }
+    },
+    "scope": "See pyunitwizard_guide_160_20261228.json for the new source, published inputs and current review branches. The earlier snapshots remain the basis for the first checks."
+  }
+}
