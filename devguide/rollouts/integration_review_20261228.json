@@ -1,0 +1,509 @@
+{
+  "observed_from": "2026-12-28T22:59:20-06:00",
+  "observed_to": "2026-12-28T22:59:23-06:00",
+  "central_base": "ba0d0a958e2cea29aa78a95494a4fd43e0885d8b",
+  "registry_sha256": "9fcded12aea46e72d659210f3ab0c8694a80f886796a1be884bd01f21e42d65a",
+  "admission": "20166aa343637df56fb214ebada4d941edb8f626",
+  "published_policy": {
+    "release": "policy-v1.6.0",
+    "tag_sha": "4d20cfc2e6d2aff783561410f23f69d660bca92e",
+    "commit": "698fbdfd4b0a53b6b7cc49815e1102cd9c117749"
+  },
+  "guides": {
+    "main": {
+      "current": 82,
+      "missing": 13,
+      "stale": 27
+    },
+    "guides": {
+      "current": 122
+    },
+    "combined": {
+      "current": 122
+    }
+  },
+  "callers": {
+    "main": {
+      "compatible": 9,
+      "current": 14,
+      "missing": 4
+    },
+    "guides": {
+      "compatible": 9,
+      "current": 14,
+      "missing": 4
+    },
+    "combined": {
+      "compatible": 1,
+      "current": 22,
+      "missing": 4
+    },
+    "combined_with_topomt": {
+      "current": 23,
+      "missing": 4
+    }
+  },
+  "main_by_guide": {
+    "MOLSYSSUITE_GUIDE.md": {
+      "current": 24,
+      "missing": 2
+    },
+    "SMONITOR_GUIDE.md": {
+      "current": 14,
+      "missing": 2
+    },
+    "DEPDIGEST_GUIDE.md": {
+      "current": 2,
+      "missing": 2,
+      "stale": 11
+    },
+    "ARGDIGEST_GUIDE.md": {
+      "current": 2,
+      "missing": 2,
+      "stale": 7
+    },
+    "PYUNITWIZARD_GUIDE.md": {
+      "current": 1,
+      "missing": 2,
+      "stale": 9
+    },
+    "ACKREDIT_GUIDE.md": {
+      "current": 9,
+      "missing": 1
+    },
+    "GH_RUN_RECEPTOR_GUIDE.md": {
+      "current": 17
+    },
+    "PYTEST_RECEPTOR_GUIDE.md": {
+      "current": 13,
+      "missing": 2
+    }
+  },
+  "main": {
+    "molsyssuite": "ba0d0a958e2cea29aa78a95494a4fd43e0885d8b",
+    "smonitor": "0f3f88805493a7e71e9bb5b1868ae85ba27e42a2",
+    "argdigest": "6401c8dbf25f93af38cbf04cf4c528d3d7b97e8a",
+    "depdigest": "00703b03abf276d75d3a963073eba11af6e45b6d",
+    "pyunitwizard": "0b63c42101c54f89053e1a23abdc1170012f35d3",
+    "pytest-receptor": "894c3b65df7f4c9afcc1c720994c5e848da01c3c",
+    "gh-run-receptor": "65805e2e1fe4364e493001abccefa7d5f715d6c6",
+    "molsysmt": "1e838a157f6e836517a00f7f5cd8987281cd4eb1",
+    "molsysviewer": "68bdd4aa3769e1a4e84262cb1e2d0e951088d55e",
+    "topomt": "842573fc60b73ac36c5525b1efa0694e011285bd",
+    "pharmacophoremt": "7e1fc6921f6f42dd530f007f373aa868b3f0fc4f",
+    "elastnetmt": "ef376ef07f1d6bdc6edf22191d323d86a8744622",
+    "bindingmt": "bad67eb7e7b4094264e5cfd499d81dbefcaa447e",
+    "ackredit": "a95a95beece69748e1d5c5d936a7d4e58a1e786a",
+    "lindelint": "150b2a4010bbed6918be96f209c4d90c9dddd1a0",
+    "molsys-ai": "b41e20837c822879d6f549032dac4d59b2315224",
+    "opencastp": "078140c192286741a81726db97151a5cad779c09",
+    "peptidemt": "f2a0d160b8c7d7b42e03df7ce2535a23f46eab28",
+    "allomt": "9bae8ea331aa304a954545a020f701f6635b0faa",
+    "molsyssketcher": "295ff3b1f7a966e52201a3eabed1cad0b567f7b4",
+    "landscapemt": "3807806f00b53fb2769acdbf1f404b8888c08d15",
+    "viablemt": "2138441eac76d0208d05c05ae90b7e551b7af562",
+    "membranemt": "605a7d57c21c101d6b75cb7a422958968699b1ef",
+    "truxy": "e10fc89b18635f81235de04196469681db85ae2a",
+    "modelmt": "1d224092e4dcb5a6d7a1ca2198bab8f0632ffd77",
+    "metabasis": "887cfe53baa06b8d127bdf4a4bbaeb79837ad20b",
+    "proteinmt": "0b56c8602e88171e16e6b5d0641393984a907cf4"
+  },
+  "reviews": {
+    "argdigest": {
+      "guides": {
+        "url": "https://git.uibcdf.org/MolI/argdigest/pulls/40",
+        "head": "b388f7454fe887b545c8184b9ae5d20e644eed52",
+        "state": "open",
+        "tree": "30827d1645f087ac39ef244bef9337e2569f3548"
+      }
+    },
+    "pyunitwizard": {
+      "guides": {
+        "url": "https://git.uibcdf.org/MolI/pyunitwizard/pulls/102",
+        "head": "f599f8805325bbbe29299e6d8a4640f87709bb0b",
+        "state": "open",
+        "tree": "5ece63fbba07c7911e4ab356a4cbc1f81413df10"
+      }
+    },
+    "pytest-receptor": {
+      "policy": {
+        "url": "https://git.uibcdf.org/MolI/pytest-receptor/pulls/34",
+        "head": "9f4402e0b4bfec820fe46fd97010cdf92f07c8aa",
+        "state": "open"
+      },
+      "combined_tree": "21e5a6e3981e9519e62a30546e57ee022521b70f"
+    },
+    "gh-run-receptor": {
+      "policy": {
+        "url": "https://git.uibcdf.org/MolI/gh-run-receptor/pulls/67",
+        "head": "1040356aea250e907d311cbd4752c19de7f48b8b",
+        "state": "open"
+      },
+      "combined_tree": "5b8c5308268489332ff9a42cb7cdd283c502eb80"
+    },
+    "molsysmt": {
+      "guides": {
+        "url": "https://git.uibcdf.org/MolI/molsysmt/pulls/809",
+        "head": "965e09cd64f79be4eda8a31890c9505c82a16867",
+        "state": "open",
+        "tree": "b5a712df42a0d73f0a1aab05c4778956e2dff19c"
+      }
+    },
+    "molsysviewer": {
+      "guides": {
+        "url": "https://git.uibcdf.org/MolI/molsysviewer/pulls/429",
+        "head": "9ab527d2fea8681b53029183cc8b1d1d04281ada",
+        "state": "closed",
+        "tree": "ca7c76b5694583b51ce56c8ad30b1ca78b3cf8fa"
+      }
+    },
+    "topomt": {
+      "guides": {
+        "url": "https://git.uibcdf.org/MolI/topomt/issues/51#issuecomment-20743",
+        "head": "7e14a9d5aacc0d3b1314b1ffda3291e1b14a51ac",
+        "state": "pre-PR",
+        "tree": "ddeed0413d9cffd9875079adde6ef7be94303db1"
+      }
+    },
+    "pharmacophoremt": {
+      "guides": {
+        "url": "https://git.uibcdf.org/MolI/pharmacophoremt/pulls/201",
+        "head": "fff04d11e452008bbe2f6055201ddda99a39e905",
+        "state": "open",
+        "tree": "9b2fe2040b529c504a25da43e0b34c0434692c3a"
+      },
+      "policy": {
+        "url": "https://git.uibcdf.org/MolI/pharmacophoremt/pulls/200",
+        "head": "294a87a8340e91a55795b6bbc52137b7dc5f0515",
+        "state": "open"
+      },
+      "combined_tree": "655b991708be23530eda4f4d8e976dd97d59a9a2",
+      "orders": 2
+    },
+    "elastnetmt": {
+      "guides": {
+        "url": "https://git.uibcdf.org/MolI/elastnetmt/pulls/17",
+        "head": "78c40a6e4d61d0ba604b28c78b6f5001e950ab9d",
+        "state": "open",
+        "tree": "62c05a20b37d86f03800074efb664e9d36e1b1cc"
+      },
+      "policy": {
+        "url": "https://git.uibcdf.org/MolI/elastnetmt/pulls/16",
+        "head": "71102a28ee5a6185381954c646295ac243045b2f",
+        "state": "open"
+      },
+      "installation": {
+        "url": "https://git.uibcdf.org/MolI/elastnetmt/pulls/19",
+        "head": "a5ff55c43048efef42cf4886a7be424974e3809d",
+        "state": "open"
+      },
+      "combined_tree": "25323a1a33bf7016c08cbbc2f80101897c3dea79",
+      "orders": 6
+    },
+    "bindingmt": {
+      "guides": {
+        "url": "https://git.uibcdf.org/MolI/bindingmt/pulls/126",
+        "head": "3b31491508146c94cf2c24c32e4558ed5394bf09",
+        "state": "open",
+        "tree": "f39d3687885c0f71df341d84bfefa246f45ee022"
+      }
+    },
+    "ackredit": {
+      "guides": {
+        "url": "https://git.uibcdf.org/MolI/ackredit/pulls/110",
+        "head": "166e8d2137b922db4b174d46e0419a3090571565",
+        "state": "open",
+        "tree": "99bf396ffe94b9466a74399628d3c9bb64141647"
+      },
+      "policy": {
+        "url": "https://git.uibcdf.org/MolI/ackredit/pulls/109",
+        "head": "3059c9ca3702f34b217846aaf7e68ba32d5a406c",
+        "state": "open"
+      },
+      "combined_tree": "42f291c2ca80b2efbb8901da0d787f582c3f2257",
+      "orders": 2
+    },
+    "lindelint": {
+      "guides": {
+        "url": "https://git.uibcdf.org/MolI/lindelint/pulls/9",
+        "head": "74bf2318edadab5be6d75209cb88fe93b32ae193",
+        "state": "open",
+        "tree": "3010ff79e4999b604ff65ae3442fa7a25ab4f72f"
+      },
+      "policy": {
+        "url": "https://git.uibcdf.org/MolI/lindelint/pulls/8",
+        "head": "d7b7357aa6076cb214ba09016f2a2b3bceb818f8",
+        "state": "open"
+      },
+      "combined_tree": "6c5f753fade48e29052e95479dc633894e0ff388",
+      "orders": 2
+    },
+    "molsys-ai": {
+      "policy": {
+        "url": "https://git.uibcdf.org/MolI/molsys-ai/pulls/2",
+        "head": "251768fad8dcad3c7342e48b590b7d12c0b9af9d",
+        "state": "open"
+      },
+      "combined_tree": "c9d157c53a6ba85675fbbe08d6eaa7f63083f6a6"
+    },
+    "opencastp": {
+      "guides": {
+        "url": "https://git.uibcdf.org/MolI/opencastp/pulls/25",
+        "head": "04ea9fcc8fe7b5387745a7c7a17e38d340a9dea6",
+        "state": "open",
+        "tree": "533530d1d14c5156a44769412c01231819106a7c"
+      }
+    },
+    "peptidemt": {
+      "guides": {
+        "url": "https://git.uibcdf.org/MolI/peptidemt/pulls/22",
+        "head": "897b7e1eac473aea969bc263ba6427feb3cd1e4e",
+        "state": "open",
+        "tree": "225aca59af0a72947e88085c343caa032e17954e"
+      },
+      "policy": {
+        "url": "https://git.uibcdf.org/MolI/peptidemt/pulls/21",
+        "head": "8596723f10cbca2eb3742030693d07541300178e",
+        "state": "open"
+      },
+      "combined_tree": "7651fb28171a6cb45ccd8386e094342985927824",
+      "orders": 2
+    },
+    "allomt": {
+      "guides": {
+        "url": "https://git.uibcdf.org/MolI/allomt/pulls/57",
+        "head": "2ce027c52bd90b8c07d1ddff2f33b5aad715485b",
+        "state": "open",
+        "tree": "5b6dfb8610698465c2611218852e8bd18174d784"
+      }
+    },
+    "molsyssketcher": {
+      "guides": {
+        "url": "https://git.uibcdf.org/MolI/molsyssketcher/pulls/73",
+        "head": "6e661ef56b50ad5c667a7c2e802ebd617e798291",
+        "state": "open",
+        "tree": "05ad10b4d2e0235c7e787fa280b6ded11c11d63f"
+      }
+    },
+    "landscapemt": {
+      "installation": {
+        "url": "https://git.uibcdf.org/MolI/landscapemt/pulls/6",
+        "head": "e7139730c03a1c4512e0a432a41434d75bfbd77b",
+        "state": "open"
+      },
+      "combined_tree": "4340fa2c96a03ec780714aeeab9a29633fcfc330"
+    },
+    "truxy": {
+      "guides": {
+        "url": "https://git.uibcdf.org/MolI/truxy/pulls/18",
+        "head": "13a992d9ccf85b37b9a9c72013cd99944be3b3ae",
+        "state": "open",
+        "tree": "2b2cc8679f51e56f8a2a9d65f411a5497b14b422"
+      }
+    },
+    "modelmt": {
+      "guides": {
+        "url": "https://git.uibcdf.org/MolI/modelmt/pulls/4",
+        "head": "2ed34ca522c83ec6c9b8439152c6d025dbf17afd",
+        "state": "open",
+        "tree": "de0e7751206bec8bf341b5d96762793a99fc9dee"
+      }
+    },
+    "metabasis": {
+      "guides": {
+        "url": "https://git.uibcdf.org/MolI/metabasis/pulls/2",
+        "head": "fce93719d60ed036b0d30ef33f48c434943114e6",
+        "state": "open",
+        "tree": "0ad0587454bd8137dd78c17d16a7962792267435"
+      },
+      "installation": {
+        "url": "https://git.uibcdf.org/MolI/metabasis/pulls/4",
+        "head": "ff1a15e694dcc131508210e556a6efa462b24bfb",
+        "state": "open"
+      },
+      "combined_tree": "dd232ee6d2f41214811e16a8788ea99a8d9414fd",
+      "orders": 2
+    },
+    "proteinmt": {
+      "guides": {
+        "url": "https://git.uibcdf.org/MolI/proteinmt/pulls/2",
+        "head": "3ffb779dcc21c379947aafec270c94490086dfdf",
+        "state": "open",
+        "tree": "1bcf048aaebf98a9e141fb0381f8d6c04f4b709b"
+      }
+    }
+  },
+  "topomt_trial": {
+    "patch": "https://git.uibcdf.org/MolI/topomt/issues/51#issuecomment-17837",
+    "sha256": "9527da41c5db014e79577aabab8563659679710b4cec8efad642ee84ed054236",
+    "test_commits": [
+      "1e277e9da089eca36808b7f5f852c3e317f3a98f",
+      "b2c8a2ff726076cfa7bad346fab907700a3c0272"
+    ],
+    "tree": "fbea914580c105c5025179f732d1e61196c66688",
+    "orders": 24,
+    "files": 13
+  },
+  "new_members": {
+    "modelmt": {
+      "acknowledgement": "https://git.uibcdf.org/MolI/modelmt/issues/1#issuecomment-17491",
+      "main_findings": [
+        "LICENSE_BADGE",
+        "POLICY_BADGE",
+        "PYTHON_BADGE"
+      ],
+      "combined_findings_live_and_published": [
+        "LICENSE_BADGE",
+        "POLICY_BADGE",
+        "PYTHON_BADGE"
+      ],
+      "focused_passed": 2
+    },
+    "proteinmt": {
+      "acknowledgement": "https://git.uibcdf.org/MolI/proteinmt/issues/1#issuecomment-17493",
+      "main_findings": [
+        "IDENTITY_BADGE",
+        "LATEST_POLICY",
+        "LICENSE_BADGE",
+        "POLICY_BADGE",
+        "PYPROJECT",
+        "PYTHON_BADGE"
+      ],
+      "combined_findings_live_and_published": [
+        "LATEST_POLICY",
+        "LICENSE_BADGE",
+        "POLICY_BADGE",
+        "PYPROJECT",
+        "PYTHON_BADGE"
+      ],
+      "focused_passed": 1
+    },
+    "metabasis": {
+      "acknowledgement": "https://git.uibcdf.org/MolI/metabasis/issues/1#issuecomment-17497",
+      "main_findings": [
+        "GUIDE_MISSING",
+        "GUIDE_POINTER",
+        "IDENTITY_BADGE",
+        "LATEST_POLICY",
+        "LICENSE_BADGE",
+        "POLICY_BADGE",
+        "PYTHON_BADGE",
+        "PYTHON_CI",
+        "PYTHON_RANGE",
+        "RELEASE_POLICY_GATE",
+        "RELEASE_VERSION",
+        "RUFF_CI",
+        "RUFF_CONFIG",
+        "SIBLING_CI_ROUTE"
+      ],
+      "combined_findings_live_and_published": [
+        "LATEST_POLICY",
+        "LICENSE_BADGE",
+        "POLICY_BADGE",
+        "PYTHON_BADGE",
+        "PYTHON_CI",
+        "PYTHON_RANGE",
+        "RELEASE_POLICY_GATE",
+        "RELEASE_VERSION",
+        "RUFF_CI",
+        "RUFF_CONFIG",
+        "SIBLING_CI_ROUTE"
+      ],
+      "focused_passed": 1
+    },
+    "truxy": {
+      "acknowledgement": "https://git.uibcdf.org/MolI/truxy/issues/17#issuecomment-17495",
+      "main_findings": [
+        "GOVERNANCE_POINTER",
+        "GUIDE_MISSING",
+        "GUIDE_POINTER",
+        "IDENTITY_BADGE",
+        "LATEST_POLICY",
+        "LICENSE_BADGE",
+        "POLICY_BADGE",
+        "PYTHON_BADGE",
+        "PYTHON_CI",
+        "RELEASE_POLICY_GATE",
+        "RUFF_CI"
+      ],
+      "combined_findings_live_and_published": [
+        "LATEST_POLICY",
+        "LICENSE_BADGE",
+        "POLICY_BADGE",
+        "PYTHON_BADGE",
+        "PYTHON_CI",
+        "RELEASE_POLICY_GATE",
+        "RUFF_CI"
+      ],
+      "focused_passed": 1
+    }
+  },
+  "proteinmt_study": {
+    "praxis": "34f6c23ef485d294a06fc2aaba0aa5e8609cad85",
+    "observations_sha256": "d6714db12f64df62dd6cb4b7b8558f4ce7ca37d83b5d900143e97a9c204161ac",
+    "passed": 15
+  },
+  "molsysviewer": {
+    "owner": "https://git.uibcdf.org/MolI/molsysviewer/pulls/429#issuecomment-20867",
+    "merge": "bc553e5604c6c278e14b5df6d440ffdf79def3a1",
+    "first_parent": "3c34eb9383d634d41be44dd0350da3e1426a447c",
+    "second_parent": "9ab527d2fea8681b53029183cc8b1d1d04281ada",
+    "guide_sha256": "57a5e7e49023b7cfaefdbffce3d6792838e3c2877596351bae7ab67e0dd306ec",
+    "manifest_sha256": "4ecd38dbaafabd3b407029194f4cec279b7c02b3e365e0d645574de079d64c58",
+    "pint": "0.25.3",
+    "pm": [
+      249,
+      250,
+      251
+    ],
+    "comparison": "nm < 0.25",
+    "controls": {
+      "puw-local.json": {
+        "revision": "e26492d6eace02d64307b99e214d533be41fffe6",
+        "sha256": "45c89477d7321cfb6fdc3de8dbeb9e41ef1ac30a71556194e5de1f1612252f36",
+        "tracked_imports_verified": 50,
+        "masks": {
+          "int64": [
+            true,
+            true,
+            false
+          ],
+          "uint64": [
+            true,
+            true,
+            false
+          ],
+          "float64": [
+            true,
+            false,
+            false
+          ]
+        },
+        "fallback_cases": 4
+      },
+      "puw-revision.json": {
+        "revision": "7f46e4ce76243870e4bd065e0ff78ef5d03f864c",
+        "sha256": "bce1f882942efa0e5cb434716a732c95427d041fa53272419955ad69314d4d44",
+        "tracked_imports_verified": 51,
+        "masks": {
+          "int64": [
+            true,
+            false,
+            false
+          ],
+          "uint64": [
+            true,
+            false,
+            false
+          ],
+          "float64": [
+            true,
+            false,
+            false
+          ]
+        },
+        "fallback_cases": 4
+      }
+    }
+  }
+}

@@ -135,8 +135,14 @@ class GovernanceTests(unittest.TestCase):
                 member = members[name]
                 repo = member["repository"]
                 self.assertEqual(
+                    member["role"],
+                    "support-library" if name == "truxy" else "scientific-component",
+                )
+                self.assertEqual(
                     member["membership"], "auxiliary" if name == "truxy" else "primary"
                 )
+                self.assertEqual(member["maturity"], "incubating")
+                self.assertEqual(member["development-mode"], "active")
                 self.assertEqual(member["capabilities"], ["python-package"])
                 self.assertIn(repo, guides["MOLSYSSUITE_GUIDE.md"])
                 for key in (

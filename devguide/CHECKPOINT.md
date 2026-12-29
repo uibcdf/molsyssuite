@@ -31,7 +31,13 @@ as an auxiliary support library. All four are active and incubating. Of the
 adds four required providers, a test dependency and an optional MolSysMT
 integration. Review [ProteinMT](https://git.uibcdf.org/MolI/proteinmt/issues/1)
 when its first manifest lands or by 2027-01-31. The Python transition roster
-is unchanged.
+is unchanged. The [ProteinMT scope](archive/proteinmt_scientific_scope.md),
+[ProteinMT registration](archive/admit_proteinmt.md) and
+[Metabasis registration](archive/admit_metabasis.md) decisions leave
+package validation with the owners. Follow the
+[ModelMT profiles](https://git.uibcdf.org/MolI/MolSysSuite/issues/146)
+and [T-Ruxy consumer checks](https://git.uibcdf.org/MolI/MolSysSuite/issues/143)
+separately.
 
 ### Consumer decisions
 
@@ -65,17 +71,17 @@ is unchanged.
   have current callers with badge findings. BindingMT received its
   [badge correction](https://git.uibcdf.org/MolI/bindingmt/pulls/121)
   before the [27 December guide check](rollouts/depdigest_tracing_150_20261227.json).
-- The [20:27 CDMX inventory](rollouts/pyunitwizard_guide_160_20261228.json)
-  found 81 current, 28 stale and 13 missing copies on main. The new
-  [PyUnitWizard guide](pending_proposals/pyunitwizard_unit_boundaries.md)
-  accounts for ten additional stale copies since the
-  [19:30 check](rollouts/digest_guides_150_151_20261228.json).
+- The [22:59 CDMX inventory](rollouts/integration_review_20261228.md)
+  found 82 current, 27 stale and 13 missing copies on main.
+  [MolSysViewer](pending_proposals/pyunitwizard_unit_boundaries.md#molsysviewer-receipt)
+  integrated the first of 12 PyUnitWizard copies and checked the strict
+  250 pm boundary. Nine older copies and two missing copies remain.
   [ModelMT #4](https://git.uibcdf.org/MolI/modelmt/pulls/4),
   [Metabasis #2](https://git.uibcdf.org/MolI/metabasis/pulls/2) and
   [T-Ruxy #18](https://git.uibcdf.org/MolI/truxy/pulls/18) supply the missing files.
-  All 122 copies matched in local integrations of 17 PRs and one
-  pre-PR branch, including the
-  [four new members](rollouts/component_admissions_20261227.md#integration-checks-on-28-december).
+  All 122 copies matched in local integrations of 16 open PRs and one
+  pre-PR branch. Adding the eight caller and three installation PRs
+  preserved the guide bytes and all 23 manifest checks.
   MolSysMT and MolSysViewer had both current guides on main. Track
   the remaining nine [ArgDigest](pending_proposals/argdigest_domain_guide.md)
   and thirteen [DepDigest](pending_proposals/depdigest_tracing_guide.md) copies under
@@ -95,7 +101,9 @@ is unchanged.
 - The [DepDigest compatibility review](pending_proposals/depdigest_source_compatibility.md#checks-against-the-two-source-tags)
   now covers 16 corrected Conda commands, including three additional
   ElastNetMT entries. LandscapeMT and Metabasis passed the selected tests
-  with their compiled extensions. Keep the 0.15.2 baseline pending the
+  with their compiled extensions. Three [MolSysMT OpenFF cases](pending_proposals/depdigest_source_compatibility.md#openff-installation-hints-in-molsysmt)
+  failed on the 0.16.0 tag before checking installation hints. Independent
+  controls returned the expected Conda routes. Keep the 0.15.2 baseline pending the
   three owner decisions and remaining client checks under
   [#152](https://git.uibcdf.org/MolI/MolSysSuite/issues/152).
 - [AlloMT attribution](archive/allomt_optional_integrations.md) uses Ackredit,

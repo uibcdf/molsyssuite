@@ -47,6 +47,33 @@ Only `PYUNITWIZARD_GUIDE.md` changed in each distribution commit.
 | Full check pending | [TopoMT](https://git.uibcdf.org/MolI/topomt/issues/51#issuecomment-20743) |
 | Runtime candidates outside the guide list | [ArgDigest optional pipelines](https://git.uibcdf.org/MolI/argdigest/issues/42#issuecomment-20763), [LandscapeMT](https://git.uibcdf.org/MolI/landscapemt/issues/2#issuecomment-20765), [ViableMT](https://git.uibcdf.org/MolI/viablemt/issues/1#issuecomment-20767) |
 
+## MolSysViewer receipt
+
+[PR #429](https://git.uibcdf.org/MolI/molsysviewer/pulls/429#issuecomment-20867)
+is closed in Forgejo without a merge flag. The second parent of
+[`bc553e56`](https://git.uibcdf.org/MolI/molsysviewer/commit/bc553e5604c6c278e14b5df6d440ffdf79def3a1)
+is the reviewed `9ab527d2`. Only the guide changed against the first
+parent. The merge is an ancestor of main `68bdd4aa`. Its copy matches
+the canonical guide at PyUnitWizard `0b63c421`. This is the first
+confirmed main integration among the 12 recipients. The
+[22:59 CDMX inventory](../rollouts/integration_review_20261228.md)
+still shows nine stale and two missing copies of this guide.
+
+The [owner's recorded checks](https://git.uibcdf.org/MolI/molsysviewer/src/commit/68bdd4aa3769e1a4e84262cb1e2d0e951088d55e/devguide/development_data.md#length-conversions)
+used Pint 0.25.3. For inputs `[249, 250, 251]` pm the strict comparison
+`nm < 0.25` selected 249 and 250 on both signed and unsigned 64-bit
+integer arrays at `e26492d`. At `7f46e4c` only 249 passed. The float64
+control selected only 249 on both revisions. Both recorded the expected
+section points and four fallback cases.
+
+On Ixtlilton we matched the manifest digest to `devguide/development_data.sha256`
+at `68bdd4aa`, checked all nine files with `sha256sum --check --strict SHA256SUMS`
+and recomputed the masks from the saved conversions. Comparing SHA-256
+against the two Git revisions verified 50 and 51 tracked imports respectively.
+The generated `_version.py` was excluded. The [control hashes and arrays](../rollouts/integration_review_20261228.json)
+describe a review of the owner's saved data. This leaves the MolSysSketcher
+projection check and package qualification open.
+
 ## Consumer checks
 
 - [MolSysSketcher](https://git.uibcdf.org/MolI/molsyssketcher/issues/67#issuecomment-20523)

@@ -242,6 +242,61 @@ five complete files passed 141 cases with 13 AlphaSpace2 skips per tag.
 The two selections overlap. Four existing mypy findings remained.
 TopoMT owns review of this test change and full-suite validation.
 
+## OpenFF installation hints in MolSysMT
+
+The [MolI environment review](https://git.uibcdf.org/MolI/MolI/issues/103#issuecomment-20934)
+observed three failures at DepDigest `321022d`. The package tree matches
+the internal 0.16.0 tag. The [MolSysMT test](https://git.uibcdf.org/MolI/molsysmt/src/commit/1e838a157f6e836517a00f7f5cd8987281cd4eb1/tests/test_openff_dependency_contract.py#L72-L105)
+also matches the file at the earlier `942c8483`. We repeated the affected
+cases on 28 December with both tags.
+
+| Check | 0.15.2 | 0.16.0 |
+| --- | ---: | ---: |
+| Existing simulated absence of OpenFF Interchange, Toolkit and Units | 3 passed | 3 failed |
+| Ackredit, MolSysViewer, PyTraj and the Interchange guard | 4 passed | 4 passed |
+| Independent absence control using the original checker | 3 passed | 3 passed |
+
+The test substitutes a one-argument callable for `checker.is_installed`.
+When `get_info` inspects a dotted name, [the newer checker](https://git.uibcdf.org/MolI/depdigest/src/commit/3bb2364aac8fb3eae7cd369cd7b32d8042925a7f/depdigest/core/checker.py#L24-L27)
+passes `_metadata_only=True`. The callable raises `TypeError` before the
+installation assertions. For the independent control, use a fresh process
+per tag, set `sys.modules[capability] = None` for each dotted name, clear
+`is_installed`'s cache and leave the provider functions intact. Use the
+actual `LIBRARIES` entry in a temporary package configuration. Check
+`get_info`, then invoke the decorated probe whose body must never run.
+
+Both tags reported each capability absent and raised `ImportError` with
+only the expected conda-forge command for `openff-interchange-base`,
+`openff-toolkit-base` or `openff-units`. This isolates a test compatibility
+problem. The controls simulate absence and make no installation claim.
+[MolSysMT #49](https://git.uibcdf.org/MolI/molsysmt/issues/49) retains the
+owner decision. Preserve the lookup, guarded call and Conda-only assertions
+when reviewing the fixture with both tags.
+
+Use the [pinned sources](../rollouts/integration_review_20261228.json)
+under `main` for MolSysMT, Ackredit, ArgDigest, SMonitor and PyUnitWizard.
+Put the exports and one DepDigest source at a time on `PYTHONPATH`,
+[0.15.2](https://git.uibcdf.org/MolI/depdigest/commit/028f8dd8fdcdbaae4d52897deabb690383379195)
+or [0.16.0](https://git.uibcdf.org/MolI/depdigest/commit/3bb2364aac8fb3eae7cd369cd7b32d8042925a7f).
+Disable the six corresponding editable finders in the test process.
+An additional run with a temporary pytest plugin verified the loaded
+module paths against the exports at setup and reproduced the same results.
+The existing MolSysMT development extension was copied
+privately with SHA-256 `baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce`.
+Its build revision is unknown. We ran the two commands from the MolSysMT
+export on Ixtlilton, Linux x86_64, Python 3.14.10, pytest 9.2.0,
+`MolI_dev@3.14`. Source checks used lowered priority, one CPU and native
+thread limits without a protected allocation or measured peak.
+
+```bash
+python -B -m pytest --receptor=llm --noconftest -p no:cacheprovider -q \
+  tests/test_openff_dependency_contract.py::test_absent_openff_provider_reports_its_supported_conda_route
+python -B -m pytest --receptor=llm --noconftest -p no:cacheprovider -q \
+  tests/test_dependencies_architecture.py::test_missing_suite_provider_offers_only_its_uibcdf_conda_route \
+  tests/form/pytraj_Trajectory/test_runtime_provider_contract.py::test_absent_pytraj_reports_the_bundle_route_without_importing_the_engine \
+  tests/test_openff_dependency_contract.py::test_interchange_transfer_checks_its_optional_provider_before_reading
+```
+
 ## Provenance and remaining work
 
 Ixtlilton, Linux x86-64, `MolI_dev@3.14`, Python 3.14.10. Use fresh
@@ -267,6 +322,8 @@ behavior. Full suites require a confirmed [site turn](https://git.uibcdf.org/Mol
 - [ ] Record each owner's decision and verify the accepted changes on
   their respective main branches. All three proposals were open at 23:51 CDMX.
 - [ ] Record the TopoMT decision on dependency test compatibility.
+- [ ] Record MolSysMT's decision and repeat the three OpenFF cases against
+  both source tags after the owner review.
 - [ ] Obtain owner results or explicit deferrals for application capture,
   guarded engine paths and initializer dependencies across threads.
   Reconcile those results with the candidate identity before closing
