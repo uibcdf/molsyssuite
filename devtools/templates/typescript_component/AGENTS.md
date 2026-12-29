@@ -2,6 +2,9 @@
 
 __SUITE_INSTRUCTIONS__
 
+Review [operation provenance](devguide/recorda_review.md) at admission and
+when a public operation family, provider or capture capability changes.
+
 ## Local TypeScript commands
 
 Use pinned Node/npm and `npm ci`, `npm run check`, `npm run pack:check` and

@@ -74,6 +74,10 @@ def render_stage(
     for source, destination in (
         (ROOT / "LICENSE", target / "LICENSE"),
         (ROOT / "MOLSYSSUITE_GUIDE.md", target / "MOLSYSSUITE_GUIDE.md"),
+        (
+            ROOT / "devtools/templates/recorda_review.md",
+            target / "devguide/recorda_review.md",
+        ),
     ):
         shutil.copy2(source, destination)
     readme = target / "README.md"

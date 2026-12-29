@@ -72,6 +72,12 @@ follow-up issue. The admission proposal can serve as the initial record
 before generation. Follow the [clean checkout procedure](temporary_resources.md#repeat-a-shared-input-check)
 before accepting shared-input evidence.
 
+Add the member to the [Recorda review inventory](recorda_reviews.toml).
+Identify the first public decision, its owner and any delegated operation.
+For a design-only or supporting role, record the reason and the change
+that would require another review. Link the admission issue until the
+component has its own workflow and verification record.
+
 Do not use the kit to create a second implementation of a capability already owned by a
 member without first resolving ownership in the proposal.
 
@@ -280,6 +286,9 @@ Record the manual result and outstanding checks in the owning Forgejo thread.
    Review the [data inventory](temporary_resources.md#maintain-member-coverage)
    against the first actual tests. Link any shared input workflow from
    the component instructions and developer guide.
+   Verify the [Recorda review](recorda_review.md) against the actual public API.
+   Check the local instruction link and the owner's evidence or open gap.
+   A generated worksheet alone provides no execution evidence.
 4. Replace the generated README description with a concrete purpose and initial public
    boundary; document any intentional policy exception with an issue and expiry.
 5. Create the remote repository, protect `main` and enable the CI workflow. Stagger the

@@ -35,21 +35,25 @@ except ImportError:
     from devguide_reports import ROOT, validate_all
 
 
-def _development_data_findings(members: set[str], inventory: Path) -> list[str]:
-    """Check member coverage and review routes without accessing shared inputs."""
+def _member_reviews(members: set[str], inventory: Path) -> tuple[dict, list[str]]:
+    """Load one review per registered member and report registry drift."""
     try:
         records = tomllib.loads(inventory.read_text(encoding="utf-8"))
     except (OSError, ValueError) as error:
-        return [f"{inventory.name}: cannot read development data inventory: {error}"]
+        return {}, [f"{inventory.name}: cannot read review inventory: {error}"]
 
     errors = []
     for name in sorted(members - records.keys()):
         errors.append(f"{inventory.name}: missing review for {name}")
     for name in sorted(records.keys() - members):
         errors.append(f"{inventory.name}: unregistered member {name}")
+    return {name: records[name] for name in sorted(members & records.keys())}, errors
 
-    for name in sorted(members & records.keys()):
-        row = records[name]
+
+def _development_data_findings(members: set[str], inventory: Path) -> list[str]:
+    """Check member coverage and review routes without accessing shared inputs."""
+    records, errors = _member_reviews(members, inventory)
+    for name, row in records.items():
         prefix = f"{inventory.name}: {name}"
         if not isinstance(row, dict) or row.get("source") not in (
             "repository",
@@ -71,6 +75,46 @@ def _development_data_findings(members: set[str], inventory: Path) -> list[str]:
                 or suite_policy.review_issue_repository(value) is None
             ):
                 errors.append(f"{prefix}: follow_up must link an owning Forgejo issue")
+    return errors
+
+
+def _recorda_review_findings(
+    repositories: dict[str, str], inventory: Path
+) -> list[str]:
+    """Require a disposition for each member without importing a provider."""
+    records, errors = _member_reviews(set(repositories), inventory)
+    for name, row in records.items():
+        prefix = f"{inventory.name}: {name}"
+        if not isinstance(row, dict) or row.get("status") not in (
+            "outside",
+            "pending",
+            "deferred",
+            "source",
+            "delegated",
+            "installed",
+        ):
+            errors.append(f"{prefix}: unknown Recorda review status")
+            continue
+        fields = ("family", "basis", "recheck", "record", "owner_issue")
+        if row["status"] in ("source", "delegated", "installed"):
+            fields += ("provider", "evidence")
+        for field in fields:
+            value = row.get(field)
+            if not isinstance(value, str) or not value.strip():
+                errors.append(f"{prefix}: missing {field}")
+            elif field == "owner_issue" and (
+                not value.startswith("https://")
+                or suite_policy.review_issue_repository(value) != repositories[name]
+            ):
+                errors.append(
+                    f"{prefix}: owner_issue must link this member's Forgejo issue"
+                )
+            elif field == "evidence" and (
+                not value.startswith("devguide/")
+                or ".." in Path(value).parts
+                or not (ROOT / value).is_file()
+            ):
+                errors.append(f"{prefix}: missing local verification record")
     return errors
 
 
@@ -167,7 +211,10 @@ def _validate_registry() -> list[str]:
                         f"{capability!r}"
                     )
         issue = policy.get("issue", "")
-        if not issue.startswith("uibcdf/molsyssuite#"):
+        if (
+            not isinstance(issue, str)
+            or suite_policy.review_issue_repository(issue) != "uibcdf/molsyssuite"
+        ):
             errors.append(f"suite.toml: policy {name!r} has no central issue")
         normative = policy.get("normative", "")
         if not normative or not (ROOT / normative).is_file():
@@ -243,6 +290,20 @@ def _validate_registry() -> list[str]:
             ROOT / "devguide/development_data.toml",
         )
     )
+    review = policies.get("recorda-review", {})
+    if review.get("inventory") != "devguide/recorda_reviews.toml":
+        errors.append("suite.toml: missing Recorda review inventory")
+    else:
+        errors.extend(
+            _recorda_review_findings(
+                {
+                    name: repo
+                    for name, repo in zip(names, repositories, strict=True)
+                    if isinstance(name, str) and isinstance(repo, str)
+                },
+                ROOT / review["inventory"],
+            )
+        )
     if not errors:
         errors.extend(
             dependency_graph.view_findings(

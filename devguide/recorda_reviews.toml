@@ -1,0 +1,213 @@
+# One reviewed scope per member. Status and evidence rules are in recorda_review.md.
+
+[smonitor]
+status = "outside"
+family = "Diagnostic routing, filtering and attempt comparison"
+basis = "SMonitor delivers diagnostics. The caller decides whether an operation succeeded or should be retried."
+recheck = "Reassess if SMonitor starts making a persistent scientific acceptance or retry decision."
+record = "https://git.uibcdf.org/MolI/smonitor/src/commit/2688d699b66ddb51be25e6d11e4d52895d608489/README.md"
+owner_issue = "https://git.uibcdf.org/MolI/smonitor/issues/58"
+
+[argdigest]
+status = "outside"
+family = "Validation, argument normalization and pipeline observations"
+basis = "The client operation owns the scientific choice and the effective arguments it used."
+recheck = "Reassess if a public rule independently selects a scientific method or interpretation."
+record = "https://git.uibcdf.org/MolI/argdigest/src/commit/6401c8dbf25f93af38cbf04cf4c528d3d7b97e8a/README.md"
+owner_issue = "https://git.uibcdf.org/MolI/argdigest/issues/43"
+
+[depdigest]
+status = "outside"
+family = "Dependency detection, availability and installation advice"
+basis = "A provider check cannot say which scientific engine actually ran. The consuming operation owns that fact."
+recheck = "Reassess if dependency resolution begins choosing and running scientific methods."
+record = "https://git.uibcdf.org/MolI/depdigest/src/commit/00703b03abf276d75d3a963073eba11af6e45b6d/README.md"
+owner_issue = "https://git.uibcdf.org/MolI/depdigest/issues/45"
+
+[pyunitwizard]
+status = "outside"
+family = "Unit conversion, standardization and quantity interchange"
+basis = "The consumer owns the physical interpretation and must report its effective units when relevant. Generic conversion alone has no project decision."
+recheck = "Reassess when a public operation selects a scientific convention that changes a result."
+record = "https://git.uibcdf.org/MolI/pyunitwizard/src/commit/9438a918b25ea453e5ccfd63a9b161aa2bf9f1c7/README.md"
+owner_issue = "https://git.uibcdf.org/MolI/pyunitwizard/issues/5"
+
+[pytest-receptor]
+status = "outside"
+family = "Reporting pytest outcomes and test artifacts"
+basis = "The reporter describes test execution and has no authority to interpret a scientific result."
+recheck = "Reassess if the reporter starts accepting scientific evidence on behalf of a workflow."
+record = "https://git.uibcdf.org/MolI/pytest-receptor/src/commit/894c3b65df7f4c9afcc1c720994c5e848da01c3c/README.md"
+owner_issue = "https://git.uibcdf.org/MolI/pytest-receptor/issues/2"
+
+[gh-run-receptor]
+status = "outside"
+family = "Read-only inspection of workflow runs and jobs"
+basis = "The client reads CI evidence. Qualification and release decisions belong to the repositories."
+recheck = "Reassess if the tool starts adjudicating scientific qualification."
+record = "https://git.uibcdf.org/MolI/gh-run-receptor/src/commit/65805e2e1fe4364e493001abccefa7d5f715d6c6/README.md"
+owner_issue = "https://git.uibcdf.org/MolI/gh-run-receptor/issues/2"
+
+[molsysmt]
+status = "source"
+family = "Conversion, extraction and preparation, including assembly"
+basis = "The public operation owns the adapter, selections, source axes, transformations and native report. Six selected checks exercise this subset."
+recheck = "Review other families separately and repeat for changes to adapters, engines or the capture bridge."
+record = "https://git.uibcdf.org/MolI/molsysmt/src/commit/831c0f7a06627a4804da7af121b94323a35a1f0e/devguide/recorda_provenance.md"
+owner_issue = "https://git.uibcdf.org/MolI/molsysmt/issues/817"
+provider = "https://git.uibcdf.org/MolI/recorda/commit/90017534c0d4019111f143f5b25c0301a901bb5a"
+evidence = "devguide/rollouts/recorda_receiving_139_20261229.md"
+
+[molsysviewer]
+status = "pending"
+family = "Selection, region measurement and export of interpreted views"
+basis = "Review saved scientific selections and measurements separately from rendering, camera movement and display-only overlays."
+recheck = "Identify the first persisted measurement or selection and check the underlying provider and source axes."
+record = "https://git.uibcdf.org/MolI/molsysviewer/src/commit/8e67b59b01609e44339b38cfdb34cf0cbb733d9c/README.md"
+owner_issue = "https://git.uibcdf.org/MolI/molsysviewer/issues/41"
+
+[topomt]
+status = "pending"
+family = "Topographic feature detection and mesh provider choice"
+basis = "The analysis owns the selected triangulation provider, atom mapping, fallback and resulting feature interpretation."
+recheck = "Check the first recorded analysis with engine selection or fallback against its native result."
+record = "https://git.uibcdf.org/MolI/topomt/src/commit/6816a08fecca98b5f3f881280c170c85ceea920b/README.md"
+owner_issue = "https://git.uibcdf.org/MolI/topomt/issues/51"
+
+[pharmacophoremt]
+status = "pending"
+family = "Feature generation, model comparison and application"
+basis = "Review how feature rules and alignment choices determine the model and score. Separate saved-result reading from generation."
+recheck = "Check one public comparison with declared source and actual matched features."
+record = "https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/4bb1a1328cd20ea6e6ff95da3f8e73634c994338/README.md"
+owner_issue = "https://git.uibcdf.org/MolI/pharmacophoremt/issues/4"
+
+[elastnetmt]
+status = "pending"
+family = "Network construction and mode analysis"
+basis = "The analysis selects sites and constructs the network. A numerical backend may own a distinct child operation."
+recheck = "Verify site and mode axes and the backend on the next public analysis review."
+record = "https://git.uibcdf.org/MolI/elastnetmt/src/commit/ef376ef07f1d6bdc6edf22191d323d86a8744622/README.md"
+owner_issue = "https://git.uibcdf.org/MolI/elastnetmt/issues/6"
+
+[bindingmt]
+status = "pending"
+family = "Binding preparation, scoring and interpretation of provider results"
+basis = "The owner evidence reads MolSysMT records. A provider record alone cannot establish the parent decision, ranking or rejected alternatives."
+recheck = "Check the binding result alongside a nested provider call, including one partial or rejected outcome."
+record = "https://git.uibcdf.org/MolI/bindingmt/src/commit/3a961c04c91727158f55bc4ed82951eb086384bf/devguide/validation/data/free_energy_solvent_2026-12-26/receive.py"
+owner_issue = "https://git.uibcdf.org/MolI/bindingmt/issues/127"
+
+[ackredit]
+status = "outside"
+family = "Attribution collection and citation rendering"
+basis = "Attribution describes credit. The scientific operation owns execution, selection and outcome."
+recheck = "Reassess if an attribution workflow begins deciding scientific acceptance or project evidence."
+record = "https://git.uibcdf.org/MolI/ackredit/src/commit/a95a95beece69748e1d5c5d936a7d4e58a1e786a/README.md"
+owner_issue = "https://git.uibcdf.org/MolI/ackredit/issues/2"
+
+[lindelint]
+status = "pending"
+family = "Triangulation, interpolation and mesh recovery"
+basis = "A public interpolation can choose or rebuild a mesh. Review the result and fallback separately from internal weight kernels."
+recheck = "Identify the public mesh choice at the next recovery or interpolation change."
+record = "https://git.uibcdf.org/MolI/lindelint/src/commit/150b2a4010bbed6918be96f209c4d90c9dddd1a0/README.md"
+owner_issue = "https://git.uibcdf.org/MolI/lindelint/issues/2"
+
+[molsys-ai]
+status = "outside"
+family = "Guidance and routing to member tools"
+basis = "The reviewed guidance role delegates scientific decisions to member operations. Tool discovery alone has no independent result."
+recheck = "Reassess when the subsystem executes a protocol or records a persistent scientific interpretation."
+record = "https://git.uibcdf.org/MolI/molsys-ai/src/commit/b41e20837c822879d6f549032dac4d59b2315224/README.md"
+owner_issue = "https://git.uibcdf.org/MolI/molsys-ai/issues/1"
+
+[opencastp]
+status = "pending"
+family = "Cavity and opening analysis"
+basis = "Review provider selection and the resulting feature and atom maps separately from geometry helpers."
+recheck = "Verify one result with the effective engine and a rejected or partial input."
+record = "https://git.uibcdf.org/MolI/opencastp/src/commit/078140c192286741a81726db97151a5cad779c09/README.md"
+owner_issue = "https://git.uibcdf.org/MolI/opencastp/issues/3"
+
+[peptidemt]
+status = "pending"
+family = "Saved result import, evidence review and method selection"
+basis = "The owner describes a private saved-result integration. Its scope and provider revision require a separate receipt for the current member."
+recheck = "Review a synthetic saved result with and without capture before extending the claim to other operations."
+record = "https://git.uibcdf.org/MolI/peptidemt/src/commit/633c03beaa5f8b35bf16578fc1f62d093171cd45/devguide/hydramp_result_contract.md"
+owner_issue = "https://git.uibcdf.org/MolI/peptidemt/issues/4"
+
+[allomt]
+status = "pending"
+family = "Pocket comparison and allosteric response analysis"
+basis = "The workflow owns the sites, comparisons and interpretation. Distinguish simulations and downstream evidence decisions."
+recheck = "Verify the next public comparison with its effective sites and excluded observations."
+record = "https://git.uibcdf.org/MolI/allomt/src/commit/f7e98b37e61a9dd761acb00c78885e6d115b3c2d/README.md"
+owner_issue = "https://git.uibcdf.org/MolI/allomt/issues/1"
+
+[molsyssketcher]
+status = "deferred"
+family = "Persisted graph edits and interpreted interactions"
+basis = "The TypeScript editor needs a reviewed recording boundary or host handoff. The synchronous Python convention does not define a browser transport."
+recheck = "Review at the next persisted graph or interaction export with the host team."
+record = "https://git.uibcdf.org/MolI/molsyssketcher/src/commit/71f61aa8f6cc497c20afb16c9b106b455f9578ec/README.md"
+owner_issue = "https://git.uibcdf.org/MolI/molsyssketcher/issues/1"
+
+[landscapemt]
+status = "pending"
+family = "Population estimates and free-energy analysis"
+basis = "The estimator owns the input frames, weights, population and treatment of unassigned frames."
+recheck = "Check the estimator and rejected frames at the next public population review."
+record = "https://git.uibcdf.org/MolI/landscapemt/src/commit/3807806f00b53fb2769acdbf1f404b8888c08d15/README.md"
+owner_issue = "https://git.uibcdf.org/MolI/landscapemt/issues/2"
+
+[viablemt]
+status = "pending"
+family = "Developability assessments and follow-up decisions"
+basis = "A result must preserve the distinction between a supplied observation, a computed estimate and a recommendation."
+recheck = "Check a public assessment with a missing observation or unavailable method."
+record = "https://git.uibcdf.org/MolI/viablemt/src/commit/2138441eac76d0208d05c05ae90b7e551b7af562/README.md"
+owner_issue = "https://git.uibcdf.org/MolI/viablemt/issues/1"
+
+[membranemt]
+status = "pending"
+family = "Membrane characterization and selection of interaction sites"
+basis = "The member owns composition, selected sites and effective geometry. A downstream network calculation has its own owner."
+recheck = "Verify the first captured site selection and compare the returned mapping."
+record = "https://git.uibcdf.org/MolI/membranemt/src/commit/605a7d57c21c101d6b75cb7a422958968699b1ef/README.md"
+owner_issue = "https://git.uibcdf.org/MolI/membranemt/issues/1"
+
+[truxy]
+status = "pending"
+family = "Ordinary and weighted triangulation on prepared arrays"
+basis = "Review the public mesh and fallback decision. TopoMT and OpenCASTp retain molecular interpretation and atom maps."
+recheck = "Review an independently called mesh operation and its use as a child before claiming coverage."
+record = "https://git.uibcdf.org/MolI/truxy/src/commit/e10fc89b18635f81235de04196469681db85ae2a/README.md"
+owner_issue = "https://git.uibcdf.org/MolI/truxy/issues/17"
+
+[modelmt]
+status = "delegated"
+family = "Experimental offline prediction import through MolSysMT"
+basis = "open_prediction forwards the actual MolSysMT reader view. Its own assessment or any predictor invocation needs separate evidence."
+recheck = "Repeat when the reader or its capture changes and assess independent decisions in assess separately."
+record = "https://git.uibcdf.org/MolI/modelmt/src/commit/9736e16e00ac5bf6f90634aef6b48584b0ee5a4a/modelmt/experimental/prediction.py"
+owner_issue = "https://git.uibcdf.org/MolI/modelmt/issues/1"
+provider = "https://git.uibcdf.org/MolI/recorda/commit/90017534c0d4019111f143f5b25c0301a901bb5a"
+evidence = "devguide/rollouts/recorda_receiving_139_20261229.md"
+
+[metabasis]
+status = "pending"
+family = "State assignment and construction of transition networks"
+basis = "Review state identities, trajectory scope and the resulting network separately from internal kernels."
+recheck = "Check the next public network construction with omitted or unassigned states."
+record = "https://git.uibcdf.org/MolI/metabasis/src/commit/887cfe53baa06b8d127bdf4a4bbaeb79837ad20b/README.md"
+owner_issue = "https://git.uibcdf.org/MolI/metabasis/issues/1"
+
+[proteinmt]
+status = "deferred"
+family = "Proposed characterization and evidence interpretation"
+basis = "The design defines a review rule. The offline evidence reader does not establish an implemented public capture boundary."
+recheck = "Review the first executable public result or independent provider selection before qualification."
+record = "https://git.uibcdf.org/MolI/proteinmt/src/commit/0b56c8602e88171e16e6b5d0641393984a907cf4/devguide/architecture.md"
+owner_issue = "https://git.uibcdf.org/MolI/proteinmt/issues/1"

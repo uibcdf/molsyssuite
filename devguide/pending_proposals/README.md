@@ -12,7 +12,7 @@ tooling or coordination. Each entry has one central issue.
 - [`migrate_remaining_python_components_to_3_14.md`](migrate_remaining_python_components_to_3_14.md) — [#51](https://github.com/uibcdf/molsyssuite/issues/51) — Migrate the six remaining Python components to 3.14 *(inspected)*
 - [`observe_official_pyside6_qt_migration_before_retiring_uibcdf_forks.md`](observe_official_pyside6_qt_migration_before_retiring_uibcdf_forks.md) — [#57](https://github.com/uibcdf/molsyssuite/issues/57) — Observe official PySide6/Qt adoption before considering retirement of the UIBCDF forks. *(measured)*
 
-### Partially resolved (29)
+### Partially resolved (30)
 
 - [`admit_membranemt_forgejo.md`](admit_membranemt_forgejo.md) — [#135](https://git.uibcdf.org/MolI/MolSysSuite/issues/135) — Qualify the Forgejo admission check for MembraneMT and account for pending hosted badges. *(measured)*
 - [`admit_molsyssketcher_typescript.md`](admit_molsyssketcher_typescript.md) — [#199](https://github.com/uibcdf/molsyssuite/issues/199) — Admit MolSysSketcher with a consumed TypeScript profile and generic resource contract. *(measured)*
@@ -37,6 +37,7 @@ tooling or coordination. Each entry has one central issue.
 - [`qualify_and_simplify_shared_release_pipeline.md`](qualify_and_simplify_shared_release_pipeline.md) — [#92](https://github.com/uibcdf/molsyssuite/issues/92) — Qualify shared release tools independently and reduce manual evidence reconciliation. *(measured)*
 - [`quantity_interchange_adoption.md`](quantity_interchange_adoption.md) — [#46](https://github.com/uibcdf/molsyssuite/issues/46) — Route quantity interchange to PyUnitWizard and track actual member adoption. *(measured)*
 - [`receive_current_public_channel_guidance.md`](receive_current_public_channel_guidance.md) — [#167](https://github.com/uibcdf/molsyssuite/issues/167) — Make current public channel hints explicit. *(measured)*
+- [`recorda_adoption.md`](recorda_adoption.md) — [#139](https://git.uibcdf.org/MolI/MolSysSuite/issues/139) — Review scientific operation ownership and optional Recorda capture across all members. *(measured)*
 - [`require_latest_policy_adoption.md`](require_latest_policy_adoption.md) — [#201](https://github.com/uibcdf/molsyssuite/issues/201) — Require and receive latest published policy adoption for all members and central governance. *(measured)*
 - [`restore_live_coverage_percentage_badges.md`](restore_live_coverage_percentage_badges.md) — [#69](https://github.com/uibcdf/molsyssuite/issues/69) — Restore truthful live coverage percentages and track every repository's reporting scope. *(measured)*
 - [`shared_development_data.md`](shared_development_data.md) — [#158](https://git.uibcdf.org/MolI/MolSysSuite/issues/158) — Adopt MolI shared development data rules and verify member workflows from clean checkouts. *(measured)*

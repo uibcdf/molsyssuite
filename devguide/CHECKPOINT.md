@@ -1,6 +1,6 @@
 # Coordination checkpoint
 
-## 2026-12-28 — Forgejo coordination
+## 2026-12-29 — Forgejo coordination
 
 Use [MolI/MolSysSuite](https://git.uibcdf.org/MolI/MolSysSuite/issues) for
 internal work. The [tracker map](ISSUE_TRACKING.md) connects the original
@@ -55,6 +55,11 @@ separately.
 
 ### Validation and pending decisions
 
+- [Recorda review](pending_proposals/recorda_adoption.md) covers all 26
+  members under [#139](https://git.uibcdf.org/MolI/MolSysSuite/issues/139).
+  Use the [inventory](recorda_reviews.toml) for owner routes and the
+  [source checks](rollouts/recorda_receiving_139_20261229.md) for MolSysMT
+  and ModelMT. Guide adoption and scientific coverage are separate.
 - The [shared data review](pending_proposals/shared_development_data.md)
   covers all 26 members. Eleven have a shared input or retained result.
   Ask owners for independent replays and recovery evidence under

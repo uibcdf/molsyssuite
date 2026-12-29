@@ -184,6 +184,10 @@ def bootstrap(
         encoding="utf-8",
     )
     shutil.copy2(ROOT / "MOLSYSSUITE_GUIDE.md", target / "MOLSYSSUITE_GUIDE.md")
+    shutil.copy2(
+        ROOT / "devtools/templates/recorda_review.md",
+        target / "devguide/recorda_review.md",
+    )
     # Retain the seed's actual MIT notice, including in generated distributions.
     shutil.copy2(ROOT / "LICENSE", target / "LICENSE")
     # Validate the generated instruction routes from the same provider used by audits.

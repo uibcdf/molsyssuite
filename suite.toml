@@ -152,6 +152,14 @@ normative = "devguide/temporary_resources.md"
 rollout = "devguide/rollouts/temporary_resources_104_20261007.json"
 agents-route = "MOLSYSSUITE_GUIDE.md#temporary-development-resources"
 
+[policies.recorda-review]
+owner = "uibcdf/molsyssuite"
+status = "accepted"
+issue = "https://git.uibcdf.org/MolI/MolSysSuite/issues/139"
+applies-to = ["repository"]
+normative = "devguide/recorda_review.md"
+inventory = "devguide/recorda_reviews.toml"
+
 [policies.component-dependencies]
 owner = "uibcdf/molsyssuite"
 status = "accepted"
