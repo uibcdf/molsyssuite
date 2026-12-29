@@ -15,8 +15,9 @@ supersedes: []
 # Recorda coverage of public operations
 
 **Reported** on 11 December 2026 after the [MolSysMT preparation trial](https://git.uibcdf.org/MolI/molsysmt/issues/729).
-**Partial** on 29 December. The suite adopted the review rule and tested
-two source boundaries. Member confirmation and guide delivery remain open.
+**Partial** on 29 December. The suite adopted the review rule, tested
+two source boundaries and delivered the guide to 26 review branches.
+Default-branch adoption and owner confirmation remain open.
 
 ## What
 
@@ -65,6 +66,42 @@ identifies the earlier guide at `441cbe6` and the intended replacement.
 Twenty-four main branches carried the previous guide. T-Ruxy and Metabasis
 had that guide in their admission PRs. The dependency graph and nine
 shared noarch publishers require no changes.
+
+## Guide delivery on 29 December
+
+The [delivery record](../rollouts/recorda_delivery_139_20261229.json)
+identifies each notice, parent, commit, review and observed main revision.
+The registered synchronizer copied the [canonical file](https://git.uibcdf.org/MolI/MolSysSuite/src/commit/3d88084a46524f04ca07c8c3f56d4162b002cc4a/MOLSYSSUITE_GUIDE.md).
+Forgejo returned the same bytes for every branch. Each new commit changed
+only that file. Between 00:29:13 and 00:29:35 CDMX, 24 default branches
+still held the previous guide and two lacked the file.
+
+| Delivery | Count | Owner action |
+| --- | ---: | --- |
+| New PR | 23 | Review the single file and complete applicable integration checks. |
+| Updated admission PR | 2 | Review the full [T-Ruxy #18](https://git.uibcdf.org/MolI/truxy/pulls/18) and [Metabasis #2](https://git.uibcdf.org/MolI/metabasis/pulls/2) changes. |
+| [TopoMT branch](https://git.uibcdf.org/MolI/topomt/commit/4550e599d7b70d303427fb5a2b36e34cd073c3e2) | 1 | Resolve [the collection collision](https://git.uibcdf.org/MolI/topomt/issues/53#issuecomment-21778) and rerun the full suite before opening a PR. |
+
+The common guide check passed 26 times, local index checks 24 times
+and local developer guide validation twice. In 20 repositories, 556
+isolated reporting tests passed. MolSysSketcher needed TypeScript 5.9.3
+in the private copy and MolSysMT needed a full checkout for link validation.
+
+The [serial turn](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1#issuecomment-21684)
+covered the two required pre-PR suites. [PyUnitWizard #112](https://git.uibcdf.org/MolI/pyunitwizard/pulls/112)
+passed 1,548 tests with one strict JSON skip after generating ignored
+version metadata. TopoMT stopped before execution. Two JUnit collection
+errors came from one module name shared by MOLE and Molovol. Running
+just those paths reproduced the collision on the clean parent. The
+delivery record includes timings, limits and report digests.
+
+Forgejo showed 173 pending statuses and 33 failures reported at zero
+seconds across 20 member commits. Fifteen parents showed the same failing
+workflows. The other five parents and six additional delivery commits
+returned no statuses. The central guide commit had 12 pending statuses
+and two noarch workflow failures at zero seconds, also seen on its parent.
+Hosted validation remains open. No member merge, installed artifact or
+public release is claimed.
 
 ## Alternatives and refuted paths
 

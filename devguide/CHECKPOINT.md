@@ -59,7 +59,9 @@ separately.
   members under [#139](https://git.uibcdf.org/MolI/MolSysSuite/issues/139).
   Use the [inventory](recorda_reviews.toml) for owner routes and the
   [source checks](rollouts/recorda_receiving_139_20261229.md) for MolSysMT
-  and ModelMT. Guide adoption and scientific coverage are separate.
+  and ModelMT. The [delivery record](rollouts/recorda_delivery_139_20261229.json)
+  lists 25 open PRs and one branch pending [TopoMT collection](https://git.uibcdf.org/MolI/topomt/issues/53#issuecomment-21778).
+  Verify merged guide bytes and owner evidence separately.
 - The [shared data review](pending_proposals/shared_development_data.md)
   covers all 26 members. Eleven have a shared input or retained result.
   Ask owners for independent replays and recovery evidence under
