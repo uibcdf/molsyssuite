@@ -55,6 +55,11 @@ separately.
 
 ### Validation and pending decisions
 
+- [PyUnitWizard 0.29.7](archive/receive_pyunitwizard_0_29_7.md) is the
+  common source tag on both hosts. The public 0.29.5 payload reproduced
+  the optional `quantities` scale error. Check original inputs before
+  reusing affected measurements. The [consumer review](pending_proposals/pyunitwizard_unit_boundaries.md#receiving-the-0297-source)
+  confirmed two current guides on main and ten pending integrations.
 - [Recorda review](pending_proposals/recorda_adoption.md) covers all 26
   members under [#139](https://git.uibcdf.org/MolI/MolSysSuite/issues/139).
   Use the [inventory](recorda_reviews.toml) for owner routes and the
@@ -86,11 +91,11 @@ separately.
   have current callers with badge findings. BindingMT received its
   [badge correction](https://git.uibcdf.org/MolI/bindingmt/pulls/121)
   before the [27 December guide check](rollouts/depdigest_tracing_150_20261227.json).
-- The [22:59 CDMX inventory](rollouts/integration_review_20261228.md)
+- The [28 December 22:59 CDMX inventory](rollouts/integration_review_20261228.md)
   found 82 current, 27 stale and 13 missing copies on main.
   [MolSysViewer](pending_proposals/pyunitwizard_unit_boundaries.md#molsysviewer-receipt)
   integrated the first of 12 PyUnitWizard copies and checked the strict
-  250 pm boundary. Nine older copies and two missing copies remain.
+  250 pm boundary. That snapshot had nine older copies and two missing copies.
   [ModelMT #4](https://git.uibcdf.org/MolI/modelmt/pulls/4),
   [Metabasis #2](https://git.uibcdf.org/MolI/metabasis/pulls/2) and
   [T-Ruxy #18](https://git.uibcdf.org/MolI/truxy/pulls/18) supply the missing files.

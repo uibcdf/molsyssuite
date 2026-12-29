@@ -12,8 +12,9 @@ See the [tracker map](../ISSUE_TRACKING.md) for the corresponding Forgejo thread
 
 <!-- generated: devguide_index -->
 
-### Resolved (140)
+### Resolved (141)
 
+- 2026-12-29 · [#161](https://git.uibcdf.org/MolI/MolSysSuite/issues/161) · [Verify PyUnitWizard 0.29.7 on both Git hosts and identify the older quantities scale error.](receive_pyunitwizard_0_29_7.md)
 - 2026-12-28 · [#148](https://git.uibcdf.org/MolI/MolSysSuite/issues/148) · [Admit Metabasis as an incubating primary scientific component for discrete transition networks.](admit_metabasis.md)
 - 2026-12-28 · [#149](https://git.uibcdf.org/MolI/MolSysSuite/issues/149) · [Register ProteinMT as an active, incubating primary scientific component and assign package reviews.](admit_proteinmt.md)
 - 2026-12-28 · [#157](https://git.uibcdf.org/MolI/MolSysSuite/issues/157) · [Associate ArgDigest 0.18.0 on Forgejo with the existing consumer notices and staged dependency review.](argdigest_018_source_notice.md)

@@ -1,0 +1,468 @@
+{
+  "notice": "https://git.uibcdf.org/MolI/MolSysSuite/issues/161",
+  "consumer_tracking": "https://git.uibcdf.org/MolI/MolSysSuite/issues/160",
+  "tag": {
+    "name": "0.29.7",
+    "object": "cb7ef543a7dab479b85a376121c8a654bd59a7f8",
+    "target": "9438a918b25ea453e5ccfd63a9b161aa2bf9f1c7",
+    "hosts": [
+      "https://git.uibcdf.org/MolI/pyunitwizard",
+      "https://github.com/uibcdf/pyunitwizard"
+    ],
+    "observed_from": "2026-12-29T15:26:46-06:00",
+    "observed_to": "2026-12-29T15:26:47-06:00",
+    "tested_by_owner": "8d8d5e9fb11cb93ffe1ed536bcf781777c972047",
+    "package_tree": "f522672c2c71bb17ada2def9288e6e810dbcd48b",
+    "unchanged_from_0295": {
+      "pyproject.toml": "428129231e6607a3c28659a22600aea5387d2ab1d69907dd6c8f07db9703dc31",
+      "devtools/conda-build/meta.yaml": "020bbbb2f7b0edfd709bd5f5fc5f6936256c809930a7207f5e4567c06c7ae024"
+    }
+  },
+  "public_0295": {
+    "fetched": "2026-12-29T15:33:27-06:00",
+    "url": "https://conda.anaconda.org/uibcdf/noarch/pyunitwizard-0.29.5-py_0.tar.bz2",
+    "bytes": 98829,
+    "sha256": "4f348207721f7f57400d697506c9149e9a6733e4ff010ce82b915731b00ecac7",
+    "site_packages_files": 107,
+    "build": "py_0",
+    "verification": {
+      "checked_at": "2026-12-29T21:33:13.114668+00:00",
+      "files": [
+        {
+          "filename": "pyunitwizard-0.29.5-py_0.tar.bz2",
+          "main_label": "verified",
+          "owner": "uibcdf",
+          "package": "pyunitwizard",
+          "sha256": "4f348207721f7f57400d697506c9149e9a6733e4ff010ce82b915731b00ecac7",
+          "solver_index": "verified",
+          "subdir": "noarch",
+          "url": "https://conda.anaconda.org/uibcdf/noarch/pyunitwizard-0.29.5-py_0.tar.bz2",
+          "version": "0.29.5"
+        }
+      ],
+      "schema": "molsyssuite.public-conda@1",
+      "state": "verified"
+    }
+  },
+  "guide": {
+    "path": "standards/PYUNITWIZARD_GUIDE.md",
+    "source": "3c23d7c8963802320223e3512dd8fc1af9dd588a",
+    "sha256": "57a5e7e49023b7cfaefdbffce3d6792838e3c2877596351bae7ab67e0dd306ec",
+    "previous_sha256": "2bebdab26b9f5ac70bafd35bc48522e1a07535953e2a1b8939e0a3feb6d5b860",
+    "review_heads_match": true,
+    "consumers": {
+      "molsysmt": {
+        "main": "97a0ada0979dce2794d2f69f8601a34c311211b7",
+        "guide": "current",
+        "review": "https://git.uibcdf.org/MolI/molsysmt/pulls/809",
+        "head": "965e09cd64f79be4eda8a31890c9505c82a16867",
+        "state": "closed",
+        "merge_flag": true,
+        "verified_merge": "7737e9d89000d4aea4f5f8f9c84b5311c27c78f3"
+      },
+      "molsysviewer": {
+        "main": "b03d1d482b48a706b33b89d4b32af550ee1c6c4e",
+        "guide": "current",
+        "review": "https://git.uibcdf.org/MolI/molsysviewer/pulls/429",
+        "head": "9ab527d2fea8681b53029183cc8b1d1d04281ada",
+        "state": "closed",
+        "merge_flag": false,
+        "verified_merge": "bc553e5604c6c278e14b5df6d440ffdf79def3a1"
+      },
+      "topomt": {
+        "main": "abde54be8bfbc04bc884831d3ff6b48c78669aaa",
+        "guide": "previous",
+        "review": "https://git.uibcdf.org/MolI/topomt/issues/51#issuecomment-20743",
+        "head": "7e14a9d5aacc0d3b1314b1ffda3291e1b14a51ac",
+        "state": "branch"
+      },
+      "pharmacophoremt": {
+        "main": "2e7115490f0f48be07db72682befb5e7f484596e",
+        "guide": "previous",
+        "review": "https://git.uibcdf.org/MolI/pharmacophoremt/pulls/201",
+        "head": "fff04d11e452008bbe2f6055201ddda99a39e905",
+        "state": "open",
+        "merge_flag": false
+      },
+      "elastnetmt": {
+        "main": "ef376ef07f1d6bdc6edf22191d323d86a8744622",
+        "guide": "previous",
+        "review": "https://git.uibcdf.org/MolI/elastnetmt/pulls/17",
+        "head": "78c40a6e4d61d0ba604b28c78b6f5001e950ab9d",
+        "state": "open",
+        "merge_flag": false
+      },
+      "lindelint": {
+        "main": "150b2a4010bbed6918be96f209c4d90c9dddd1a0",
+        "guide": "previous",
+        "review": "https://git.uibcdf.org/MolI/lindelint/pulls/9",
+        "head": "74bf2318edadab5be6d75209cb88fe93b32ae193",
+        "state": "open",
+        "merge_flag": false
+      },
+      "bindingmt": {
+        "main": "e14166304c54c90241794cfcf5e2f605262da1c5",
+        "guide": "previous",
+        "review": "https://git.uibcdf.org/MolI/bindingmt/pulls/126",
+        "head": "3b31491508146c94cf2c24c32e4558ed5394bf09",
+        "state": "open",
+        "merge_flag": false
+      },
+      "opencastp": {
+        "main": "078140c192286741a81726db97151a5cad779c09",
+        "guide": "previous",
+        "review": "https://git.uibcdf.org/MolI/opencastp/pulls/25",
+        "head": "04ea9fcc8fe7b5387745a7c7a17e38d340a9dea6",
+        "state": "open",
+        "merge_flag": false
+      },
+      "allomt": {
+        "main": "951ca608e19220954b5d169d15eb321f61be7450",
+        "guide": "previous",
+        "review": "https://git.uibcdf.org/MolI/allomt/pulls/57",
+        "head": "2ce027c52bd90b8c07d1ddff2f33b5aad715485b",
+        "state": "open",
+        "merge_flag": false
+      },
+      "molsyssketcher": {
+        "main": "a8c09c6b3adeb416e70c0ba414e15912593074b1",
+        "guide": "previous",
+        "review": "https://git.uibcdf.org/MolI/molsyssketcher/pulls/73",
+        "head": "6e661ef56b50ad5c667a7c2e802ebd617e798291",
+        "state": "open",
+        "merge_flag": false
+      },
+      "metabasis": {
+        "main": "887cfe53baa06b8d127bdf4a4bbaeb79837ad20b",
+        "guide": "missing",
+        "review": "https://git.uibcdf.org/MolI/metabasis/pulls/2",
+        "head": "ce063be08b9ec269dd645d24d9d6c90cb156b30c",
+        "state": "open",
+        "merge_flag": false
+      },
+      "modelmt": {
+        "main": "0768f1372c79f385ed25c3bc0ea9f35c85ff184b",
+        "guide": "missing",
+        "review": "https://git.uibcdf.org/MolI/modelmt/pulls/4",
+        "head": "2ed34ca522c83ec6c9b8439152c6d025dbf17afd",
+        "state": "open",
+        "merge_flag": false
+      }
+    }
+  },
+  "environment": {
+    "python": "3.14.10",
+    "platform": "Linux x86_64",
+    "profile": "MolI_dev@3.14",
+    "imports": {
+      "pyunitwizard": "0.29.7",
+      "molsysmt": "0.25.0+220.g97a0ada09",
+      "pytest": "9.2.0",
+      "pytest_receptor": "1.2.3+6.g4687c72",
+      "numpy": "2.5.5",
+      "pint": "0.25.3",
+      "quantities": "0.17.0",
+      "smonitor": "0.27.0+27.gdb16716",
+      "argdigest": "0.17.1+10.g39e10ff",
+      "depdigest": "0.15.2+7.g60179c1"
+    },
+    "existing_molsysmt_extension_sha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce"
+  },
+  "probe": {
+    "path": "devtools/probes/quantity_boundaries.py",
+    "sha256": "e5bdfcc57f9c7c8ec9c9d2e452f2ae039d957983644d72fbdff9d71be4b12f73",
+    "results": {
+      "source-0.29.7": {
+        "source": "9438a918b25ea453e5ccfd63a9b161aa2bf9f1c7",
+        "exit": 0,
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 2.778,
+        "junit_sha256": "05fb73490b72e764c7d7331623c232790acc90ec43a3a74035c72daa08fd1eb0"
+      },
+      "source-0.29.5": {
+        "source": "1783fab011a99567f26e988479ee7dd74c494c6f",
+        "exit": 1,
+        "passed": 4,
+        "failed": 2,
+        "skipped": 0,
+        "seconds": 2.928,
+        "junit_sha256": "27d7f0915251a89fd4ea7a2b5a9f5e3cadbbe9e5ed00a5188493d67dd33a70f1"
+      },
+      "source-0.29.6": {
+        "source": "0be3c75ab2721847b0dce1b3ac13e0b2313b047e",
+        "exit": 1,
+        "passed": 4,
+        "failed": 2,
+        "skipped": 0,
+        "seconds": 2.899,
+        "junit_sha256": "c650cdb61c17b2eff94355b35d44702259950bdb97e37ab06e4a42df853429ba"
+      },
+      "conda-0.29.5": {
+        "exit": 1,
+        "passed": 4,
+        "failed": 2,
+        "skipped": 0,
+        "seconds": 2.904,
+        "junit_sha256": "88a58c86971fc067bbe90a8d8be180c48fec5ca1bda4bd7f6f72effe5ecffa9f"
+      }
+    },
+    "failures": "Both quantities cases stopped at the native SI check before MolSysMT. For 2 nm the older inputs returned 2 m instead of 2e-9 m. Both Pint and both registry checks passed on all four inputs."
+  },
+  "selected_with_0297": {
+    "molsysmt": {
+      "commit": "97a0ada0979dce2794d2f69f8601a34c311211b7",
+      "exit": 0,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 0.541,
+      "junit_sha256": "d879abac09e7f4fe2711df70cc1a2014f95ad3db2f028b91e787d5686324064c"
+    },
+    "molsyssketcher": {
+      "commit": "a8c09c6b3adeb416e70c0ba414e15912593074b1",
+      "exit": 0,
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 0.826,
+      "junit_sha256": "4504575714cecdfebbb12ac69f3277d88ad966a63c3585f5079ef3d032b12ff3"
+    }
+  },
+  "snapshot": {
+    "start": "2026-12-29T15:28:52-06:00",
+    "end": "2026-12-29T15:28:54-06:00",
+    "registry": "f43f53e642d847a9c7b67de5307cc38126ba1588",
+    "guide_counts": {
+      "current": 2,
+      "previous": 8,
+      "missing": 2
+    },
+    "runtime_consumers": 13,
+    "optional_runtime": [
+      "argdigest"
+    ],
+    "files_examined": 302,
+    "name_literals": 36,
+    "scope": "The suite and 25 non-provider members. Parse tracked Python files matching quantities or get_standard_units using git grep -i and ast.parse. Inspect exact quantities string constants and import names. All hits were data keys or labels. Dynamic choices and historical inputs remain unverified.",
+    "repositories": {
+      "MolSysSuite": {
+        "main": "f43f53e642d847a9c7b67de5307cc38126ba1588",
+        "matched_files": 0,
+        "backend_name_literals": 0
+      },
+      "smonitor": {
+        "main": "db16716049c0993806ab31a3a8dc68fa9201ba8f",
+        "matched_files": 0,
+        "backend_name_literals": 0
+      },
+      "argdigest": {
+        "main": "6401c8dbf25f93af38cbf04cf4c528d3d7b97e8a",
+        "matched_files": 2,
+        "backend_name_literals": 0,
+        "requirements": {
+          "pyunitwizard": [
+            "pyunitwizard>=0.22.0"
+          ],
+          "all": [
+            "pyunitwizard>=0.22.0"
+          ]
+        },
+        "runtime_notice": "https://git.uibcdf.org/MolI/argdigest/issues/42#issuecomment-20763"
+      },
+      "depdigest": {
+        "main": "00703b03abf276d75d3a963073eba11af6e45b6d",
+        "matched_files": 0,
+        "backend_name_literals": 0
+      },
+      "pytest-receptor": {
+        "main": "894c3b65df7f4c9afcc1c720994c5e848da01c3c",
+        "matched_files": 0,
+        "backend_name_literals": 0
+      },
+      "gh-run-receptor": {
+        "main": "65805e2e1fe4364e493001abccefa7d5f715d6c6",
+        "matched_files": 1,
+        "backend_name_literals": 0
+      },
+      "molsysmt": {
+        "main": "97a0ada0979dce2794d2f69f8601a34c311211b7",
+        "matched_files": 106,
+        "backend_name_literals": 4,
+        "requirements": {
+          "required": [
+            "pyunitwizard>=0.29.2"
+          ]
+        },
+        "standard_units_lines": [
+          191,
+          236,
+          243,
+          250,
+          257,
+          266,
+          273
+        ]
+      },
+      "molsysviewer": {
+        "main": "b03d1d482b48a706b33b89d4b32af550ee1c6c4e",
+        "matched_files": 24,
+        "backend_name_literals": 0,
+        "requirements": {
+          "required": [
+            "pyunitwizard>=0.25.0"
+          ]
+        }
+      },
+      "topomt": {
+        "main": "abde54be8bfbc04bc884831d3ff6b48c78669aaa",
+        "matched_files": 41,
+        "backend_name_literals": 0,
+        "requirements": {
+          "required": [
+            "pyunitwizard"
+          ]
+        }
+      },
+      "pharmacophoremt": {
+        "main": "2e7115490f0f48be07db72682befb5e7f484596e",
+        "matched_files": 39,
+        "backend_name_literals": 0,
+        "requirements": {
+          "required": [
+            "pyunitwizard>=0.28.1"
+          ]
+        }
+      },
+      "elastnetmt": {
+        "main": "ef376ef07f1d6bdc6edf22191d323d86a8744622",
+        "matched_files": 8,
+        "backend_name_literals": 0,
+        "requirements": {
+          "required": [
+            "pyunitwizard"
+          ]
+        }
+      },
+      "bindingmt": {
+        "main": "e14166304c54c90241794cfcf5e2f605262da1c5",
+        "matched_files": 18,
+        "backend_name_literals": 1,
+        "requirements": {
+          "required": [
+            "pyunitwizard>=0.29.3"
+          ]
+        }
+      },
+      "ackredit": {
+        "main": "a95a95beece69748e1d5c5d936a7d4e58a1e786a",
+        "matched_files": 0,
+        "backend_name_literals": 0
+      },
+      "lindelint": {
+        "main": "150b2a4010bbed6918be96f209c4d90c9dddd1a0",
+        "matched_files": 1,
+        "backend_name_literals": 0,
+        "requirements": {
+          "required": [
+            "pyunitwizard>=0.25.0"
+          ]
+        }
+      },
+      "molsys-ai": {
+        "main": "b41e20837c822879d6f549032dac4d59b2315224",
+        "matched_files": 0,
+        "backend_name_literals": 0
+      },
+      "opencastp": {
+        "main": "078140c192286741a81726db97151a5cad779c09",
+        "matched_files": 34,
+        "backend_name_literals": 27,
+        "requirements": {
+          "required": [
+            "pyunitwizard>=0.25.0"
+          ],
+          "processes": [
+            "pyunitwizard>=0.29.5"
+          ],
+          "scientific-export": [
+            "pyunitwizard>=0.29.5"
+          ]
+        }
+      },
+      "peptidemt": {
+        "main": "78d23bf627933ef0badee616319d4023610c42e4",
+        "matched_files": 2,
+        "backend_name_literals": 0
+      },
+      "allomt": {
+        "main": "951ca608e19220954b5d169d15eb321f61be7450",
+        "matched_files": 4,
+        "backend_name_literals": 0
+      },
+      "molsyssketcher": {
+        "main": "a8c09c6b3adeb416e70c0ba414e15912593074b1",
+        "matched_files": 11,
+        "backend_name_literals": 4
+      },
+      "landscapemt": {
+        "main": "3807806f00b53fb2769acdbf1f404b8888c08d15",
+        "matched_files": 6,
+        "backend_name_literals": 0,
+        "requirements": {
+          "required": [
+            "pyunitwizard>=0.29.0"
+          ]
+        },
+        "runtime_notice": "https://git.uibcdf.org/MolI/landscapemt/issues/2#issuecomment-20765"
+      },
+      "viablemt": {
+        "main": "2138441eac76d0208d05c05ae90b7e551b7af562",
+        "matched_files": 5,
+        "backend_name_literals": 0,
+        "requirements": {
+          "required": [
+            "pyunitwizard>=0.29.5"
+          ]
+        },
+        "runtime_notice": "https://git.uibcdf.org/MolI/viablemt/issues/1#issuecomment-20767"
+      },
+      "membranemt": {
+        "main": "605a7d57c21c101d6b75cb7a422958968699b1ef",
+        "matched_files": 0,
+        "backend_name_literals": 0
+      },
+      "truxy": {
+        "main": "e10fc89b18635f81235de04196469681db85ae2a",
+        "matched_files": 0,
+        "backend_name_literals": 0
+      },
+      "modelmt": {
+        "main": "0768f1372c79f385ed25c3bc0ea9f35c85ff184b",
+        "matched_files": 0,
+        "backend_name_literals": 0,
+        "requirements": {
+          "required": [
+            "pyunitwizard>=0.29.5"
+          ]
+        }
+      },
+      "metabasis": {
+        "main": "887cfe53baa06b8d127bdf4a4bbaeb79837ad20b",
+        "matched_files": 0,
+        "backend_name_literals": 0,
+        "requirements": {
+          "required": [
+            "pyunitwizard>=0.29.0"
+          ]
+        }
+      },
+      "proteinmt": {
+        "main": "0b56c8602e88171e16e6b5d0641393984a907cf4",
+        "matched_files": 0,
+        "backend_name_literals": 0
+      }
+    }
+  }
+}

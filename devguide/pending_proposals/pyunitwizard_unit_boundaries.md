@@ -71,8 +71,70 @@ at `68bdd4aa`, checked all nine files with `sha256sum --check --strict SHA256SUM
 and recomputed the masks from the saved conversions. Comparing SHA-256
 against the two Git revisions verified 50 and 51 tracked imports respectively.
 The generated `_version.py` was excluded. The [control hashes and arrays](../rollouts/integration_review_20261228.json)
-describe a review of the owner's saved data. This leaves the MolSysSketcher
-projection check and package qualification open.
+describe a review of the owner's saved data. The 29 December checks below
+extend that evidence to the MolSysSketcher adapter on the tagged source.
+
+## Receiving the 0.29.7 source
+
+The [release notice](../archive/receive_pyunitwizard_0_29_7.md) records
+the matching Forgejo and GitHub tags and the older scale failure.
+At 15:28 CDMX on 29 December, the [main and review inventory](../rollouts/pyunitwizard_0297_161_20261229.json)
+confirmed the same canonical guide on all 12 review heads. The second
+main integration is [MolSysMT #809](https://git.uibcdf.org/MolI/molsysmt/pulls/809).
+Its [merge](https://git.uibcdf.org/MolI/molsysmt/commit/7737e9d89000d4aea4f5f8f9c84b5311c27c78f3)
+has the reviewed `965e09cd6` as second parent and changes only the guide
+against the first parent. It is an ancestor of `97a0ada09`. MolSysViewer
+also retains the exact guide. Eight older files and two missing files
+remain across nine open PRs and the TopoMT branch.
+
+The 23 static Python member manifests passed
+`python -B devtools/scripts/dependency_graph.py --check --workspace "$manifests"`
+on private exports of the recorded main commits. Twelve require PyUnitWizard
+and ArgDigest has optional extras. AlloMT and MolSysSketcher add two
+guide recipients outside those runtime declarations. No pins changed.
+
+On Ixtlilton, Linux x86_64, CPython 3.14.10, use the private roots and
+import checks from the [scale controls](../archive/receive_pyunitwizard_0_29_7.md#reproduction-and-limits).
+Run each command in the named consumer checkout with PyUnitWizard
+`9438a918` reporting 0.29.7.
+
+```bash
+# MolSysSketcher a8c09c6b
+p=devtools/molsysmt_adapter/tests/test_measurements.py
+python -B -m pytest --receptor=llm -p no:cacheprovider -q \
+  "$p::test_integer_lengths_on_either_side_of_the_record" \
+  "$p::test_picometers_use_one_conversion_path_without_tolerating_changes" \
+  "$p::test_mixed_columns_keep_the_exact_integer_limit"
+# MolSysMT 97a0ada09
+p=tests/basic/test_set_formal_charge.py
+python -B -m pytest --receptor=llm -p no:cacheprovider -q \
+  "$p::test_genuine_quantity_charge_is_converted_to_integer_counts" \
+  "$p::test_incompatible_quantity_units_reject_without_mutation"
+```
+
+All 24 adapter cases and six formal-charge cases passed without skips.
+The adapter accepted 249 pm and rejected 250 and 251 pm under a strict
+0.25 nm limit, with the page and record units reversed as well. The
+charge tests covered elementary charges, coulombs and rejection of an
+incompatible length without mutation. Six more [suite cases](../../devtools/probes/quantity_boundaries.py)
+passed on the tag. Preserve the adapter fallback for older installations
+and keep the [historical charge audit](https://git.uibcdf.org/MolI/molsysmt/issues/764)
+separate. These checks covered synthetic and tracked fixtures only.
+
+## Optional quantities backend
+
+Search the suite and 25 non-provider repositories at the recorded revisions
+with `git grep --threads=1 -i -I -l -E 'quantities|get_standard_units' "$rev" -- '*.py'`.
+All 302 matching files parsed with `ast.parse`. Inspect imports and string
+constants equal to `quantities` after trimming and lowercasing. The 36
+literal hits were data keys, event names or tags in MolSysMT, BindingMT,
+OpenCASTp and MolSysSketcher. None selected the backend. The seven direct
+standard-unit calls described below remain in MolSysMT.
+
+Dynamic choices, notebooks, external clients and saved values remain
+outside this search. Where a client used the [affected construction](https://git.uibcdf.org/MolI/pyunitwizard/issues/110),
+check the original values and units before reuse. The test failure alone
+cannot identify an affected dataset.
 
 ## Consumer checks
 
@@ -116,6 +178,7 @@ locally. These results cover source files and administrative checks.
   other three runtime notices.
 - [ ] Record owner integrations or bounded exceptions and repeat the
   registry checks against fresh main branches.
-- [ ] Record consumer outcomes or explicit deferrals for the strict
-  threshold and registry boundaries. Keep artifact and release evidence
-  separate when closing the coordination issue.
+- [x] Exercise the strict threshold and registry boundaries with the
+  tagged source. Retain separate evidence for other installations.
+- [ ] Collect remaining owner outcomes or explicit deferrals, including
+  any exposure through dynamically selected backends.
